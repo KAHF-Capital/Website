@@ -91,7 +91,7 @@ export default function SubscribeSuccess() {
   )}`;
 
   return (
-    <div className="min-h-screen bg-white flex flex-col">
+    <div className="flex min-h-screen flex-col bg-paper text-ink">
       <Head>
         <title>Welcome to Pro — {siteConfig.brand}</title>
         <meta name="robots" content="noindex" />
@@ -102,30 +102,30 @@ export default function SubscribeSuccess() {
         <div className="max-w-md w-full text-center">
           {status === 'loading' && (
             <>
-              <Loader2 className="h-10 w-10 text-green-600 animate-spin mx-auto mb-4" />
-              <h1 className="text-2xl font-bold text-gray-900 mb-2">Confirming your subscription…</h1>
-              <p className="text-gray-600 text-sm">This only takes a moment.</p>
+              <Loader2 className="mx-auto mb-4 h-10 w-10 animate-spin text-pine" />
+              <h1 className="mb-2 font-display text-3xl font-medium text-ink">Confirming your subscription…</h1>
+              <p className="text-sm text-ink/65">This only takes a moment.</p>
             </>
           )}
 
           {status === 'success' && (
             <>
-              <div className="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
-                <CheckCircle className="h-8 w-8 text-green-600" />
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-ink text-signal">
+                <CheckCircle className="h-8 w-8" />
               </div>
-              <h1 className="text-2xl font-bold text-gray-900 mb-2">Welcome to Pro</h1>
-              <p className="text-gray-600 text-sm mb-8">{message}</p>
-              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <h1 className="mb-2 font-display text-3xl font-medium text-ink">Welcome to Pro</h1>
+              <p className="mb-8 text-sm text-ink/65">{message}</p>
+              <div className="flex flex-col justify-center gap-3 sm:flex-row">
                 <Link
                   href="/kimi"
-                  className="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold px-5 py-3 rounded-lg"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 font-semibold text-signal hover:bg-pine"
                 >
                   <Sparkles className="h-4 w-4" />
                   Connect your phone
                 </Link>
                 <Link
                   href="/account"
-                  className="inline-flex items-center justify-center gap-2 border border-gray-300 text-gray-800 font-medium px-5 py-3 rounded-lg hover:bg-gray-50"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 px-5 py-3 font-medium text-ink hover:bg-white"
                 >
                   Account settings
                   <ArrowRight className="h-4 w-4" />
@@ -136,23 +136,23 @@ export default function SubscribeSuccess() {
 
           {status === 'needs_auth' && (
             <>
-              <div className="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
-                <LogIn className="h-7 w-7 text-green-600" />
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-ink text-signal">
+                <LogIn className="h-7 w-7" />
               </div>
-              <h1 className="text-2xl font-bold text-gray-900 mb-2">One quick step</h1>
-              <p className="text-gray-600 text-sm mb-8">
-                Payment received. Sign in or create an account with the <strong>same email</strong> you used at checkout. Then connect your phone so Kaia can text you.
+              <h1 className="mb-2 font-display text-3xl font-medium text-ink">One quick step</h1>
+              <p className="mb-8 text-sm text-ink/65">
+                Payment received. Sign in with the <strong>same email</strong> you used at checkout. Then connect your phone so Kaia can text you.
               </p>
               <div className="flex flex-col gap-3">
                 <Link
                   href={loginHref}
-                  className="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold px-5 py-3 rounded-lg"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 font-semibold text-signal hover:bg-pine"
                 >
                   Sign in to unlock Pro
                 </Link>
                 <Link
                   href={signupHref}
-                  className="inline-flex items-center justify-center gap-2 border border-gray-300 text-gray-800 font-medium px-5 py-3 rounded-lg hover:bg-gray-50"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 px-5 py-3 font-medium text-ink hover:bg-white"
                 >
                   Create account
                 </Link>
@@ -162,12 +162,12 @@ export default function SubscribeSuccess() {
 
           {status === 'error' && (
             <>
-              <h1 className="text-2xl font-bold text-gray-900 mb-2">We hit a snag</h1>
-              <p className="text-gray-600 text-sm mb-6">{message}</p>
-              <p className="text-gray-500 text-xs mb-6">
+              <h1 className="mb-2 font-display text-3xl font-medium text-ink">We hit a snag</h1>
+              <p className="mb-6 text-sm text-ink/65">{message}</p>
+              <p className="mb-6 text-xs text-ink/45">
                 If you were charged, email {siteConfig.supportEmail} and we&apos;ll activate you right away.
               </p>
-              <Link href="/account" className="text-green-700 font-semibold text-sm">
+              <Link href="/account" className="text-sm font-semibold text-pine hover:text-ink">
                 Go to account →
               </Link>
             </>

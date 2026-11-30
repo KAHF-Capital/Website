@@ -58,7 +58,7 @@ export default function KimiBacktestResult() {
   const pending = job && (job.status === 'queued' || job.status === 'running');
 
   return (
-    <div className="flex min-h-screen flex-col bg-gray-50">
+    <div className="flex min-h-screen flex-col bg-paper text-ink">
       <Head>
         <title>{job ? `$${job.ticker} backtest · Kaia` : 'Backtest · Kaia'}</title>
         <meta name="robots" content="noindex" />
@@ -78,7 +78,7 @@ export default function KimiBacktestResult() {
                   <p className="text-xs font-semibold uppercase tracking-wider text-green-700">
                     Structure comparison · ranked by {RANK_LABELS[job.rank_by] || job.rank_by}
                   </p>
-                  <h1 className="mt-1 text-3xl font-black text-gray-900">${job.ticker}</h1>
+                  <h1 className="mt-1 font-display text-4xl font-medium text-ink">${job.ticker}</h1>
                   <p className="mt-1 text-sm text-gray-600">
                     {job.source === 'alert' ? `From alert ${job.alert_id}` : job.source === 'web' ? 'Run from the web' : 'Run by text'} · {fmt.dateTime(job.created_at)}
                     {job.runtime_ms ? ` · ${fmt.ms(job.runtime_ms)}` : ''}

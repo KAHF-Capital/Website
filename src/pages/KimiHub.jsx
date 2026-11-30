@@ -31,17 +31,17 @@ const TABS = [
   { id: 'preferences', label: 'Preferences', icon: SlidersHorizontal }
 ];
 
-const inputCls = 'w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500';
-const btnPrimary = 'inline-flex items-center justify-center gap-2 rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-green-700 disabled:opacity-50';
-const btnSecondary = 'inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-800 transition-colors hover:bg-gray-50 disabled:opacity-50';
+const inputCls = 'w-full rounded-lg border border-ink/15 bg-white px-3 py-2 text-sm text-ink focus:border-pine focus:outline-none focus:ring-2 focus:ring-pine/30';
+const btnPrimary = 'inline-flex items-center justify-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-signal transition-colors hover:bg-pine disabled:opacity-50';
+const btnSecondary = 'inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 bg-white px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-paper disabled:opacity-50';
 
 function Card({ title, subtitle, children, className = '', action = null }) {
   return (
-    <section className={`rounded-2xl border border-gray-200 bg-white p-5 shadow-sm ${className}`}>
+    <section className={`rounded-2xl border border-ink/10 bg-white p-5 ${className}`}>
       {(title || action) && (
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
-            {title && <h2 className="text-base font-bold text-gray-900">{title}</h2>}
+            {title && <h2 className="font-display text-lg font-medium text-ink">{title}</h2>}
             {subtitle && <p className="mt-0.5 text-sm text-gray-500">{subtitle}</p>}
           </div>
           {action}
@@ -148,7 +148,7 @@ function SetupPanel({ api, profile, config, onProfile, onVerified }) {
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <Card title="Your number" subtitle="Kaia texts this number and answers texts from it.">
           <div className="flex items-center gap-3">
-            <CheckCircle2 className="h-6 w-6 text-green-600" />
+            <CheckCircle2 className="h-6 w-6 text-pine" />
           <div>
               <div className="font-mono text-lg font-semibold text-gray-900">{profile.phone_masked}</div>
               <div className="text-xs text-gray-500">
@@ -208,13 +208,13 @@ function SetupPanel({ api, profile, config, onProfile, onVerified }) {
             <input id="kimi-code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="123456" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} className={`${inputCls} mt-1.5 w-40 font-mono tracking-widest`} />
                     </div>
           <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-gray-200 bg-gray-50 p-4">
-            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-gray-300 text-green-600" />
+            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-gray-300 text-pine" />
                         <span className="text-xs leading-relaxed text-gray-700">
               <span className="font-semibold text-gray-900">3. </span>
               {config.consent.text}{' '}
-              <Link href="/about#sms" onClick={(e) => e.stopPropagation()} className="font-semibold text-green-700 hover:text-green-800">Text terms</Link>
+              <Link href="/about#sms" onClick={(e) => e.stopPropagation()} className="font-semibold text-pine hover:text-ink">Text terms</Link>
               {' · '}
-              <Link href="/about#privacy" onClick={(e) => e.stopPropagation()} className="font-semibold text-green-700 hover:text-green-800">Privacy</Link>
+              <Link href="/about#privacy" onClick={(e) => e.stopPropagation()} className="font-semibold text-pine hover:text-ink">Privacy</Link>
                         </span>
                       </label>
           {error && <Notice>{error}</Notice>}
@@ -228,13 +228,13 @@ function SetupPanel({ api, profile, config, onProfile, onVerified }) {
       <Card title="What you'll get">
         <ul className="space-y-3 text-sm text-gray-700">
           <li className="flex gap-2.5">
-            <Bell className="mt-0.5 h-4 w-4 shrink-0 text-green-600" /> A text when KAHF&apos;s dark pool backend flags an unusual print, filtered by your watchlist and limits.
+            <Bell className="mt-0.5 h-4 w-4 shrink-0 text-pine" /> A text when KAHF&apos;s dark pool backend flags an unusual print, filtered by your watchlist and limits.
           </li>
           <li className="flex gap-2.5">
-            <FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-green-600" /> Reply BT and Kaia backtests call, put and straddle structures on it, then texts you the ranking.
+            <FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-pine" /> Reply BT and Kaia backtests call, put and straddle structures on it, then texts you the ranking.
           </li>
           <li className="flex gap-2.5">
-            <PauseCircle className="mt-0.5 h-4 w-4 shrink-0 text-green-600" /> Quiet hours, daily caps, digests and PAUSE whenever you want fewer texts.
+            <PauseCircle className="mt-0.5 h-4 w-4 shrink-0 text-pine" /> Quiet hours, daily caps, digests and PAUSE whenever you want fewer texts.
           </li>
         </ul>
         <div className="mt-5">
@@ -305,16 +305,16 @@ function ChatPanel({ api }) {
                         return (
     <Card title="Chat with Kaia" subtitle="One conversation and memory across iMessage, SMS and the web.">
       <div className="flex h-[520px] flex-col">
-        <div className="flex-1 space-y-3 overflow-y-auto rounded-xl bg-gray-50 p-4">
+        <div className="flex-1 space-y-3 overflow-y-auto rounded-xl bg-paper p-4">
           {!messages.length && <p className="py-16 text-center text-sm text-gray-500">Ask about a ticker ($NVDA), reply MORE to an alert, or type BT $CSX to compare structures.</p>}
           {messages.map((m) => {
             const mine = m.direction === 'inbound';
             return (
               <div key={m.id} className={`flex flex-col ${mine ? 'items-end' : 'items-start'}`}>
-                <div className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2 text-sm leading-relaxed ${mine ? 'rounded-br-sm bg-green-600 text-white' : 'rounded-bl-sm border border-gray-200 bg-white text-gray-900'} ${m.pending ? 'opacity-60' : ''}`}>
+                <div className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2 text-sm leading-relaxed ${mine ? 'rounded-br-sm bg-ink text-paper' : 'rounded-bl-sm border border-ink/10 bg-white text-ink'} ${m.pending ? 'opacity-60' : ''}`}>
                               {m.body}
                   {m.related_backtest_id && !mine && (
-                    <Link href={`/kimi/backtests/${m.related_backtest_id}`} className="mt-1.5 block text-xs font-semibold text-green-700 hover:underline">
+                    <Link href={`/kimi/backtests/${m.related_backtest_id}`} className="mt-1.5 block text-xs font-semibold text-pine hover:underline">
                       Open results
                                   </Link>
                               )}
@@ -327,7 +327,7 @@ function ChatPanel({ api }) {
                             </span>
                   {!mine && m.kind === 'reply' && (
                     <span className="inline-flex gap-1 normal-case">
-                      <button type="button" aria-label="Helpful" onClick={() => rate(m.id, 'up')} className={rated[m.id] === 'up' ? 'text-green-600' : 'hover:text-gray-600'}>
+                      <button type="button" aria-label="Helpful" onClick={() => rate(m.id, 'up')} className={rated[m.id] === 'up' ? 'text-pine' : 'hover:text-gray-600'}>
                         <ThumbsUp className="h-3 w-3" />
                       </button>
                       <button type="button" aria-label="Not helpful" onClick={() => rate(m.id, 'down')} className={rated[m.id] === 'down' ? 'text-red-500' : 'hover:text-gray-600'}>
@@ -386,7 +386,7 @@ export function structureName(s) {
 
 function ReturnPill({ value }) {
   if (typeof value !== 'number') return <span className="text-gray-400">—</span>;
-  return <span className={value >= 0 ? 'text-green-700' : 'text-red-600'}>{fmt.pct(value, 2, true)}</span>;
+  return <span className={value >= 0 ? 'text-pine' : 'text-red-600'}>{fmt.pct(value, 2, true)}</span>;
 }
 
 function AlertsPanel({ api }) {
@@ -426,7 +426,7 @@ function AlertsPanel({ api }) {
             <div key={a.alert_id} className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
                           <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <Link href={`/kimi/alerts/${encodeURIComponent(a.alert_id)}`} className="text-lg font-black text-gray-900 hover:text-green-700">
+                  <Link href={`/kimi/alerts/${encodeURIComponent(a.alert_id)}`} className="font-display text-2xl font-medium text-ink hover:text-pine">
                     ${a.ticker}
                   </Link>
                   <span className="text-xs text-gray-500">{fmt.date(a.signal_date)} · sent {fmt.dateTime(a.sent_at)}</span>
@@ -493,7 +493,7 @@ function BacktestsPanel({ api }) {
               {rows.map((b) => (
                 <tr key={b.id} className="hover:bg-gray-50">
                   <td className="py-2 pr-3 font-bold">
-                    <Link href={`/kimi/backtests/${b.id}`} className="hover:text-green-700">${b.ticker}</Link>
+                    <Link href={`/kimi/backtests/${b.id}`} className="hover:text-pine">${b.ticker}</Link>
                   </td>
                   <td className="py-2 pr-3 capitalize">{b.status}</td>
                   <td className="py-2 pr-3">{b.summary_metrics?.label || '—'}</td>
@@ -522,7 +522,7 @@ function Toggle({ checked, onChange, label, hint }) {
         <span className="block text-sm font-semibold text-gray-900">{label}</span>
         {hint && <span className="block text-xs text-gray-500">{hint}</span>}
       </span>
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="h-4 w-4 rounded border-gray-300 text-green-600" />
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="h-4 w-4 rounded border-gray-300 text-pine" />
                     </label>
   );
 }
@@ -597,7 +597,7 @@ function PreferencesPanel({ api, profile, config, onProfile }) {
               ['custom', 'Only my tickers and sectors']
             ].map(([v, label]) => (
               <label key={v} className="flex items-center gap-2 text-sm text-gray-800">
-                <input type="radio" name="mode" checked={form.mode === v} onChange={() => set({ mode: v })} className="text-green-600" /> {label}
+                <input type="radio" name="mode" checked={form.mode === v} onChange={() => set({ mode: v })} className="text-pine" /> {label}
                     </label>
             ))}
                   </div>
@@ -616,7 +616,7 @@ function PreferencesPanel({ api, profile, config, onProfile }) {
                     type="button"
                     disabled={form.mode !== 'custom'}
                     onClick={() => set({ sectors: on ? form.sectors.filter((x) => x !== s) : [...form.sectors, s] })}
-                    className={`rounded-full border px-3 py-1 text-xs ${on ? 'border-green-600 bg-green-50 text-green-800' : 'border-gray-200 text-gray-600'} disabled:opacity-40`}
+                    className={`rounded-full border px-3 py-1 text-xs ${on ? 'border-pine bg-signal/40 text-ink' : 'border-ink/15 text-ink/55'} disabled:opacity-40`}
                   >
                     {s}
                   </button>
@@ -691,7 +691,7 @@ function PreferencesPanel({ api, profile, config, onProfile }) {
         <button type="submit" className={btnPrimary} disabled={busy}>
           {busy && <Loader2 className="h-4 w-4 animate-spin" />} Save preferences
         </button>
-        {status && <span className="text-sm font-semibold text-green-700">{status}</span>}
+        {status && <span className="text-sm font-semibold text-pine">{status}</span>}
                 </div>
     </form>
   );
@@ -731,11 +731,11 @@ export default function KimiHub() {
     if (!p.sms_enabled) return ['Phone not connected', 'bg-amber-100 text-amber-800'];
     if (p.opted_out) return ['Texts off', 'bg-gray-200 text-gray-700'];
     if (p.paused_until) return [`Paused until ${fmt.dateTime(p.paused_until)}`, 'bg-gray-200 text-gray-700'];
-    return [`Texting ${p.phone_masked}`, 'bg-green-100 text-green-800'];
+    return [`Texting ${p.phone_masked}`, 'bg-signal/40 text-ink'];
   }, [data]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-gray-50">
+    <div className="flex min-h-screen flex-col bg-paper text-ink">
       <Head>
         <title>Kaia · KAHF Capital</title>
         <meta name="robots" content="noindex" />
@@ -744,8 +744,8 @@ export default function KimiHub() {
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-green-700">Kaia by KAHF Capital</p>
-            <h1 className="mt-1 text-3xl font-black tracking-tight text-gray-900">Your Kaia</h1>
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-pine">Kaia by KAHF Capital</p>
+            <h1 className="mt-1 font-display text-4xl font-medium tracking-tight text-ink">Your Kaia</h1>
           </div>
           {statusPill && <span className={`self-start rounded-full px-3 py-1 text-xs font-semibold sm:self-auto ${statusPill[1]}`}>{statusPill[0]}</span>}
                 </div>
@@ -760,17 +760,17 @@ export default function KimiHub() {
           <div className="flex justify-center py-20"><Loader2 className="h-6 w-6 animate-spin text-gray-400" /></div>
         ) : !signedIn ? (
           <Card className="mx-auto max-w-lg text-center">
-            <p className="text-xs font-semibold uppercase tracking-wider text-green-700">Kaia</p>
-            <h2 className="mt-2 text-2xl font-black tracking-tight text-gray-900">She texts you when a read clears.</h2>
-            <p className="mt-2 text-sm leading-relaxed text-gray-600">
-              Start a 7-day free trial. After checkout, sign in with that email and connect your phone. That’s the whole setup.
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-pine">Kaia</p>
+            <h2 className="mt-2 font-display text-3xl font-medium tracking-tight text-ink">She texts you when a read clears.</h2>
+            <p className="mt-2 text-sm leading-relaxed text-ink/65">
+              Create an account first. You’ll start the trial already signed in, and come back that way after checkout.
             </p>
             <div className="mt-5 flex flex-col justify-center gap-2 sm:flex-row">
-              <Link href="/pricing" className={btnPrimary}>Start free trial</Link>
+              <Link href="/signup?redirect=/pricing" className={btnPrimary}>Create account</Link>
               <Link href="/login?redirect=/kimi" className={btnSecondary}>Already subscribed? Sign in</Link>
             </div>
             <p className="mt-4 text-xs text-gray-500">
-              <Link href="/wins" className="font-semibold text-green-700 hover:text-green-800">See her track record</Link>
+              <Link href="/wins" className="font-semibold text-pine hover:text-ink">See her track record</Link>
               {' '}before you start.
             </p>
           </Card>
@@ -781,10 +781,10 @@ export default function KimiHub() {
         ) : (
           <>
             {user && !subscribed && (
-              <div className="mb-5 flex flex-col items-start justify-between gap-3 rounded-2xl border border-green-200 bg-green-50 px-4 py-3 sm:flex-row sm:items-center">
-                <p className="text-sm text-gray-800">
-                  <span className="font-semibold text-gray-900">Her texts come with the trial.</span>{' '}
-                  Connect a phone after checkout and she writes when a read clears.
+              <div className="mb-5 flex flex-col items-start justify-between gap-3 rounded-2xl bg-ink px-4 py-3 text-paper sm:flex-row sm:items-center">
+                <p className="text-sm text-paper/80">
+                  <span className="font-semibold text-paper">Her texts come with the trial.</span>{' '}
+                  You’re signed in. After checkout, connect your phone and she writes when a read clears.
                 </p>
                 <Link href="/pricing" className={`${btnPrimary} shrink-0`}>Start free trial</Link>
               </div>
@@ -797,7 +797,7 @@ export default function KimiHub() {
                     key={t.id}
                     type="button"
                     onClick={() => setTab(t.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${active === t.id ? 'bg-gray-900 text-white' : 'border border-gray-200 bg-white text-gray-700 hover:bg-gray-100'}`}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition-colors ${active === t.id ? 'bg-ink text-signal' : 'border border-ink/10 bg-white text-ink/70 hover:text-ink'}`}
                   >
                     <Icon className="h-4 w-4" /> {t.label}
                   </button>

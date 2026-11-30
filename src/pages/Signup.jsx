@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import { Mail, Lock, User, Eye, EyeOff, AlertCircle, CheckCircle } from 'lucide-react';
 import { signUp, signInWithGoogle } from '../../lib/firebase';
 import { useAuth } from '../context/AuthContext';
+import { safeInternalPath } from '../../lib/auth-path';
 import Header from '../components/Header';
 import Footer from './Footer';
 
@@ -18,13 +19,12 @@ export default function Signup() {
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
   const { redirect } = router.query;
+  const nextPath = safeInternalPath(redirect, '/pricing');
 
-  // Redirect if already logged in
   useEffect(() => {
-    if (!authLoading && user) {
-      router.push(redirect || '/');
-    }
-  }, [user, authLoading, router, redirect]);
+    if (!router.isReady || authLoading || !user) return;
+    router.push(nextPath);
+  }, [router.isReady, user, authLoading, router, nextPath]);
 
   // Password strength indicators
   const passwordChecks = {
@@ -55,7 +55,7 @@ export default function Signup() {
     const result = await signUp(email, password, name);
     
     if (result.success) {
-      router.push(redirect || '/');
+      router.push(nextPath);
     } else {
       setError(result.error);
     }
@@ -70,7 +70,7 @@ export default function Signup() {
     const result = await signInWithGoogle();
     
     if (result.success) {
-      router.push(redirect || '/');
+      router.push(nextPath);
     } else {
       setError(result.error);
     }
@@ -80,25 +80,23 @@ export default function Signup() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-600"></div>
+      <div className="min-h-screen bg-paper flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-ink"></div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper text-ink">
       <Header />
       
       <div className="max-w-md mx-auto px-4 py-12">
-        <div className="bg-white rounded-lg shadow-lg p-8">
+        <div className="rounded-3xl border border-ink/10 bg-white p-8">
           {/* Header */}
           <div className="text-center mb-8">
-            <h1 className="text-2xl font-bold text-gray-900 mb-2">Create your account</h1>
-            <p className="text-gray-600">
-              Use this after checkout, with the same email, so you can connect your phone.{' '}
-              <Link href="/pricing" className="font-semibold text-green-700 hover:text-green-800">Start the free trial</Link>
-              {' '}if you haven’t yet.
+            <h1 className="mb-2 font-display text-3xl font-medium text-ink">Create your account</h1>
+            <p className="text-ink/65">
+              You’ll start the free trial already signed in, and come back that way after checkout.
             </p>
           </div>
 
@@ -257,7 +255,7 @@ export default function Signup() {
             <button
               type="submit"
               disabled={loading || !isPasswordStrong || password !== confirmPassword}
-              className="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full rounded-full bg-ink py-3 font-semibold text-signal transition-colors hover:bg-pine disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading ? 'Creating account...' : 'Create Account'}
             </button>
@@ -278,7 +276,7 @@ export default function Signup() {
           {/* Sign In Link */}
           <p className="mt-6 text-center text-gray-600">
             Already have an account?{' '}
-            <Link href="/login" className="text-green-600 hover:text-green-700 font-medium">
+            <Link href={nextPath === '/pricing' ? '/login?redirect=/pricing' : `/login?redirect=${encodeURIComponent(nextPath)}`} className="font-medium text-pine hover:text-ink">
               Sign in
             </Link>
           </p>

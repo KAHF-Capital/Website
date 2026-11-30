@@ -6,6 +6,8 @@ import Header from '../components/Header';
 import Footer from './Footer';
 import GrowthChart from '../components/GrowthChart';
 import { track } from '../../lib/analytics';
+import { useAuth } from '../context/AuthContext';
+import { pricingEntry } from '../../lib/auth-path';
 
 // A read counts as "new" if the pipeline published it in the last 48h
 // (found_at), falling back to the signal date for older reads without a stamp.
@@ -16,6 +18,8 @@ function isNewRead(a) {
 }
 
 export default function Wins() {
+  const { user } = useAuth();
+  const trialHref = pricingEntry(user);
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -101,7 +105,7 @@ export default function Wins() {
                   7-day free trial, then you connect your phone.
                 </p>
                 <Link
-                  href="/pricing"
+                  href={trialHref}
                   onClick={() => track('wins_cta_clicked', { source: 'summary' })}
                   className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-signal px-4 py-2.5 text-sm font-semibold text-ink hover:bg-white"
                 >
@@ -182,7 +186,7 @@ export default function Wins() {
                   Start a 7-day free trial. After checkout, connect your phone and she texts you when a read clears the same gates.
                 </p>
                 <Link
-                  href="/pricing"
+                  href={trialHref}
                   onClick={() => track('wins_cta_clicked', { source: 'closing' })}
                   className="mt-6 inline-flex items-center gap-2 rounded-full bg-signal px-6 py-3 text-sm font-semibold text-ink hover:bg-white"
                 >

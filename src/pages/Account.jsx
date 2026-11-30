@@ -38,8 +38,8 @@ export default function Account() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-600"></div>
+      <div className="flex min-h-screen items-center justify-center bg-paper">
+        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-ink"></div>
       </div>
     );
   }
@@ -49,7 +49,7 @@ export default function Account() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper text-ink">
       <Header />
       
       <div className="max-w-4xl mx-auto px-4 py-8">
@@ -59,11 +59,11 @@ export default function Account() {
           Back to Home
         </Link>
 
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Account Settings</h1>
+        <h1 className="mb-8 font-display text-4xl font-medium text-ink">Account</h1>
 
         <div className="space-y-6">
           {/* Profile Section */}
-          <div className="bg-white rounded-lg border border-gray-200 p-6">
+          <div className="rounded-2xl border border-ink/10 bg-white p-6">
             <div className="flex items-center mb-4">
               <User className="h-5 w-5 text-green-600 mr-2" />
               <h2 className="text-xl font-semibold text-gray-900">Profile</h2>
@@ -98,7 +98,7 @@ export default function Account() {
           </div>
 
           {/* Subscription Section */}
-          <div className="bg-white rounded-lg border border-gray-200 p-6">
+          <div className="rounded-2xl border border-ink/10 bg-white p-6">
             <div className="flex items-center mb-4">
               <CreditCard className="h-5 w-5 text-green-600 mr-2" />
               <h2 className="text-xl font-semibold text-gray-900">Subscription</h2>
@@ -106,13 +106,13 @@ export default function Account() {
             
             {hasActiveSubscription() ? (
               <div className="space-y-4">
-                <div className="flex items-center p-4 bg-green-50 rounded-lg">
-                  <Zap className="h-6 w-6 text-green-600 mr-3" />
+                <div className="flex items-center rounded-2xl bg-ink p-4 text-paper">
+                  <Zap className="mr-3 h-6 w-6 text-signal" />
                   <div>
-                    <p className="font-semibold text-green-800">
+                    <p className="font-semibold text-signal">
                       {userData?.subscription?.status === 'trialing' ? 'Pro Trial' : 'Pro Active'}
                     </p>
-                    <p className="text-sm text-green-700">
+                    <p className="text-sm text-paper/70">
                       {userData?.subscription?.status === 'trialing'
                         ? 'Your trial includes Kaia’s texts. Connect your phone if you haven’t yet.'
                         : 'Kaia texts this account when a read clears.'}
@@ -123,7 +123,7 @@ export default function Account() {
                 <div className="flex flex-wrap gap-2">
                   <Link
                     href="/kimi"
-                    className="inline-flex items-center bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium transition-colors"
+                    className="inline-flex items-center rounded-full bg-ink px-4 py-2 font-semibold text-signal transition-colors hover:bg-pine"
                   >
                     <Zap className="h-4 w-4 mr-2" />
                     Open Kaia
@@ -145,7 +145,7 @@ export default function Account() {
                 </p>
                 <Link
                   href="/pricing"
-                  className="inline-flex items-center bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-colors"
+                  className="inline-flex items-center rounded-full bg-ink px-6 py-3 font-semibold text-signal transition-colors hover:bg-pine"
                 >
                   <Zap className="h-5 w-5 mr-2" />
                   Start 7-day free trial

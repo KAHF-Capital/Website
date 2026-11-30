@@ -11,6 +11,8 @@ import usePageScroll from '../components/usePageScroll';
 import BrandMark from '../components/BrandMark';
 import { siteConfig } from '../../lib/site-config';
 import { track } from '../../lib/analytics';
+import { useAuth } from '../context/AuthContext';
+import { pricingEntry } from '../../lib/auth-path';
 
 const STEPS = [
   {
@@ -202,6 +204,8 @@ function HeroMetric({ label, value, tone = 'paper' }) {
 }
 
 export default function Home() {
+  const { user } = useAuth();
+  const trialHref = pricingEntry(user);
   const stageRef = useRef(null);
   const [record, setRecord] = useState(null);
   const [failed, setFailed] = useState(false);
@@ -270,7 +274,7 @@ export default function Home() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
-                href="/pricing"
+                href={trialHref}
                 onClick={() => track('home_cta_clicked', { source: 'hero', product: 'kimmy' })}
                 className="inline-flex items-center justify-center rounded-full bg-signal px-7 py-3.5 text-base font-semibold text-ink transition-colors hover:bg-white"
               >
@@ -431,7 +435,7 @@ export default function Home() {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
-                href="/pricing"
+                href={trialHref}
                 onClick={() => track('home_cta_clicked', { source: 'closing', product: 'kimmy' })}
                 className="inline-flex items-center justify-center rounded-full bg-signal px-7 py-3.5 text-base font-semibold text-ink transition-colors hover:bg-white"
               >

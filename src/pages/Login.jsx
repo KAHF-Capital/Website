@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import { Mail, Lock, Eye, EyeOff, ArrowLeft, AlertCircle } from 'lucide-react';
 import { signIn, signInWithGoogle } from '../../lib/firebase';
 import { useAuth } from '../context/AuthContext';
+import { safeInternalPath, signupThen } from '../../lib/auth-path';
 import Header from '../components/Header';
 import Footer from './Footer';
 
@@ -16,13 +17,12 @@ export default function Login() {
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
   const { redirect } = router.query;
+  const nextPath = safeInternalPath(redirect, '/');
 
-  // Redirect if already logged in
   useEffect(() => {
-    if (!authLoading && user) {
-      router.push(redirect || '/');
-    }
-  }, [user, authLoading, router, redirect]);
+    if (!router.isReady || authLoading || !user) return;
+    router.push(nextPath);
+  }, [router.isReady, user, authLoading, router, nextPath]);
 
   const handleEmailSignIn = async (e) => {
     e.preventDefault();
@@ -32,7 +32,7 @@ export default function Login() {
     const result = await signIn(email, password);
     
     if (result.success) {
-      router.push(redirect || '/');
+      router.push(nextPath);
     } else {
       setError(result.error);
     }
@@ -47,7 +47,7 @@ export default function Login() {
     const result = await signInWithGoogle();
     
     if (result.success) {
-      router.push(redirect || '/');
+      router.push(nextPath);
     } else {
       setError(result.error);
     }
@@ -57,22 +57,22 @@ export default function Login() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-600"></div>
+      <div className="min-h-screen bg-paper flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-ink"></div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper text-ink">
       <Header />
       
       <div className="max-w-md mx-auto px-4 py-12">
-        <div className="bg-white rounded-lg shadow-lg p-8">
+        <div className="rounded-3xl border border-ink/10 bg-white p-8">
           {/* Header */}
           <div className="text-center mb-8">
-            <h1 className="text-2xl font-bold text-gray-900 mb-2">Welcome back</h1>
-            <p className="text-gray-600">Sign in to open Kaia and connect your phone.</p>
+            <h1 className="mb-2 font-display text-3xl font-medium text-ink">Welcome back</h1>
+            <p className="text-ink/65">Sign in to open Kaia and connect your phone.</p>
           </div>
 
           {/* Error Message */}
@@ -161,7 +161,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full rounded-full bg-ink py-3 font-semibold text-signal transition-colors hover:bg-pine disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading ? 'Signing in...' : 'Sign In'}
             </button>
@@ -170,16 +170,9 @@ export default function Login() {
           {/* Sign Up Link */}
           <p className="mt-6 text-center text-gray-600">
             New here?{' '}
-            <Link href="/pricing" className="text-green-600 hover:text-green-700 font-medium">
-              Start a free trial
-            </Link>
-          </p>
-          <p className="mt-2 text-center text-sm text-gray-500">
-            Already paid?{' '}
-            <Link href="/signup" className="font-medium text-green-700 hover:text-green-800">
+            <Link href={signupThen(nextPath === '/' ? '/pricing' : nextPath)} className="font-medium text-pine hover:text-ink">
               Create an account
             </Link>
-            {' '}with that email.
           </p>
         </div>
       </div>

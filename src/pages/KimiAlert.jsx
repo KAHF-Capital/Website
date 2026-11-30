@@ -68,7 +68,7 @@ export default function KimiAlert() {
   const a = data?.alert;
   const fr = a?.forward_returns;
   return (
-    <div className="flex min-h-screen flex-col bg-gray-50">
+    <div className="flex min-h-screen flex-col bg-paper text-ink">
       <Head>
         <title>{a ? `$${a.ticker} alert · Kaia` : 'Alert · Kaia'}</title>
         <meta name="robots" content="noindex" />
@@ -88,7 +88,7 @@ export default function KimiAlert() {
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-green-700">Dark pool alert</p>
-                  <h1 className="mt-1 text-3xl font-black text-gray-900">${a.ticker}</h1>
+                  <h1 className="mt-1 font-display text-4xl font-medium text-ink">${a.ticker}</h1>
                   <p className="mt-1 text-sm text-gray-600">
                     Signal {fmt.date(a.signal_date)} · sent {fmt.dateTime(a.sent_at)}
                   </p>

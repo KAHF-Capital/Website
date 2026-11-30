@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import { track } from '../../lib/analytics';
 import BrandMark from './BrandMark';
+import { pricingEntry, signupThen } from '../../lib/auth-path';
 
 const navigationItems = [
   { href: '/kimi', label: 'Kaia', primary: true },
@@ -23,8 +24,9 @@ export default function Header() {
   const isActiveRoute = (href) =>
     router.pathname === href || router.pathname.startsWith(`${href}/`);
   const isHome = router.pathname === '/';
-  const ctaHref = '/kimi';
+  const ctaHref = !user ? signupThen('/pricing') : hasActiveSubscription() ? '/kimi' : '/pricing';
   const ctaLabel = 'Get her texts';
+  const hrefFor = (href) => (href === '/pricing' ? pricingEntry(user) : href);
   const closeMenu = () => setIsMobileMenuOpen(false);
 
   const handleSignOut = async () => {
@@ -48,7 +50,7 @@ export default function Header() {
     return (
       <Link
         key={item.href}
-        href={item.href}
+        href={hrefFor(item.href)}
         className={cls}
         onClick={() => track('nav_click', { href: item.href })}
       >
@@ -252,7 +254,7 @@ export default function Header() {
                 return (
                   <Link
                     key={item.href}
-                    href={item.href}
+                    href={hrefFor(item.href)}
                     className={`w-full text-left px-3 py-3 rounded-md font-medium transition-colors flex items-center gap-2 ${
                       isActive ? 'text-ink bg-signal/40' : 'text-ink/80 hover:text-ink hover:bg-ink/5'
                     }`}

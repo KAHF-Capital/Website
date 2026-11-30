@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { Check, ShieldCheck, ArrowRight, Phone, MessageCircle } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from './Footer';
 import { siteConfig, buildCheckoutUrl } from '../../lib/site-config';
 import { track, readReferralCookie } from '../../lib/analytics';
 import { useAuth } from '../context/AuthContext';
+import { signupThen } from '../../lib/auth-path';
 
 const INCLUDED = [
   'A text when a name clears every gate',
@@ -17,23 +19,41 @@ const INCLUDED = [
 
 const STEPS = [
   { n: '1', title: 'Start the trial', body: 'Checkout takes about a minute. A card starts the 7 days.' },
-  { n: '2', title: 'Connect your phone', body: 'Sign in with the same email, then verify your number.' },
+  { n: '2', title: 'Connect your phone', body: 'You’re already signed in. Verify your number, and she can text it.' },
   { n: '3', title: 'She texts you', body: 'Kaia writes when a tradeable read clears. Quiet days stay quiet.' }
 ];
 
 export default function Pricing() {
-  const { user } = useAuth();
+  const router = useRouter();
+  const { user, loading: authLoading } = useAuth();
   const [period, setPeriod] = useState('annual');
   const [refCode, setRefCode] = useState(null);
 
   useEffect(() => {
+    if (authLoading) return;
+    if (!user) {
+      router.replace(signupThen('/pricing'));
+      return;
+    }
     setRefCode(readReferralCookie());
     track('pricing_page_viewed');
-  }, []);
+  }, [authLoading, user, router]);
 
   const monthly = siteConfig.pricing.proMonthly;
   const annual = siteConfig.pricing.proAnnual;
   const activePlan = period === 'annual' ? annual : monthly;
+
+  if (authLoading || !user) {
+    return (
+      <div className="min-h-screen bg-paper text-ink">
+        <Head><title>Pricing — Kaia by KAHF Capital</title></Head>
+        <Header />
+        <div className="flex justify-center py-24">
+          <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-ink" />
+        </div>
+      </div>
+    );
+  }
 
   const checkoutUrl = buildCheckoutUrl(activePlan.checkoutUrl, {
     email: user?.email,
@@ -116,9 +136,7 @@ export default function Pricing() {
             <ArrowRight className="h-4 w-4" />
           </a>
           <p className="relative mt-3 text-center text-xs leading-relaxed text-paper/45">
-            {user
-              ? `Checkout is tied to ${user.email}. After payment you’ll connect your phone.`
-              : 'No account needed to start. Use the same email afterward so Pro unlocks on your phone.'}
+            Checkout is tied to {user.email}. You’ll come back signed in, then connect your phone.
           </p>
           <p className="relative mt-2 text-center text-xs leading-relaxed text-paper/45">
             After the {siteConfig.trial.days}-day trial, this plan renews automatically at{' '}
