@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import './helpers.mjs';
-import { evaluateDelivery, isMarketHours, isQuietHours, watchlistMatch } from '../../lib/kimi/alert-engine.js';
+import { evaluateDelivery, isMarketHours, isQuietHours, playbookStructureMatch, watchlistMatch } from '../../lib/kimi/alert-engine.js';
 import { withDefaultPreferences } from '../../lib/kimi/store.js';
 
 const night = { enabled: true, start: '22:00', end: '07:00' };
@@ -73,6 +73,18 @@ test('gates run in the documented order with reason codes', () => {
   assert.equal(r({ preferences: { market_hours_only: true } }, { now: new Date('2026-11-05T22:00:00Z') }), 'market_hours');
   assert.equal(r({}), 'eligible');
   assert.equal(r({ paused_until: '2026-11-01T00:00:00Z' }), 'eligible'); // expired pause
+});
+
+test('a playbook limits texts to the scored structures they named; the website watchlist still wins first', () => {
+  assert.equal(playbookStructureMatch({ structures: [] }, { structure: 'put' }), true);
+  assert.equal(playbookStructureMatch({ structures: ['iron_condor'] }, { structure: 'put' }), true);
+  assert.equal(playbookStructureMatch({ structures: ['call', 'iron_condor'] }, { structure: 'put' }), false);
+  assert.equal(playbookStructureMatch({ structures: ['call', 'iron_condor'] }, { structure: 'call' }), true);
+  const callOnly = profile({ playbook: { structures: ['call'] } });
+  assert.equal(evaluateDelivery({ profile: callOnly, signal: { ...signal, structure: 'straddle' }, now: at }).reason, 'playbook_structure');
+  assert.equal(evaluateDelivery({ profile: callOnly, signal: { ...signal, structure: 'call' }, now: at }).eligible, true);
+  const missed = profile({ playbook: { structures: ['call'] }, preferences: { watchlist: { mode: 'custom', tickers: ['NVDA'] } } });
+  assert.equal(evaluateDelivery({ profile: missed, signal: { ...signal, structure: 'call' }, now: at }).reason, 'watchlist_miss');
 });
 
 test('min notional is a personal filter and passes signals without a notional', () => {

@@ -143,7 +143,7 @@ export default function About({ page = 'about' }) {
               All content on kahfcapital.com, in Kaia’s texts, in backtests, and in the track record is general research and education. It is impersonal. It is not based on your finances, tax situation, risk tolerance, portfolio, or investment objectives, and we do not collect that information to tailor a recommendation.
             </p>
             <p>
-              We will not tell you to buy, sell, or hold a security, and we do not route or place orders. A structure named in a text, such as a call, put, or straddle, describes how the read was scored. It is not a recommendation that the structure is appropriate for you, and it is not an offer or a solicitation.
+              You can ask Kaia about a ticker, a structure, or what the data shows, including how a trader might think about buying, selling, or holding. That answer is research, not investment advice or a recommendation, and it is not an offer or a solicitation. We do not route or place orders. A structure named in an alert, such as a call, put, or straddle, describes how the read was scored. It is not a statement that the structure is appropriate for you.
             </p>
             <p>
               You are solely responsible for your decisions, including whether to trade, the contract, the size, the expiration, and the exit. Consider your own circumstances and, if you want advice, consult a registered adviser and a tax professional. Before trading options, read the{' '}

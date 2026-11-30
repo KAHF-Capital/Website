@@ -173,7 +173,7 @@ export function toolUseResponse(name, input, id = `tu_${Math.random().toString(3
 }
 
 export function classifyResponse(intent = 'market_question') {
-  return textResponse(JSON.stringify({ intent, frustrated: false, advice_request: false }), { input_tokens: 120, output_tokens: 20 });
+  return textResponse(JSON.stringify({ intent, frustrated: false }), { input_tokens: 120, output_tokens: 20 });
 }
 
 export function inbound(text, { from = '+14155550101', id = null, channel = 'imessage' } = {}) {
