@@ -9,6 +9,29 @@ import { COL, queryEvents } from '../../lib/kimi/store.js';
 import { getDb } from '../../lib/kimi/db.js';
 import webhook from '../../pages/api/kimi/webhooks/[provider].js';
 
+test('Sendblue createContact upserts the signup phone', async () => {
+  const calls = [];
+  const fetchImpl = async (url, init) => {
+    calls.push({ url, body: JSON.parse(init.body) });
+    return { ok: true, json: async () => ({ status: 'OK' }) };
+  };
+  const sb = new SendblueProvider({ apiKey: 'k', apiSecret: 's', fromNumber: '+15555550199', fetch: fetchImpl });
+  const result = await sb.createContact({
+    number: '(415) 555-0101',
+    firstName: 'Ada',
+    lastName: 'Lovelace',
+    email: 'ada@kahf.test',
+    plan: 'pro'
+  });
+  assert.equal(result.ok, true);
+  assert.equal(calls[0].url, 'https://api.sendblue.co/api/v2/contacts');
+  assert.equal(calls[0].body.number, '+14155550101');
+  assert.equal(calls[0].body.update_if_exists, true);
+  assert.equal(calls[0].body.first_name, 'Ada');
+  assert.equal(calls[0].body.email, 'ada@kahf.test');
+  assert.deepEqual(calls[0].body.tags, ['kahf', 'pro']);
+});
+
 test('Sendblue: accepts the configured signing secret and rejects everything else', () => {
   const sb = new SendblueProvider({ webhookSecret: 'sb-secret' });
   const body = JSON.stringify({ content: 'hi', from_number: '+14155550101', message_handle: 'h1' });
@@ -108,6 +131,18 @@ test('unknown numbers get only a signup link, at most once per 24h', async () =>
   assert.equal(provider.sent.length, 2);
   const toolCalls = await getDb().query(COL.toolCalls);
   assert.equal(toolCalls.length, 0, 'unknown numbers never reach tools');
+});
+
+test('a finished trial cannot keep texting Kaia', async () => {
+  const { provider } = setup({ clock: new TestClock('2026-11-05T15:00:00Z') });
+  await createUser({ plan: 'free' });
+  const first = await processInbound({ adapter: provider, inbound: { providerMessageId: 'free-1', from: '+14155550101', text: 'what did $NVDA print?', media: [] } });
+  assert.equal(first.status, 'plan_required');
+  assert.equal(provider.sent.length, 1);
+  assert.match(provider.sent[0].text, /active trial or Pro/);
+  const second = await processInbound({ adapter: provider, inbound: { providerMessageId: 'free-2', from: '+14155550101', text: 'hello again', media: [] } });
+  assert.equal(second.status, 'plan_required');
+  assert.equal(provider.sent.length, 1, 'the renewal notice is sent once per day');
 });
 
 test('verified numbers without consent are treated as unknown', async () => {

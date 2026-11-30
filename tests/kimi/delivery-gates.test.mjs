@@ -43,6 +43,7 @@ test('market hours: weekdays 9:30-16:00 ET, closed weekends and NYSE holidays', 
 function profile(overrides = {}) {
   return {
     user_id: 'u1',
+    plan: 'pro',
     timezone: 'America/New_York',
     paused_until: null,
     opted_out_at: null,
@@ -61,6 +62,11 @@ test('watchlist: all, custom tickers, sectors and muted tickers', () => {
   assert.equal(watchlistMatch(prefs({ mode: 'custom', tickers: ['NVDA'] }), signal), false);
   assert.equal(watchlistMatch(prefs({ mode: 'custom', tickers: ['CSX'] }), signal), true);
   assert.equal(watchlistMatch(prefs({ mode: 'custom', tickers: [], sectors: ['Industrials'] }), signal, 'Industrials'), true);
+});
+
+test('an inactive trial or plan does not receive alert texts', () => {
+  assert.equal(evaluateDelivery({ profile: profile({ plan: 'free' }), signal, now: at }).reason, 'plan_required');
+  assert.equal(evaluateDelivery({ profile: profile({ plan: 'pro' }), signal, now: at }).eligible, true);
 });
 
 test('gates run in the documented order with reason codes', () => {
