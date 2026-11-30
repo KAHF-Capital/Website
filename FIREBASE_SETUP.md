@@ -14,10 +14,12 @@ NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your-project.appspot.com
 NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=123456789
 NEXT_PUBLIC_FIREBASE_APP_ID=1:123456789:web:abcdef
 
-# Firebase Admin SDK (server-side)
-# Get from Firebase Console > Project Settings > Service Accounts
-# Generate new private key and paste the entire JSON as a single line
-FIREBASE_SERVICE_ACCOUNT_KEY={"type":"service_account","project_id":"..."}
+# Firebase Admin SDK (server-side). Required for ID-token checks, Stripe
+# linking, and Kimi. Use one of these, not all of them:
+#   FIREBASE_SERVICE_ACCOUNT_BASE64  (recommended for Vercel)
+#   FIREBASE_SERVICE_ACCOUNT_KEY     (raw JSON, one line)
+#   FIREBASE_ADMIN_PROJECT_ID + FIREBASE_ADMIN_CLIENT_EMAIL + FIREBASE_ADMIN_PRIVATE_KEY
+FIREBASE_SERVICE_ACCOUNT_BASE64=
 ```
 
 ### Stripe (Payments)
@@ -58,23 +60,12 @@ ADMIN_SECRET=your_random_admin_secret_here
 4. Choose a location (e.g., `us-central`)
 
 ### 4. Firestore Security Rules
-Replace the default rules with:
+Deploy the rules in `firestore.rules`. Do not use a rule that lets a signed-in user write their whole `users/{uid}` document. That document stores `subscription.status`, which is what the site treats as Pro, and a browser could set it to `active`.
 
-```javascript
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    // Users can only read/write their own document
-    match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-    }
-    
-    // Admin-only access for subscribers collection (legacy)
-    match /subscribers/{document=**} {
-      allow read, write: if false; // Server-side only
-    }
-  }
-}
+The checked-in rules let a user read and create only their own profile, force a new profile to `subscription.status == "free"`, and let them change `preferences` only. Stripe updates go through the Admin SDK, which bypasses rules. Every other collection (`pending_subscriptions`, `track_record`, `ai_usage`, `kimi_*`) is denied to the browser.
+
+```bash
+npx -y firebase-tools@latest deploy --only firestore:rules
 ```
 
 ### 5. Get Firebase Config
@@ -86,8 +77,14 @@ service cloud.firestore {
 ### 6. Generate Service Account Key (for Admin SDK)
 1. Go to **Project Settings** > **Service accounts**
 2. Click "Generate new private key"
-3. Download the JSON file
-4. Copy entire contents (minified to one line) to `FIREBASE_SERVICE_ACCOUNT_KEY`
+3. Download the JSON file and do not commit it
+4. Base64-encode that file and set `FIREBASE_SERVICE_ACCOUNT_BASE64` in `.env.local` and in Vercel
+
+PowerShell:
+
+```powershell
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("$HOME\Downloads\your-service-account.json"))
+```
 
 ---
 

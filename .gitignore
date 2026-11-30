@@ -54,3 +54,10 @@ preview-email.html
 # Kimi local dev store (seed data, onboarding codes, transcripts)
 /data/kimi-dev-store.json
 /data/kimi-dev-store.json.*
+
+# Firebase CLI logs and downloaded service-account keys
+firebase-debug.log
+firebase-debug.*.log
+ui-debug.log
+*firebase-adminsdk*.json
+serviceAccount*.json

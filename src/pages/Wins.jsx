@@ -110,7 +110,7 @@ export default function Wins() {
               </div>
 
               {/* Growth of $100k equity curve */}
-              <GrowthChart alerts={data.alerts} />
+              <GrowthChart alerts={data.alerts} showPeriods />
 
               {/* Alerts list */}
               <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden">

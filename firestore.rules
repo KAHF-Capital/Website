@@ -1,0 +1,235 @@
+rules_version = '2';
+// Prototype rules for the KAHF Capital web app.
+// The Admin SDK bypasses these rules. Browser access is limited to the
+// signed-in user's own users/{uid} document, and that user cannot change
+// billing fields. Review before deploying to production.
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: users
+// Document ID: Firebase Auth uid
+// Fields:
+//   - uid: string (required, immutable, must equal the document id and auth uid)
+//   - email: string (required on create, immutable, lowercase, must match the auth token)
+//   - displayName: string or null (required on create, immutable from the client)
+//   - photoURL: https URL or null (optional, immutable from the client, max 2000 chars)
+//   - createdAt: timestamp (required, server time, immutable)
+//   - updatedAt: timestamp (client may set this only when preferences change)
+//   - subscription: map (required)
+//       status: 'free' on client create. Afterwards only the Admin SDK may change it.
+//       stripeCustomerId: null on client create
+//       stripeSubscriptionId: null on client create
+//       The server may later add updatedAt inside this map. Clients cannot change the map.
+//   - preferences: map (required)
+//       minVolumeRatio: number 0 through 1000
+//       watchlist: list of up to 20 ticker strings, each 1 through 12 chars
+//       maxAlertsPerDay: int 1 through 100
+//
+// Subcollection: users/{uid}/usage/{period}
+//   Server-only message counters. Clients cannot read or write them.
+//
+// Server-only top-level collections (no client access):
+//   pending_subscriptions, track_record, ai_usage, and every kimi_* collection.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function usesAllowedProvider() {
+      return request.auth.token.firebase.sign_in_provider in ['password', 'google.com'];
+    }
+
+    function uidUnchanged(data) {
+      return data.uid == request.auth.uid;
+    }
+
+    function uidNotModified(data) {
+      return data.uid == resource.data.uid;
+    }
+
+    function isRecent(time) {
+      return time is timestamp
+        && time > request.time - duration.value(5, 'm')
+        && time <= request.time;
+    }
+
+    function isServerTime(time) {
+      return isRecent(time) && time == request.time;
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() >= 6
+        && email.size() <= 254
+        && email == email.lower()
+        && email.matches('^[a-z0-9._%+-]+@[a-z0-9.-]+[.][a-z]{2,}$');
+    }
+
+    function emailMatchesAuth(email) {
+      return request.auth.token.email is string
+        && email == request.auth.token.email.lower();
+    }
+
+    function isValidDisplayNameField(data) {
+      return !('displayName' in data)
+        || data.displayName == null
+        || (
+          data.displayName is string
+          && data.displayName.size() > 0
+          && data.displayName.size() <= 120
+        );
+    }
+
+    function isValidPhotoUrl(data) {
+      return !('photoURL' in data)
+        || data.photoURL == null
+        || (
+          data.photoURL is string
+          && data.photoURL.size() > 0
+          && data.photoURL.size() <= 2000
+          && data.photoURL.matches('^https://.*')
+        );
+    }
+
+    function isTicker(value) {
+      return value is string
+        && value.size() > 0
+        && value.size() <= 12
+        && value.matches('^[A-Za-z0-9.-]+$');
+    }
+
+    function isValidWatchlist(list) {
+      return list is list
+        && list.size() <= 20
+        && (list.size() < 1 || isTicker(list[0]))
+        && (list.size() < 2 || isTicker(list[1]))
+        && (list.size() < 3 || isTicker(list[2]))
+        && (list.size() < 4 || isTicker(list[3]))
+        && (list.size() < 5 || isTicker(list[4]))
+        && (list.size() < 6 || isTicker(list[5]))
+        && (list.size() < 7 || isTicker(list[6]))
+        && (list.size() < 8 || isTicker(list[7]))
+        && (list.size() < 9 || isTicker(list[8]))
+        && (list.size() < 10 || isTicker(list[9]))
+        && (list.size() < 11 || isTicker(list[10]))
+        && (list.size() < 12 || isTicker(list[11]))
+        && (list.size() < 13 || isTicker(list[12]))
+        && (list.size() < 14 || isTicker(list[13]))
+        && (list.size() < 15 || isTicker(list[14]))
+        && (list.size() < 16 || isTicker(list[15]))
+        && (list.size() < 17 || isTicker(list[16]))
+        && (list.size() < 18 || isTicker(list[17]))
+        && (list.size() < 19 || isTicker(list[18]))
+        && (list.size() < 20 || isTicker(list[19]));
+    }
+
+    function isValidPreferences(prefs) {
+      return prefs is map
+        && prefs.size() == 3
+        && prefs.keys().hasOnly(['minVolumeRatio', 'watchlist', 'maxAlertsPerDay'])
+        && prefs.minVolumeRatio is number
+        && prefs.minVolumeRatio >= 0
+        && prefs.minVolumeRatio <= 1000
+        && prefs.maxAlertsPerDay is int
+        && prefs.maxAlertsPerDay >= 1
+        && prefs.maxAlertsPerDay <= 100
+        && isValidWatchlist(prefs.watchlist);
+    }
+
+    function isFreeSubscription(sub) {
+      return sub is map
+        && sub.size() == 3
+        && sub.keys().hasOnly(['status', 'stripeCustomerId', 'stripeSubscriptionId'])
+        && sub.status == 'free'
+        && sub.stripeCustomerId == null
+        && sub.stripeSubscriptionId == null;
+    }
+
+    function fieldUnchanged(field) {
+      return (
+        !(field in request.resource.data) && !(field in resource.data)
+      ) || (
+        field in request.resource.data
+        && field in resource.data
+        && request.resource.data[field] == resource.data[field]
+      );
+    }
+
+    function isValidUserCreate(data) {
+      return data.keys().hasOnly([
+          'uid', 'email', 'displayName', 'photoURL', 'createdAt', 'subscription', 'preferences'
+        ])
+        && data.keys().hasAll([
+          'uid', 'email', 'displayName', 'createdAt', 'subscription', 'preferences'
+        ])
+        && isValidDisplayNameField(data)
+        && isValidPhotoUrl(data)
+        && isValidEmail(data.email)
+        && emailMatchesAuth(data.email)
+        && uidUnchanged(data)
+        && isServerTime(data.createdAt)
+        && isFreeSubscription(data.subscription)
+        && !('updatedAt' in data);
+    }
+
+    function isValidUserUpdate(data) {
+      return uidNotModified(data)
+        && data.keys().hasAll(['uid', 'email', 'createdAt', 'subscription', 'preferences'])
+        && fieldUnchanged('email')
+        && fieldUnchanged('createdAt')
+        && fieldUnchanged('subscription')
+        && fieldUnchanged('displayName')
+        && fieldUnchanged('photoURL')
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['preferences', 'updatedAt'])
+        && isServerTime(data.updatedAt);
+    }
+
+    // Called for both create and update.
+    function isValidUser(data, userId) {
+      return isOwner(userId)
+        && usesAllowedProvider()
+        && data is map
+        && data.uid is string
+        && data.uid.size() > 0
+        && data.uid.size() <= 128
+        && data.uid == userId
+        && isValidPreferences(data.preferences)
+        && (resource == null ? isValidUserCreate(data) : isValidUserUpdate(data));
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isValidUser(request.resource.data, userId);
+      allow update: if isValidUser(request.resource.data, userId);
+      allow delete: if false;
+
+      match /usage/{periodId} {
+        allow read, write: if false;
+      }
+    }
+
+    // Everything else, including pending_subscriptions, track_record,
+    // ai_usage, and kimi_*, is server-only.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

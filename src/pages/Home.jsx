@@ -19,7 +19,7 @@ const STEPS = [
   },
   {
     title: 'She scores the read',
-    body: 'Direction comes from the close versus the average print. The hit rate is walk-forward, using only history that existed on the signal day.'
+    body: 'Direction comes from the close versus the average print, and Kaia’s backtest of the structure over 2 years.'
   },
   {
     title: 'She texts you',
@@ -378,7 +378,7 @@ export default function Home() {
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-pine">The gates</p>
             <h2 className="mt-2 font-display text-4xl font-medium tracking-tight text-ink sm:text-5xl">What has to clear</h2>
             <p className="mt-4 leading-relaxed text-ink/65">
-              One miss and the name stays off your phone. These are the thresholds, not a slogan.
+              Five thresholds to ensure quality reads.
             </p>
           </div>
           <ul className="border-t border-ink/10">

@@ -1,6 +1,6 @@
 // Authentication Context Provider
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { auth, onAuthStateChanged, getUserData, logOut } from '../../lib/firebase';
+import { auth, onAuthStateChanged, getUserData, ensureUserProfile, logOut } from '../../lib/firebase';
 import { isProStatus } from '../../lib/subscription-access';
 
 const AuthContext = createContext({});
@@ -47,8 +47,16 @@ export function AuthProvider({ children }) {
       if (firebaseUser) {
         setUser(firebaseUser);
         
-        // Fetch additional user data from Firestore
+        // Fetch the profile. Older accounts were created while rules denied
+        // every write, so create the free profile on first sign-in if it's missing.
         let result = await getUserData(firebaseUser.uid);
+        if (!result.success && result.error === 'User not found') {
+          try {
+            result = await ensureUserProfile(firebaseUser);
+          } catch (err) {
+            console.error('Could not create profile', err);
+          }
+        }
         if (result.success) {
           setUserData(result.data);
         }
