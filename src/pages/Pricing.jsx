@@ -44,7 +44,7 @@ export default function Pricing() {
   });
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-paper text-ink">
       <Head>
         <title>Pricing — Kaia by KAHF Capital</title>
         <meta
@@ -54,54 +54,54 @@ export default function Pricing() {
       </Head>
       <Header />
 
-      <section className="px-4 py-12 bg-gradient-to-b from-green-50/70 via-white to-white sm:py-16">
+      <section className="px-4 py-12 sm:py-16">
         <div className="mx-auto max-w-xl text-center">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+          <div className="mb-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-pine">
             <ShieldCheck className="h-3.5 w-3.5" />
             7-day free trial · Cancel anytime
           </div>
-          <h1 className="text-4xl font-black tracking-tight text-gray-900 sm:text-5xl">
+          <h1 className="font-display text-5xl font-medium tracking-tight text-ink sm:text-6xl">
             Get Kaia’s texts
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-gray-600">
+          <p className="mt-4 text-lg leading-relaxed text-ink/65">
             One subscription. She texts you when a tradeable read clears, and the record stays public.
           </p>
 
-          <div className="mt-7 inline-flex items-center rounded-full bg-gray-100 p-1 text-sm">
+          <div className="mt-7 inline-flex items-center rounded-full border border-ink/10 bg-white p-1 text-sm">
             <button
               onClick={() => { setPeriod('monthly'); track('pricing_toggle', { period: 'monthly' }); }}
-              className={`rounded-full px-5 py-2 font-semibold transition-colors ${period === 'monthly' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
+              className={`rounded-full px-5 py-2 font-semibold transition-colors ${period === 'monthly' ? 'bg-ink text-paper' : 'text-ink/55 hover:text-ink'}`}
             >
               Monthly
             </button>
             <button
               onClick={() => { setPeriod('annual'); track('pricing_toggle', { period: 'annual' }); }}
-              className={`flex items-center gap-2 rounded-full px-5 py-2 font-semibold transition-colors ${period === 'annual' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
+              className={`flex items-center gap-2 rounded-full px-5 py-2 font-semibold transition-colors ${period === 'annual' ? 'bg-ink text-paper' : 'text-ink/55 hover:text-ink'}`}
             >
               Annual
-              <span className="rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-bold uppercase text-green-700">Save {annual.savingsPct}%</span>
+              <span className="rounded-full bg-signal px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-ink">Save {annual.savingsPct}%</span>
             </button>
           </div>
         </div>
 
-        <div className="relative mx-auto mt-8 max-w-md rounded-2xl bg-gray-900 p-7 text-white shadow-2xl shadow-green-600/10 ring-2 ring-green-500">
-          <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-green-500 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+        <div data-spot className="spot spot-dark relative mx-auto mt-8 max-w-md rounded-3xl bg-ink p-7 text-paper shadow-phone ring-1 ring-signal/50">
+          <div className="absolute -top-3 left-1/2 z-10 -translate-x-1/2 rounded-full bg-signal px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ink">
             Kaia
           </div>
-          <div className="mt-2 flex items-baseline justify-center gap-1">
-            <span className="text-5xl font-black">${activePlan.price}</span>
-            <span className="text-gray-300">/{activePlan.period}</span>
+          <div className="relative mt-2 flex items-baseline justify-center gap-1">
+            <span className="font-display text-6xl font-medium">${activePlan.price}</span>
+            <span className="text-paper/50">/{activePlan.period}</span>
           </div>
-          <p className="mt-2 text-center text-sm text-gray-300">
+          <p className="relative mt-2 text-center text-sm text-paper/55">
             {period === 'annual'
               ? `$${annual.annualTotal}/yr billed annually after the trial. Save $${(monthly.price * 12) - annual.annualTotal}/yr.`
               : 'Billed monthly after the trial. Switch to annual anytime.'}
           </p>
 
-          <ul className="mt-6 space-y-2.5 text-sm">
+          <ul className="relative mt-6 space-y-2.5 text-sm">
             {INCLUDED.map((item) => (
-              <li key={item} className="flex items-start gap-2 text-gray-100">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-green-400" />
+              <li key={item} className="flex items-start gap-2 text-paper/85">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-signal" />
                 <span>{item}</span>
               </li>
             ))}
@@ -110,38 +110,38 @@ export default function Pricing() {
           <a
             href={checkoutUrl}
             onClick={() => track('pricing_cta_clicked', { plan: 'pro', period, signedIn: !!user })}
-            className="mt-7 flex w-full items-center justify-center gap-2 rounded-lg bg-green-500 px-6 py-4 text-base font-bold text-white transition-colors hover:bg-green-400"
+            className="relative mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-signal px-6 py-4 text-base font-semibold text-ink transition-colors hover:bg-white"
           >
             Start 7-day free trial
             <ArrowRight className="h-4 w-4" />
           </a>
-          <p className="mt-3 text-center text-xs leading-relaxed text-gray-400">
+          <p className="relative mt-3 text-center text-xs leading-relaxed text-paper/45">
             {user
               ? `Checkout is tied to ${user.email}. After payment you’ll connect your phone.`
               : 'No account needed to start. Use the same email afterward so Pro unlocks on your phone.'}
           </p>
-          <p className="mt-2 text-center text-xs leading-relaxed text-gray-400">
+          <p className="relative mt-2 text-center text-xs leading-relaxed text-paper/45">
             After the {siteConfig.trial.days}-day trial, this plan renews automatically at{' '}
             {period === 'annual' ? `$${annual.annualTotal}/year` : `$${monthly.price}/month`} until you cancel.
             Cancel in the{' '}
-            <a href={siteConfig.manageBillingUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
+            <a href={siteConfig.manageBillingUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-signal">
               billing portal
             </a>{' '}
             before the trial ends and the paid plan never starts.{' '}
-            <Link href="/about#billing" className="underline hover:text-white">Subscription terms</Link>
+            <Link href="/about#billing" className="underline hover:text-signal">Subscription terms</Link>
             {' · '}
-            <Link href="/about#terms" className="underline hover:text-white">Terms</Link>
+            <Link href="/about#terms" className="underline hover:text-signal">Terms</Link>
           </p>
         </div>
 
         <ol className="mx-auto mt-12 grid max-w-3xl gap-4 sm:grid-cols-3">
           {STEPS.map((step) => (
-            <li key={step.n} className="rounded-2xl border border-gray-200 bg-white p-5 text-left">
-              <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-full bg-green-100 text-sm font-bold text-green-700">
+            <li key={step.n} data-spot className="spot overflow-hidden rounded-2xl border border-ink/10 bg-white p-5 text-left">
+              <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-full bg-ink font-mono text-sm text-signal">
                 {step.n}
               </div>
-              <p className="font-semibold text-gray-900">{step.title}</p>
-              <p className="mt-1 text-sm leading-relaxed text-gray-600">{step.body}</p>
+              <p className="font-display text-xl font-medium text-ink">{step.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-ink/65">{step.body}</p>
             </li>
           ))}
         </ol>
@@ -155,16 +155,16 @@ export default function Pricing() {
         </div>
         <p className="mx-auto mt-10 max-w-xl text-center text-sm text-gray-600">
           Want the receipts first?{' '}
-          <Link href="/wins" className="font-semibold text-green-700 hover:text-green-800">
+          <Link href="/wins" className="font-semibold text-pine hover:text-ink">
             Read Kaia’s track record
           </Link>
           , including the losses.
         </p>
       </section>
 
-      <section className="bg-gray-50 px-4 py-14">
+      <section className="px-4 py-14">
         <div className="mx-auto max-w-2xl">
-          <h2 className="mb-6 text-center text-2xl font-bold text-gray-900">Before you start</h2>
+          <h2 className="mb-6 text-center font-display text-3xl font-medium text-ink">Before you start</h2>
           <div className="space-y-3">
             <Faq q="When does the first text arrive?">
               After you connect your phone. Kaia writes when a name clears every gate that day. If nothing clears, she stays quiet.
@@ -181,7 +181,7 @@ export default function Pricing() {
           </div>
           <p className="mt-8 text-center text-sm text-gray-600">
             Questions?{' '}
-            <a href={`mailto:${siteConfig.supportEmail}`} className="font-semibold text-green-700 hover:text-green-800">
+            <a href={`mailto:${siteConfig.supportEmail}`} className="font-semibold text-pine hover:text-ink">
               {siteConfig.supportEmail}
             </a>
           </p>
@@ -196,23 +196,23 @@ export default function Pricing() {
 function Aside({ icon: Icon, title, body }) {
   return (
     <div>
-      <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-gray-200 bg-white">
-        <Icon className="h-5 w-5 text-green-600" />
+      <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-ink/10 bg-white">
+        <Icon className="h-5 w-5 text-pine" />
       </div>
-      <h3 className="font-bold text-gray-900">{title}</h3>
-      <p className="mt-1 text-sm leading-relaxed text-gray-600">{body}</p>
+      <h3 className="font-display text-xl font-medium text-ink">{title}</h3>
+      <p className="mt-1 text-sm leading-relaxed text-ink/65">{body}</p>
     </div>
   );
 }
 
 function Faq({ q, children }) {
   return (
-    <details className="group rounded-2xl border border-gray-200 bg-white">
-      <summary className="flex cursor-pointer list-none items-center justify-between p-5 font-semibold text-gray-900">
+    <details data-spot className="spot group overflow-hidden rounded-2xl border border-ink/10 bg-white">
+      <summary className="flex cursor-pointer list-none items-center justify-between p-5 font-medium text-ink">
         {q}
-        <ArrowRight className="h-4 w-4 text-gray-400 transition-transform group-open:rotate-90" />
+        <ArrowRight className="h-4 w-4 text-ink/40 transition-transform group-open:rotate-90" />
       </summary>
-      <div className="px-5 pb-5 text-sm leading-relaxed text-gray-600">{children}</div>
+      <div className="px-5 pb-5 text-sm leading-relaxed text-ink/65">{children}</div>
     </details>
   );
 }

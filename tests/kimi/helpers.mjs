@@ -152,12 +152,16 @@ export class ScriptedLlm {
     return this.respond(request, this.calls.length - 1);
   }
   get replyCalls() {
-    return this.calls.filter((c) => !isClassifyCall(c) && !isSummaryCall(c));
+    return this.calls.filter((c) => !isClassifyCall(c) && !isSummaryCall(c) && !isReactionCall(c));
   }
 }
 
 export function isClassifyCall(req) {
   return typeof req.system === 'string' && req.system.includes('You label text messages');
+}
+
+export function isReactionCall(req) {
+  return typeof req.system === 'string' && req.system.includes('iMessage tapback');
 }
 
 export function isSummaryCall(req) {

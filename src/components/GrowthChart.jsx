@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 // Growth of $100k with a flat $5k in every read: realized P/L lands on the
 // exit date — expiration for calls/puts, the take-profit/stop-loss date for
@@ -39,12 +39,31 @@ function buildEquityCurve(alerts) {
 
 export default function GrowthChart({ alerts, kicker = null, className = 'mb-10' }) {
   const curve = buildEquityCurve(alerts);
+  const svgRef = useRef(null);
+  const boxRef = useRef(null);
+  const frame = useRef(0);
+  const [hover, setHover] = useState(null);
+  const [drawn, setDrawn] = useState(() => (
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ));
+
+  useEffect(() => {
+    if (drawn) return undefined;
+    const el = boxRef.current;
+    if (!el) return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setDrawn(true);
+    }, { threshold: 0.35 });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [drawn]);
+
   if (!curve || curve.points.length < 2) return null;
 
   const { points, start } = curve;
   const W = 800;
   const H = 240;
-  const PAD = { top: 14, right: 14, bottom: 26, left: 62 };
+  const PAD = { top: 16, right: 16, bottom: 28, left: 64 };
 
   const t0 = new Date(`${points[0].date}T00:00:00`).getTime();
   const t1 = new Date(`${points[points.length - 1].date}T00:00:00`).getTime();
@@ -66,53 +85,111 @@ export default function GrowthChart({ alerts, kicker = null, className = 'mb-10'
     : null;
   const areaPath = `${coords.map((c, i) => `${i === 0 ? 'M' : 'L'}${c.px.toFixed(1)},${c.py.toFixed(1)}`).join(' ')} L${coords[coords.length - 1].px.toFixed(1)},${(H - PAD.bottom).toFixed(1)} L${coords[0].px.toFixed(1)},${(H - PAD.bottom).toFixed(1)} Z`;
 
-  const finalValue = points[points.length - 1].value;
-  const totalReturnPct = ((finalValue - start) / start) * 100;
-  const up = finalValue >= start;
+  const active = Math.min(hover == null ? points.length - 1 : hover, points.length - 1);
+  const shown = points[active];
+  const shownReturn = ((shown.value - start) / start) * 100;
+  const finalUp = points[points.length - 1].value >= start;
+  const shownUp = shown.value >= start;
+  const line = finalUp ? '#1C4A34' : '#A33B32';
   const money = (v) => Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(v);
-  const fmtDate = (d) => new Date(`${d}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const fmtDate = (d) => new Date(`${d}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const compact = (v) => Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 0 }).format(v);
 
   const gridValues = [start, yHi - span, yLo + span].filter((v, i, arr) => arr.findIndex((o) => Math.abs(o - v) < (yHi - yLo) * 0.06) === i);
+  const hoverLeft = (coords[active].px / W) * 100;
+  const hoverTop = (coords[active].py / H) * 100;
+  const flip = hoverLeft > 72;
+
+  const onScrub = (event) => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const clientX = event.clientX;
+    if (frame.current) return;
+    frame.current = requestAnimationFrame(() => {
+      frame.current = 0;
+      const rect = svg.getBoundingClientRect();
+      if (!rect.width) return;
+      const rel = ((clientX - rect.left) / rect.width) * W;
+      let best = 0;
+      let dist = Infinity;
+      for (let i = 0; i < coords.length; i += 1) {
+        const d = Math.abs(coords[i].px - rel);
+        if (d < dist) {
+          dist = d;
+          best = i;
+        }
+      }
+      setHover((prev) => (prev === best ? prev : best));
+    });
+  };
 
   return (
-    <div className={`bg-white border border-gray-200 rounded-2xl overflow-hidden ${className}`}>
-      <div className="px-6 py-4 border-b border-gray-200 bg-gray-50 flex flex-wrap items-baseline justify-between gap-2">
+    <div ref={boxRef} className={`overflow-hidden rounded-2xl border border-ink/10 bg-white ${className}`}>
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-ink/10 px-5 py-4 sm:px-6">
         <div>
           {kicker && (
-            <p className="text-xs font-semibold uppercase tracking-wider text-green-700 mb-1">{kicker}</p>
+            <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.16em] text-pine">{kicker}</p>
           )}
-          <h2 className="font-bold text-gray-900">Growth of $100,000</h2>
+          <h2 className="font-display text-2xl font-medium tracking-tight text-ink">Growth of $100,000</h2>
+          <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-ink/40">
+            {hover == null ? 'Scrub the curve' : `${fmtDate(shown.date)}${shown.open ? ' · open mark' : ''}`}
+          </p>
         </div>
-        <div className="text-sm">
-          <span className={`font-mono font-bold ${up ? 'text-green-600' : 'text-red-500'}`}>{money(finalValue)}</span>
-          <span className={`ml-2 font-mono ${up ? 'text-green-600' : 'text-red-500'}`}>
-            ({totalReturnPct >= 0 ? '+' : ''}{totalReturnPct.toFixed(1)}%)
-          </span>
+        <div className="text-right">
+          <div className={`font-mono text-2xl font-medium ${shownUp ? 'text-win' : 'text-loss'}`}>{money(shown.value)}</div>
+          <div className={`font-mono text-sm ${shownUp ? 'text-win' : 'text-loss'}`}>
+            {shownReturn >= 0 ? '+' : ''}{shownReturn.toFixed(1)}% from start
+          </div>
         </div>
       </div>
-      <div className="px-2 pt-4 pb-2 sm:px-4">
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={`Hypothetical growth of $100,000 investing $5,000 per read: currently ${money(finalValue)}`}>
-          {gridValues.map((v) => (
-            <g key={v}>
-              <line x1={PAD.left} x2={W - PAD.right} y1={y(v)} y2={y(v)} stroke="#e5e7eb" strokeWidth="1" strokeDasharray={v === start ? '4 4' : undefined} />
-              <text x={PAD.left - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="#9ca3af" fontFamily="ui-monospace, monospace">
-                {Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 0 }).format(v)}
-              </text>
-            </g>
-          ))}
-          <path d={areaPath} fill={up ? 'rgba(22,163,74,0.08)' : 'rgba(239,68,68,0.08)'} />
-          <path d={solidPath} fill="none" stroke={up ? '#16a34a' : '#ef4444'} strokeWidth="2.5" strokeLinejoin="round" />
-          {dashedPath && (
-            <path d={dashedPath} fill="none" stroke={up ? '#16a34a' : '#ef4444'} strokeWidth="2.5" strokeDasharray="6 5" strokeLinejoin="round" />
+      <div className="px-2 pb-2 pt-4 sm:px-4">
+        <div
+          className="relative cursor-crosshair"
+          onPointerMove={onScrub}
+          onPointerLeave={() => setHover(null)}
+        >
+          <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="h-auto w-full touch-pan-y" role="img" aria-label={`Hypothetical growth of $100,000 investing $5,000 per read: currently ${money(points[points.length - 1].value)}`}>
+            {gridValues.map((v) => (
+              <g key={v}>
+                <line x1={PAD.left} x2={W - PAD.right} y1={y(v)} y2={y(v)} stroke="#141613" strokeOpacity={v === start ? 0.28 : 0.08} strokeWidth="1" strokeDasharray={v === start ? '3 4' : undefined} />
+                <text x={PAD.left - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="#141613" fillOpacity="0.45" className="font-mono">
+                  {compact(v)}
+                </text>
+              </g>
+            ))}
+            <path className={drawn ? 'chart-area is-drawn' : 'chart-area'} d={areaPath} fill={finalUp ? 'rgba(28,74,52,0.08)' : 'rgba(163,59,50,0.08)'} />
+            <path className={drawn ? 'chart-line is-drawn' : 'chart-line'} pathLength="1" d={solidPath} fill="none" stroke={line} strokeWidth="2.25" strokeLinejoin="round" />
+            {dashedPath && (
+              <path className={drawn ? 'chart-dash is-drawn' : 'chart-dash'} d={dashedPath} fill="none" stroke={line} strokeWidth="2.25" strokeDasharray="5 5" strokeLinejoin="round" />
+            )}
+            {coords.map((c, i) => (
+              <circle key={i} cx={c.px} cy={c.py} r={i === active ? 0 : 2.25} fill={line} fillOpacity={i === active ? 0 : 0.85} />
+            ))}
+            <line x1={coords[active].px} x2={coords[active].px} y1={PAD.top} y2={H - PAD.bottom} stroke="#141613" strokeOpacity="0.35" />
+            <circle cx={coords[active].px} cy={coords[active].py} r="6.5" fill="#141613" />
+            <circle cx={coords[active].px} cy={coords[active].py} r="3" fill="#D6F25C" />
+            <text x={PAD.left} y={H - 8} fontSize="11" fill="#141613" fillOpacity="0.45" className="font-mono">{fmtDate(points[0].date)}</text>
+            <text x={W - PAD.right} y={H - 8} textAnchor="end" fontSize="11" fill="#141613" fillOpacity="0.45" className="font-mono">{fmtDate(points[points.length - 1].date)}</text>
+          </svg>
+          {hover != null && (
+            <div
+              className="pointer-events-none absolute z-10 rounded-lg bg-ink px-3 py-2 text-paper shadow-phone"
+              style={{
+                left: `${hoverLeft}%`,
+                top: `${hoverTop}%`,
+                transform: `translate(${flip ? 'calc(-100% - 14px)' : '14px'}, -50%)`
+              }}
+            >
+              <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/50">{fmtDate(shown.date)}</div>
+              <div className="mt-0.5 font-mono text-sm text-signal">{money(shown.value)}</div>
+              <div className={`font-mono text-xs ${shownReturn >= 0 ? 'text-signal' : 'text-[#f0b4ae]'}`}>
+                {shownReturn >= 0 ? '+' : ''}{shownReturn.toFixed(1)}%{shown.open ? ' · open' : ''}
+              </div>
+            </div>
           )}
-          {coords.map((c, i) => (
-            <circle key={i} cx={c.px} cy={c.py} r={i === coords.length - 1 ? 4 : 2.5} fill={up ? '#16a34a' : '#ef4444'} />
-          ))}
-          <text x={PAD.left} y={H - 8} fontSize="11" fill="#9ca3af">{fmtDate(points[0].date)}</text>
-          <text x={W - PAD.right} y={H - 8} textAnchor="end" fontSize="11" fill="#9ca3af">{fmtDate(points[points.length - 1].date)}</text>
-        </svg>
+        </div>
       </div>
-      <p className="px-6 pb-4 text-[11px] text-gray-400 leading-relaxed">
+      <p className="px-5 pb-4 text-[11px] leading-relaxed text-ink/45 sm:px-6">
         Hypothetical: $5,000 allocated to every read at signal. Calls and puts held to expiry; straddles exit at +40% take-profit or −30% stop-loss. Each step is an exit date.
         {curve.openCount > 0 && ' Dashed segment adds the current mark-to-market value of open positions.'}
         {' '}Not live-traded; excludes commissions and slippage.

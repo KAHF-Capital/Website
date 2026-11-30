@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { TrendingUp, ArrowRight, Trophy } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 const MAX_WINNERS = 6;
 
@@ -11,38 +11,27 @@ function fmtPct(v) {
 
 function fmtDate(iso) {
   try {
-    return new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    return new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   } catch {
     return iso;
   }
 }
 
-function WinnerCard({ w, rank }) {
+function WinnerRow({ w, rank }) {
   return (
-    <div className="bg-white border border-gray-200 rounded-2xl p-5 flex flex-col">
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-2">
-          <span className="font-bold text-gray-900 text-lg">{w.ticker}</span>
+    <li data-spot data-read className="spot ledger-row relative grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-3 border-b border-ink/10 px-1 py-4 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-5 sm:px-2 sm:py-5">
+      <span className="font-mono text-xs text-ink/35">{String(rank + 1).padStart(2, '0')}</span>
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className="font-display text-2xl font-medium tracking-tight text-ink sm:text-3xl">{w.ticker}</span>
           {w.structure_label && (
-            <span className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">
-              {w.structure_label}
-            </span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/45">{w.structure_label}</span>
           )}
         </div>
-        {rank === 0 && (
-          <span className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-amber-50 text-amber-600 inline-flex items-center gap-1">
-            <Trophy className="h-3 w-3" /> Largest move
-          </span>
-        )}
+        <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-ink/40">Scored {fmtDate(w.date)}</p>
       </div>
-
-      <div className="flex items-baseline gap-2 mb-2">
-        <TrendingUp className="h-5 w-5 text-green-600" />
-        <span className="text-3xl font-extrabold text-green-600">{fmtPct(w.estimated_return_pct)}</span>
-      </div>
-
-      <p className="text-xs text-gray-500 mt-auto">Kaia scored {fmtDate(w.date)}</p>
-    </div>
+      <span className="font-mono text-xl font-medium text-win sm:text-2xl">{fmtPct(w.estimated_return_pct)}</span>
+    </li>
   );
 }
 
@@ -55,42 +44,41 @@ export default function HomeTopReads({ alerts = null, disclaimer = '', loading =
   if (!loading && winners.length === 0) return null;
 
   return (
-    <section id="top-trades" className="scroll-mt-24 pt-4 pb-16 px-4 bg-white">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-10">
-          <p className="text-xs font-semibold uppercase tracking-wider text-green-700 mb-2">Right now</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">Kaia’s top trades</h2>
-          <p className="text-gray-600 mt-3 max-w-2xl mx-auto">
-            The largest marked moves she has scored. Wins and losses both live on her track record.
+    <section id="top-trades" className="scroll-mt-24 px-4 pb-20 pt-4">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-pine">Largest marked moves</p>
+            <h2 className="mt-2 font-display text-4xl font-medium tracking-tight text-ink sm:text-5xl">Top trades</h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-ink/60">
+            Selected winners, ranked by the marked options move. The full log, losses included, is on the track record.
           </p>
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="space-y-3">
             {[0, 1, 2].map((i) => (
-              <div key={i} className="h-36 bg-white border border-gray-200 rounded-2xl animate-pulse" />
+              <div key={i} className="h-20 animate-pulse rounded-xl border border-ink/10 bg-white" />
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <ol className="border-t border-ink/10">
             {winners.map((w, i) => (
-              <WinnerCard key={`${w.ticker}-${w.date}-${i}`} w={w} rank={i} />
+              <WinnerRow key={`${w.ticker}-${w.date}-${i}`} w={w} rank={i} />
             ))}
-          </div>
+          </ol>
         )}
 
-        <div className="text-center mt-8">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <Link
             href="/wins"
-            className="inline-flex items-center gap-2 bg-gray-900 hover:bg-gray-800 text-white font-semibold px-6 py-3 rounded-xl transition-colors"
+            className="inline-flex items-center gap-2 self-start rounded-full bg-ink px-5 py-3 text-sm font-semibold text-signal transition-colors hover:bg-pine"
           >
-            See Kaia’s full track record <ArrowRight className="h-4 w-4" />
+            Open the full log <ArrowRight className="h-4 w-4" />
           </Link>
-          <p className="text-xs text-gray-500 mt-3">
-            Win rate, average return, and open positions are all on the track record page.
-          </p>
           {disclaimer && (
-            <p className="text-[11px] text-gray-500 mt-5 max-w-3xl mx-auto leading-relaxed">
+            <p className="max-w-xl text-[11px] leading-relaxed text-ink/45">
               Showing selected top performers only — not representative of all reads. {disclaimer}
             </p>
           )}

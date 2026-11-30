@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { Instagram, Mail, Twitter, MessageCircle } from 'lucide-react';
 import { siteConfig } from '../../lib/site-config';
+import BrandMark from '../components/BrandMark';
 
 function TikTokIcon({ className = 'h-5 w-5' }) {
   return (
@@ -26,70 +27,66 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-gray-950 text-gray-300 mt-16">
+    <footer className="bg-ink text-paper/70 mt-16">
       <div className="max-w-7xl mx-auto px-4 py-12">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-10">
           {/* Brand + social */}
           <div className="col-span-2">
-            <div className="flex items-center gap-3 mb-4">
-              <img
-                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/87af3bb58_image.png"
-                alt="KAHF Capital"
-                className="h-9 w-auto"
-              />
+            <div className="mb-4 flex items-center gap-3 text-paper">
+              <BrandMark className="h-9 w-9" />
               <div>
-                <div className="text-white font-bold">KAHF Capital</div>
-                <div className="text-xs text-gray-500 uppercase tracking-wider">{isHome ? 'Kaia · AI trading' : 'AI · Volatility'}</div>
+                <div className="font-display text-lg font-medium text-paper">KAHF Capital</div>
+                <div className="font-mono text-[10px] text-paper/40 uppercase tracking-[0.14em]">{isHome ? 'Kaia · AI trading agent' : 'AI · Volatility'}</div>
               </div>
             </div>
-            <p className="text-sm leading-relaxed text-gray-400 mb-5 max-w-md">
+            <p className="text-sm leading-relaxed text-paper/55 mb-5 max-w-md">
               {isHome
                 ? 'Kaia is an AI trading assistant from KAHF Capital. She texts you when she finds a tradeable read, and her track record stays public.'
                 : 'A platform for options traders. Dark pool prints, historical options moves, and an AI that walks through the setup.'}
             </p>
             <div className="flex items-center gap-3">
               {siteConfig.social.twitter && (
-                <a href={siteConfig.social.twitter} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-md bg-gray-800 hover:bg-gray-700 flex items-center justify-center text-gray-300 hover:text-white transition-colors" aria-label="Twitter / X">
+                <a href={siteConfig.social.twitter} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-paper/70 hover:text-signal transition-colors" aria-label="Twitter / X">
                   <Twitter className="h-4 w-4" />
                 </a>
               )}
-              <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-md bg-gray-800 hover:bg-gray-700 flex items-center justify-center text-gray-300 hover:text-white transition-colors" aria-label="Instagram">
+              <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-paper/70 hover:text-signal transition-colors" aria-label="Instagram">
                 <Instagram className="h-4 w-4" />
               </a>
-              <a href={siteConfig.social.tiktok} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-md bg-gray-800 hover:bg-gray-700 flex items-center justify-center text-gray-300 hover:text-white transition-colors" aria-label="TikTok">
+              <a href={siteConfig.social.tiktok} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-paper/70 hover:text-signal transition-colors" aria-label="TikTok">
                 <TikTokIcon className="h-4 w-4" />
               </a>
               {siteConfig.social.discord && (
-                <a href={siteConfig.social.discord} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-md bg-gray-800 hover:bg-gray-700 flex items-center justify-center text-gray-300 hover:text-white transition-colors" aria-label="Discord">
+                <a href={siteConfig.social.discord} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-paper/70 hover:text-signal transition-colors" aria-label="Discord">
                   <MessageCircle className="h-4 w-4" />
                 </a>
               )}
-              <a href={`mailto:${siteConfig.supportEmail}`} className="w-9 h-9 rounded-md bg-gray-800 hover:bg-gray-700 flex items-center justify-center text-gray-300 hover:text-white transition-colors" aria-label="Email">
+              <a href={`mailto:${siteConfig.supportEmail}`} className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-paper/70 hover:text-signal transition-colors" aria-label="Email">
                 <Mail className="h-4 w-4" />
               </a>
             </div>
           </div>
 
           <div>
-            <h4 className="text-white text-sm font-semibold uppercase tracking-wider mb-4">Platform</h4>
+            <h4 className="text-paper font-mono text-[11px] uppercase tracking-[0.16em] mb-4">Platform</h4>
             <ul className="space-y-2.5 text-sm">
               {products.map((it) => (
                 <li key={it.href}>
-                  <Link href={it.href} className="text-gray-400 hover:text-white transition-colors">{it.label}</Link>
+                  <Link href={it.href} className="text-paper/55 hover:text-signal transition-colors">{it.label}</Link>
                 </li>
               ))}
             </ul>
           </div>
 
           <div>
-            <h4 className="text-white text-sm font-semibold uppercase tracking-wider mb-4">Company</h4>
+            <h4 className="text-paper font-mono text-[11px] uppercase tracking-[0.16em] mb-4">Company</h4>
             <ul className="space-y-2.5 text-sm">
               {company.map((it) => (
                 <li key={it.href}>
                   {it.href.startsWith('http') || it.href.startsWith('mailto:') ? (
-                    <a href={it.href} className="text-gray-400 hover:text-white transition-colors">{it.label}</a>
+                    <a href={it.href} className="text-paper/55 hover:text-signal transition-colors">{it.label}</a>
                   ) : (
-                    <Link href={it.href} className="text-gray-400 hover:text-white transition-colors">{it.label}</Link>
+                    <Link href={it.href} className="text-paper/55 hover:text-signal transition-colors">{it.label}</Link>
                   )}
                 </li>
               ))}
@@ -98,25 +95,25 @@ export default function Footer() {
         </div>
 
         {/* Disclaimers */}
-        <div className="border-t border-gray-800 pt-6 text-xs text-gray-500 leading-relaxed space-y-2">
+        <div className="border-t border-white/10 pt-6 text-xs text-paper/40 leading-relaxed space-y-2">
           <p>
-            <span className="text-gray-300 font-semibold">Risk:</span> Trading options and volatility strategies involves substantial risk of loss. You can lose more than your initial investment.
+            <span className="text-paper/70 font-semibold">Risk:</span> Trading options and volatility strategies involves substantial risk of loss. You can lose more than your initial investment.
           </p>
           <p>
-            <span className="text-gray-300 font-semibold">Educational only:</span> Nothing on this site is financial advice or an investment recommendation. {siteConfig.legal.company} is not a registered investment adviser.{' '}
-            <Link href="/about" className="text-gray-300 underline decoration-gray-600 underline-offset-2 hover:text-white">Full disclosures</Link>
+            <span className="text-paper/70 font-semibold">Educational only:</span> Nothing on this site is financial advice or an investment recommendation. {siteConfig.legal.company} is not a registered investment adviser.{' '}
+            <Link href="/about" className="text-paper/70 underline decoration-white/20 underline-offset-2 hover:text-signal">Full disclosures</Link>
           </p>
           <p>
-            <span className="text-gray-300 font-semibold">Past performance:</span> Historical and backtested data has limitations. Past performance is not indicative of future results.
+            <span className="text-paper/70 font-semibold">Past performance:</span> Historical and backtested data has limitations. Past performance is not indicative of future results.
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-3 mt-6 pt-5 border-t border-gray-800 text-xs text-gray-500">
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-3 mt-6 pt-5 border-t border-white/10 text-xs text-paper/40">
           <span>© {siteConfig.legal.year} {siteConfig.legal.company}. All rights reserved.</span>
           <span className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-            <Link href="/about#terms" className="hover:text-white">Terms</Link>
-            <Link href="/about#privacy" className="hover:text-white">Privacy</Link>
-            <Link href="/about#sms" className="hover:text-white">Text messages</Link>
+            <Link href="/about#terms" className="hover:text-signal">Terms</Link>
+            <Link href="/about#privacy" className="hover:text-signal">Privacy</Link>
+            <Link href="/about#sms" className="hover:text-signal">Text messages</Link>
           </span>
         </div>
       </div>

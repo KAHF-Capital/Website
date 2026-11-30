@@ -5,6 +5,7 @@ import { Menu, X, User, LogOut, Settings, ChevronDown, Bot, Sparkles } from 'luc
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import { track } from '../../lib/analytics';
+import BrandMark from './BrandMark';
 
 const navigationItems = [
   { href: '/kimi', label: 'Kaia', primary: true },
@@ -37,10 +38,12 @@ export default function Header() {
     let cls = 'transition-colors font-medium text-sm whitespace-nowrap';
     if (item.primary) {
       cls += isActive
-        ? ' text-green-600 inline-flex items-center gap-1.5'
-        : ' text-gray-900 hover:text-green-600 inline-flex items-center gap-1.5';
+        ? ' text-ink underline decoration-pine decoration-2 underline-offset-[6px] inline-flex items-center gap-1.5'
+        : ' text-ink hover:text-pine inline-flex items-center gap-1.5';
     } else {
-      cls += isActive ? ' text-green-600' : ' text-gray-700 hover:text-green-600';
+      cls += isActive
+        ? ' text-ink underline decoration-pine decoration-2 underline-offset-[6px]'
+        : ' text-ink/60 hover:text-ink';
     }
     return (
       <Link
@@ -65,13 +68,13 @@ export default function Header() {
         <div className="relative">
           <button
             onClick={() => setShowUserMenu(!showUserMenu)}
-            className="flex items-center space-x-2 text-gray-700 hover:text-green-600 transition-colors"
+            className="flex items-center space-x-2 text-ink/80 hover:text-ink transition-colors"
           >
-            <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full bg-pine/10 flex items-center justify-center">
               {user.photoURL ? (
                 <img src={user.photoURL} alt="" className="w-8 h-8 rounded-full" />
               ) : (
-                <User className="h-4 w-4 text-green-600" />
+                <User className="h-4 w-4 text-pine" />
               )}
             </div>
             <span className="hidden md:inline font-medium text-sm">
@@ -85,13 +88,13 @@ export default function Header() {
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className="absolute right-0 mt-2 w-56 bg-white border border-gray-200 rounded-lg shadow-lg py-1 z-50"
+                className="absolute right-0 mt-2 w-56 bg-paper border border-ink/10 rounded-lg shadow-lg py-1 z-50"
               >
-                <div className="px-4 py-3 border-b border-gray-100">
-                  <p className="text-sm font-medium text-gray-900">{user.displayName || 'User'}</p>
-                  <p className="text-xs text-gray-500 truncate">{user.email}</p>
+                <div className="px-4 py-3 border-b border-ink/10">
+                  <p className="text-sm font-medium text-ink">{user.displayName || 'User'}</p>
+                  <p className="text-xs text-ink/50 truncate">{user.email}</p>
                   {hasActiveSubscription() && (
-                    <span className="inline-block mt-1 px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full">
+                    <span className="inline-block mt-1 px-2 py-0.5 bg-signal text-ink text-xs rounded-full font-medium">
                       Pro
                     </span>
                   )}
@@ -99,7 +102,7 @@ export default function Header() {
                 <Link
                   href="/account"
                   onClick={() => setShowUserMenu(false)}
-                  className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                  className="flex items-center px-4 py-2 text-sm text-ink/80 hover:bg-ink/5"
                 >
                   <Settings className="h-4 w-4 mr-2" />
                   Account
@@ -109,7 +112,7 @@ export default function Header() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setShowUserMenu(false)}
-                  className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                  className="flex items-center px-4 py-2 text-sm text-ink/80 hover:bg-ink/5"
                 >
                   <Settings className="h-4 w-4 mr-2" />
                   Manage Subscription
@@ -132,14 +135,14 @@ export default function Header() {
       <div className="flex items-center space-x-2">
         <Link
           href="/login"
-          className="text-gray-700 hover:text-green-600 font-medium text-sm transition-colors px-3 py-2"
+          className="text-ink/70 hover:text-ink font-medium text-sm transition-colors px-3 py-2"
         >
           Sign In
         </Link>
         <Link
           href={ctaHref}
           onClick={() => track('header_cta_clicked', { source: 'desktop', product: isHome ? 'kimmy' : 'kahf' })}
-          className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-semibold text-sm transition-colors shadow-sm whitespace-nowrap"
+          className="bg-ink hover:bg-pine text-signal px-4 py-2 rounded-full font-semibold text-sm transition-colors whitespace-nowrap"
         >
           {ctaLabel}
         </Link>
@@ -148,20 +151,16 @@ export default function Header() {
   };
 
   return (
-    <header className="border-b border-gray-200 sticky top-0 bg-white/85 backdrop-blur-md z-50">
+    <header className="border-b border-ink/10 sticky top-0 bg-paper/85 backdrop-blur-md z-50">
       <div className="max-w-7xl mx-auto px-4 py-3.5">
         <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center space-x-2.5">
-            <img
-              src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/87af3bb58_image.png"
-              alt={isHome ? 'Kaia by KAHF Capital' : 'KAHF Capital Logo'}
-              className="h-9 w-auto"
-            />
+          <Link href="/" className="flex items-center gap-2.5 text-ink">
+            <BrandMark className="h-8 w-8 sm:h-9 sm:w-9" />
             <div>
-              <h1 className="text-base sm:text-lg font-bold text-gray-900 leading-none whitespace-nowrap">
+              <h1 className="font-display text-base sm:text-lg font-medium tracking-tight text-ink leading-none whitespace-nowrap">
                 {isHome ? 'Kaia' : 'KAHF Capital'}
               </h1>
-              <p className={`text-[10px] text-gray-500 uppercase tracking-wider mt-0.5 ${isHome ? 'block' : 'hidden sm:block'}`}>
+              <p className={`font-mono text-[10px] text-ink/45 uppercase tracking-[0.14em] mt-0.5 ${isHome ? 'block' : 'hidden sm:block'}`}>
                 {isHome ? 'by KAHF Capital' : 'Dark Pool Insights'}
               </p>
             </div>
@@ -175,24 +174,24 @@ export default function Header() {
           <div className="lg:hidden flex items-center space-x-2">
             {!loading && user ? (
               <button onClick={() => setShowUserMenu(!showUserMenu)} className="p-1">
-                <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-full bg-pine/10 flex items-center justify-center">
                   {user.photoURL ? (
                     <img src={user.photoURL} alt="" className="w-8 h-8 rounded-full" />
                   ) : (
-                    <User className="h-4 w-4 text-green-600" />
+                    <User className="h-4 w-4 text-pine" />
                   )}
                 </div>
               </button>
             ) : !loading ? (
               <Link
                 href={ctaHref}
-                className="text-xs font-bold bg-green-600 text-white px-3 py-1.5 rounded-md whitespace-nowrap"
+                className="text-xs font-semibold bg-ink text-signal px-3 py-1.5 rounded-full whitespace-nowrap"
               >
                 {ctaLabel}
               </Link>
             ) : null}
             <button
-              className="p-2 text-gray-900 hover:text-green-600 touch-manipulation"
+              className="p-2 text-ink hover:text-pine touch-manipulation"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Toggle menu"
             >
@@ -208,13 +207,13 @@ export default function Header() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="lg:hidden absolute right-4 top-16 w-56 bg-white border border-gray-200 rounded-lg shadow-lg py-1 z-50"
+            className="lg:hidden absolute right-4 top-16 w-56 bg-paper border border-ink/10 rounded-lg shadow-lg py-1 z-50"
           >
-            <div className="px-4 py-3 border-b border-gray-100">
-              <p className="text-sm font-medium text-gray-900">{user.displayName || 'User'}</p>
-              <p className="text-xs text-gray-500 truncate">{user.email}</p>
+            <div className="px-4 py-3 border-b border-ink/10">
+              <p className="text-sm font-medium text-ink">{user.displayName || 'User'}</p>
+              <p className="text-xs text-ink/50 truncate">{user.email}</p>
               {hasActiveSubscription() && (
-                <span className="inline-block mt-1 px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full">
+                <span className="inline-block mt-1 px-2 py-0.5 bg-signal text-ink text-xs rounded-full font-medium">
                   Pro
                 </span>
               )}
@@ -222,12 +221,12 @@ export default function Header() {
             <Link
               href="/account"
               onClick={() => setShowUserMenu(false)}
-              className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-            >
-              <Settings className="h-4 w-4 mr-2" />
-              Account
-            </Link>
-            <button
+                  className="flex items-center px-4 py-2 text-sm text-ink/80 hover:bg-ink/5"
+                >
+                  <Settings className="h-4 w-4 mr-2" />
+                  Account
+                </Link>
+                <button
               onClick={handleSignOut}
               className="flex items-center w-full px-4 py-2 text-sm text-red-600 hover:bg-red-50"
             >
@@ -245,9 +244,9 @@ export default function Header() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden overflow-hidden border-t border-gray-200"
+            className="lg:hidden overflow-hidden border-t border-ink/10"
           >
-            <nav className="flex flex-col p-3 space-y-1 bg-white">
+            <nav className="flex flex-col p-3 space-y-1 bg-paper">
               {navigationItems.map((item) => {
                 const isActive = isActiveRoute(item.href);
                 return (
@@ -255,7 +254,7 @@ export default function Header() {
                     key={item.href}
                     href={item.href}
                     className={`w-full text-left px-3 py-3 rounded-md font-medium transition-colors flex items-center gap-2 ${
-                      isActive ? 'text-green-600 bg-green-50' : 'text-gray-900 hover:text-green-600 hover:bg-gray-50'
+                      isActive ? 'text-ink bg-signal/40' : 'text-ink/80 hover:text-ink hover:bg-ink/5'
                     }`}
                     onClick={closeMenu}
                   >
@@ -267,7 +266,7 @@ export default function Header() {
               {!user && !loading && (
                 <Link
                   href={ctaHref}
-                  className="w-full text-center py-3 bg-green-600 text-white rounded-md font-semibold mt-2"
+                  className="w-full text-center py-3 bg-ink text-signal rounded-full font-semibold mt-2"
                   onClick={closeMenu}
                 >
                   {ctaLabel}

@@ -40,31 +40,31 @@ export default function Wins() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-paper text-ink">
       <Head>
         <title>Kaia’s Track Record — KAHF Capital</title>
         <meta name="description" content="Public track record of the reads Kaia texts. Each one is marked to the live options market, wins and losses included." />
       </Head>
       <Header />
 
-      <section className="py-12 px-4 bg-gradient-to-b from-green-50/40 via-white to-white">
+      <section className="px-4 py-12">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs font-semibold mb-4">
+            <div className="mb-4 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-pine">
               <ShieldCheck className="h-3.5 w-3.5" />
               Public · Marked to the live market
             </div>
-            <h1 className="text-4xl sm:text-5xl font-black text-gray-900 mb-4 tracking-tight">
+            <h1 className="mb-4 font-display text-5xl font-medium tracking-tight text-ink sm:text-6xl">
               Kaia’s track record
             </h1>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="mx-auto max-w-2xl text-lg text-ink/65">
               Every read she would text, marked to the live options market. Wins, losses, and open marks stay on the page.
             </p>
           </div>
 
           {loading && (
             <div className="flex justify-center py-12">
-              <Loader2 className="h-7 w-7 text-green-600 animate-spin" />
+              <Loader2 className="h-7 w-7 text-pine animate-spin" />
             </div>
           )}
           {error && (
@@ -81,29 +81,29 @@ export default function Wins() {
                 <SummaryCard
                   label="Hit rate"
                   value={`${data.summary.hit_rate}%`}
-                  color="text-green-600"
+                  color="text-win"
                 />
                 <SummaryCard
                   label="Avg winner"
                   value={`+${data.summary.avg_winner}%`}
-                  color="text-green-600"
+                  color="text-win"
                 />
                 <SummaryCard
                   label="Avg loser"
                   value={`${data.summary.avg_loser}%`}
-                  color="text-red-500"
+                  color="text-loss"
                 />
               </div>
 
-              <div className="mb-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-green-200 bg-green-50 px-5 py-4 sm:flex-row sm:items-center">
-                <p className="text-sm text-gray-800">
-                  <span className="font-semibold text-gray-900">Subscribers get these as texts.</span>{' '}
+              <div className="mb-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-ink/10 bg-ink px-5 py-4 text-paper sm:flex-row sm:items-center">
+                <p className="text-sm text-paper/80">
+                  <span className="font-semibold text-paper">Subscribers get these as texts.</span>{' '}
                   7-day free trial, then you connect your phone.
                 </p>
                 <Link
                   href="/pricing"
                   onClick={() => track('wins_cta_clicked', { source: 'summary' })}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-green-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-green-700"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-signal px-4 py-2.5 text-sm font-semibold text-ink hover:bg-white"
                 >
                   Start free trial <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -175,16 +175,16 @@ export default function Wins() {
                 <p className="text-[11px] text-gray-400 mt-5 max-w-3xl mx-auto leading-relaxed">{data.disclaimer}</p>
               )}
 
-              <div className="mt-10 rounded-3xl bg-gray-900 px-6 py-10 text-center">
-                <p className="text-sm font-semibold uppercase tracking-wider text-green-300">Kaia by KAHF Capital</p>
-                <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">These are the texts.</h2>
-                <p className="mx-auto mt-3 max-w-lg text-sm text-gray-300">
+              <div className="mt-10 rounded-3xl bg-ink px-6 py-10 text-center">
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Kaia by KAHF Capital</p>
+                <h2 className="mt-2 font-display text-3xl font-medium text-paper sm:text-4xl">These are the texts.</h2>
+                <p className="mx-auto mt-3 max-w-lg text-sm text-paper/65">
                   Start a 7-day free trial. After checkout, connect your phone and she texts you when a read clears the same gates.
                 </p>
                 <Link
                   href="/pricing"
                   onClick={() => track('wins_cta_clicked', { source: 'closing' })}
-                  className="mt-6 inline-flex items-center gap-2 rounded-xl bg-green-600 px-6 py-3 text-sm font-semibold text-white hover:bg-green-500"
+                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-signal px-6 py-3 text-sm font-semibold text-ink hover:bg-white"
                 >
                   Start free trial <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -201,9 +201,9 @@ export default function Wins() {
 
 function SummaryCard({ label, value, color = 'text-gray-900' }) {
   return (
-    <div className="bg-white border border-gray-200 rounded-xl p-5 text-center">
-      <div className={`text-3xl font-black ${color}`}>{value}</div>
-      <div className="text-xs text-gray-500 mt-1 uppercase tracking-wider">{label}</div>
+    <div className="rounded-2xl border border-ink/10 bg-white p-5 text-center">
+      <div className={`font-mono text-3xl font-medium ${color}`}>{value}</div>
+      <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink/45">{label}</div>
     </div>
   );
 }
