@@ -18,7 +18,7 @@ const INCLUDED = [
 ];
 
 const STEPS = [
-  { n: '1', title: 'Start the trial', body: 'Checkout takes about a minute. A card starts the 7 days.' },
+  { n: '1', title: 'Subscribe', body: 'Checkout takes about a minute. The plan you choose is charged today.' },
   { n: '2', title: 'Connect your phone', body: 'You’re already signed in. Verify your number, and she can text it.' },
   { n: '3', title: 'She texts you', body: 'Kaia writes when a tradeable read clears. Quiet days stay quiet.' }
 ];
@@ -69,7 +69,7 @@ export default function Pricing() {
         <title>Pricing — Kaia by KAHF Capital</title>
         <meta
           name="description"
-          content="Start a 7-day free trial of Kaia. She texts you when a tradeable read clears. Cancel anytime. From $27/mo."
+          content="Subscribe to Kaia. She texts you when a tradeable read clears. Cancel anytime. From $27/mo."
         />
       </Head>
       <Header />
@@ -78,7 +78,7 @@ export default function Pricing() {
         <div className="mx-auto max-w-xl text-center">
           <div className="mb-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-pine">
             <ShieldCheck className="h-3.5 w-3.5" />
-            7-day free trial · Cancel anytime
+            Cancel anytime
           </div>
           <h1 className="font-display text-5xl font-medium tracking-tight text-ink sm:text-6xl">
             Get Kaia’s texts
@@ -114,8 +114,8 @@ export default function Pricing() {
           </div>
           <p className="relative mt-2 text-center text-sm text-paper/55">
             {period === 'annual'
-              ? `$${annual.annualTotal}/yr billed annually after the trial. Save $${(monthly.price * 12) - annual.annualTotal}/yr.`
-              : 'Billed monthly after the trial. Switch to annual anytime.'}
+              ? `$${annual.annualTotal}/yr billed annually. Save $${(monthly.price * 12) - annual.annualTotal}/yr.`
+              : 'Billed monthly. Switch to annual anytime.'}
           </p>
 
           <ul className="relative mt-6 space-y-2.5 text-sm">
@@ -132,20 +132,20 @@ export default function Pricing() {
             onClick={() => track('pricing_cta_clicked', { plan: 'pro', period, signedIn: !!user })}
             className="relative mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-signal px-6 py-4 text-base font-semibold text-ink transition-colors hover:bg-white"
           >
-            Start 7-day free trial
+            Subscribe
             <ArrowRight className="h-4 w-4" />
           </a>
           <p className="relative mt-3 text-center text-xs leading-relaxed text-paper/45">
             Checkout is tied to {user.email}. You’ll come back signed in, then connect your phone.
           </p>
           <p className="relative mt-2 text-center text-xs leading-relaxed text-paper/45">
-            After the {siteConfig.trial.days}-day trial, this plan renews automatically at{' '}
-            {period === 'annual' ? `$${annual.annualTotal}/year` : `$${monthly.price}/month`} until you cancel.
+            This plan is charged today at{' '}
+            {period === 'annual' ? `$${annual.annualTotal}/year` : `$${monthly.price}/month`} and renews automatically until you cancel.
             Cancel in the{' '}
             <a href={siteConfig.manageBillingUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-signal">
               billing portal
             </a>{' '}
-            before the trial ends and the paid plan never starts.{' '}
+            and you keep access through the period you already paid for.{' '}
             <Link href="/about#billing" className="underline hover:text-signal">Subscription terms</Link>
             {' · '}
             <Link href="/about#terms" className="underline hover:text-signal">Terms</Link>
@@ -167,7 +167,7 @@ export default function Pricing() {
 
       <section className="px-4 py-14">
         <div className="mx-auto grid max-w-3xl gap-8 text-center sm:grid-cols-3">
-          <Aside icon={ShieldCheck} title="Cancel anytime" body="Stop in the billing portal before the trial ends and the paid plan never starts." />
+          <Aside icon={ShieldCheck} title="Cancel anytime" body="Cancel in the billing portal. Access continues through the period you already paid for." />
           <Aside icon={Phone} title="One number" body="Kaia texts the phone you verify. Reply STOP and the texts end." />
           <Aside icon={MessageCircle} title="Plain language" body="Each text is a read, not a recommendation. The trade stays yours." />
         </div>
@@ -190,7 +190,7 @@ export default function Pricing() {
             <Faq q="Do I need an account before checkout?">
               No. Pay first, then sign in with that email. Pro attaches to the account and you connect your phone from there.
             </Faq>
-            <Faq q="What happens when the trial ends?">
+            <Faq q="When does the plan renew?">
               {period === 'annual'
                 ? `The annual plan continues at $${annual.annualTotal}/year unless you cancel.`
                 : `The monthly plan continues at $${monthly.price}/month unless you cancel.`}

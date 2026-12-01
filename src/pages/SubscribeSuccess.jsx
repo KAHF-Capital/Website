@@ -57,13 +57,9 @@ export default function SubscribeSuccess() {
         }
 
         await refreshUserData();
-        setStatus('success');
-        setMessage(
-          data.emailMismatch
-            ? `Pro is unlocked on this account. Checkout used ${data.sessionEmail}. Connect your phone and Kaia can text you.`
-            : 'Pro is unlocked. Connect your phone and Kaia will text you when a read clears.'
-        );
         track('subscribe_claimed', { source: data.source, status: data.status });
+        router.replace('/kimi?tab=setup&confirm=1');
+        return;
       } catch (err) {
         if (!cancelled) {
           setStatus('error');
@@ -76,12 +72,6 @@ export default function SubscribeSuccess() {
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router.isReady, loading, user?.uid, sessionId]);
-
-  useEffect(() => {
-    if (status !== 'success') return undefined;
-    const timer = setTimeout(() => router.push('/kimi'), 1600);
-    return () => clearTimeout(timer);
-  }, [status, router]);
 
   const loginHref = `/login?redirect=${encodeURIComponent(
     `/subscribe/success${sessionId ? `?session_id=${sessionId}` : ''}`
@@ -117,7 +107,7 @@ export default function SubscribeSuccess() {
               <p className="mb-8 text-sm text-ink/65">{message}</p>
               <div className="flex flex-col justify-center gap-3 sm:flex-row">
                 <Link
-                  href="/kimi"
+                  href="/kimi?tab=setup&confirm=1"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 font-semibold text-signal hover:bg-pine"
                 >
                   <Sparkles className="h-4 w-4" />

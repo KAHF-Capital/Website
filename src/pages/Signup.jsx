@@ -96,7 +96,7 @@ export default function Signup() {
           <div className="text-center mb-8">
             <h1 className="mb-2 font-display text-3xl font-medium text-ink">Create your account</h1>
             <p className="text-ink/65">
-              You’ll start the free trial already signed in, and come back that way after checkout.
+              You’ll stay signed in through checkout, and come back that way after you subscribe.
             </p>
           </div>
 

@@ -141,14 +141,14 @@ export default function Account() {
             ) : (
               <div className="space-y-4">
                 <p className="text-gray-600">
-                  Kaia’s texts start with a 7-day free trial. After checkout, connect your phone and she can text you.
+                  Subscribe, then connect your phone and she can text you.
                 </p>
                 <Link
                   href="/pricing"
                   className="inline-flex items-center rounded-full bg-ink px-6 py-3 font-semibold text-signal transition-colors hover:bg-pine"
                 >
                   <Zap className="h-5 w-5 mr-2" />
-                  Start 7-day free trial
+                  Subscribe
                 </Link>
               </div>
             )}

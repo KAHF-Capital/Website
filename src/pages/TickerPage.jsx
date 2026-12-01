@@ -171,7 +171,7 @@ export default function TickerPage({ symbol, summary, error }) {
           {/* CTA */}
           <div className="bg-gradient-to-br from-green-600 to-emerald-700 text-white rounded-2xl p-8 text-center">
             <h2 className="text-2xl sm:text-3xl font-bold mb-2">Get an AI read on {symbol} now.</h2>
-            <p className="text-green-50 mb-5 max-w-xl mx-auto">7-day free trial of KAHF AI. Unlimited questions. Cancel any time.</p>
+            <p className="text-green-50 mb-5 max-w-xl mx-auto">Pro is unlimited questions. Cancel anytime.</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link href={`/kahf-ai?q=${encodeURIComponent(`Volatility read on ${symbol}`)}&t=${symbol}`}>
                 <button className="bg-white text-green-700 hover:bg-green-50 font-bold px-7 py-3.5 rounded-xl inline-flex items-center gap-2 shadow-lg mx-auto sm:mx-0">

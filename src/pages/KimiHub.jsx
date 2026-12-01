@@ -85,8 +85,8 @@ function StartTexting({ config }) {
   );
 }
 
-function SetupPanel({ api, profile, config, onProfile, onVerified }) {
-  const [phone, setPhone] = useState('');
+function SetupPanel({ api, profile, config, onProfile, onVerified, autoSend = false }) {
+  const [phone, setPhone] = useState(profile.suggested_phone || '');
   const [code, setCode] = useState('');
   const [consent, setConsent] = useState(false);
   const [sent, setSent] = useState(null);
@@ -95,13 +95,16 @@ function SetupPanel({ api, profile, config, onProfile, onVerified }) {
   const [done, setDone] = useState('');
   const [changing, setChanging] = useState(false);
   const verified = profile.sms_enabled && !changing;
+  const autoSent = useRef(false);
 
   const sendCode = async (e) => {
-    e.preventDefault();
+    if (e?.preventDefault) e.preventDefault();
+    const target = phone.trim();
+    if (!target) return;
     setBusy(true);
     setError('');
     try {
-      const res = await api('/api/kimi/onboarding', { method: 'POST', body: { action: 'send_code', phone } });
+      const res = await api('/api/kimi/onboarding', { method: 'POST', body: { action: 'send_code', phone: target } });
       setSent(res);
       if (res.dev_code) setCode(res.dev_code);
     } catch (err) {
@@ -110,6 +113,30 @@ function SetupPanel({ api, profile, config, onProfile, onVerified }) {
       setBusy(false);
     }
   };
+
+  useEffect(() => {
+    if (!autoSend || autoSent.current || verified) return;
+    const target = (profile.suggested_phone || '').trim();
+    if (!target) return;
+    autoSent.current = true;
+    if (phone !== target) setPhone(target);
+    let cancelled = false;
+    (async () => {
+      setBusy(true);
+      setError('');
+      try {
+        const res = await api('/api/kimi/onboarding', { method: 'POST', body: { action: 'send_code', phone: target } });
+        if (cancelled) return;
+        setSent(res);
+        if (res.dev_code) setCode(res.dev_code);
+      } catch (err) {
+        if (!cancelled) setError(err.message);
+      } finally {
+        if (!cancelled) setBusy(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [autoSend, profile.suggested_phone, verified, api]);
 
   const verify = async (e) => {
     e.preventDefault();
@@ -180,7 +207,7 @@ function SetupPanel({ api, profile, config, onProfile, onVerified }) {
 
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-      <Card title="Connect your phone" subtitle="Verify your number, then opt in to Kaia's texts.">
+      <Card title="Connect your phone" subtitle={autoSend ? 'Checkout saved this number. Enter the code we texted, then opt in.' : 'Verify your number, then opt in to Kaia\'s texts.'}>
         <form onSubmit={sendCode} className="space-y-2">
           <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600" htmlFor="kimi-phone">
             1. Mobile number
@@ -192,6 +219,9 @@ function SetupPanel({ api, profile, config, onProfile, onVerified }) {
               {sent ? 'Resend' : 'Text me a code'}
                         </button>
                       </div>
+            {profile.suggested_phone && phone === profile.suggested_phone && (
+              <p className="text-xs text-gray-500">Filled in from checkout. Change it if Kaia should text a different phone.</p>
+            )}
           {sent && (
             <p className="text-sm text-gray-600">
               Code sent to <span className="font-mono">{sent.phone_masked}</span>. It expires in 10 minutes.
@@ -205,7 +235,7 @@ function SetupPanel({ api, profile, config, onProfile, onVerified }) {
             <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600" htmlFor="kimi-code">
               2. Verification code
                       </label>
-            <input id="kimi-code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="123456" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} className={`${inputCls} mt-1.5 w-40 font-mono tracking-widest`} />
+            <input id="kimi-code" inputMode="numeric" autoComplete="one-time-code" autoFocus={Boolean(sent)} maxLength={6} placeholder="123456" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} className={`${inputCls} mt-1.5 w-40 font-mono tracking-widest`} />
                     </div>
           <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-gray-200 bg-gray-50 p-4">
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-gray-300 text-pine" />
@@ -704,11 +734,17 @@ function PreferencesPanel({ api, profile, config, onProfile }) {
 export default function KimiHub() {
   const router = useRouter();
   const { api, ready, signedIn, devBypass, user } = useKimiApi();
-  const { hasActiveSubscription } = useAuth();
+  const { hasActiveSubscription, refreshUserData } = useAuth();
   const subscribed = Boolean(user) && hasActiveSubscription();
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
+  const [confirmPhone, setConfirmPhone] = useState(false);
+  const claimStarted = useRef(null);
+  const refreshRef = useRef(refreshUserData);
+  refreshRef.current = refreshUserData;
   const tab = TABS.some((t) => t.id === router.query.tab) ? router.query.tab : null;
+  const sessionId = router.isReady && typeof router.query.session_id === 'string' ? router.query.session_id : null;
+  const fromCheckout = Boolean(sessionId || confirmPhone || router.query.confirm === '1');
 
   const load = useCallback(async () => {
     try {
@@ -719,10 +755,31 @@ export default function KimiHub() {
   }, [api]);
 
   useEffect(() => {
-    if (ready && signedIn) load();
-  }, [ready, signedIn, load]);
+    if (!ready || !signedIn || !router.isReady) return undefined;
+    let cancelled = false;
+    (async () => {
+      try {
+        if (sessionId && claimStarted.current !== sessionId) {
+          claimStarted.current = sessionId;
+          setConfirmPhone(true);
+          await api('/api/claim-subscription', { method: 'POST', body: { sessionId } });
+          await refreshRef.current();
+          const nextQuery = { ...router.query, tab: 'setup' };
+          delete nextQuery.session_id;
+          router.replace({ pathname: '/kimi', query: nextQuery }, undefined, { shallow: true });
+        }
+        if (!cancelled) await load();
+      } catch (err) {
+        if (!cancelled) {
+          setError(err.message);
+          await load();
+        }
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [ready, signedIn, router.isReady, sessionId, load, api, router]);
 
-  const active = tab || (data && !data.profile.sms_enabled ? 'setup' : 'chat');
+  const active = tab || (fromCheckout || (data && !data.profile.sms_enabled) ? 'setup' : 'chat');
   const setTab = (id) => router.replace({ pathname: '/kimi', query: { ...router.query, tab: id } }, undefined, { shallow: true });
   const onProfile = useCallback((profile) => setData((d) => ({ ...d, profile })), []);
   const statusPill = useMemo(() => {
@@ -763,11 +820,11 @@ export default function KimiHub() {
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-pine">Kaia</p>
             <h2 className="mt-2 font-display text-3xl font-medium tracking-tight text-ink">She texts you when a read clears.</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink/65">
-              Create an account first. You’ll start the trial already signed in, and come back that way after checkout.
+              Create an account first. You’ll stay signed in through checkout, and come back that way after you subscribe.
             </p>
             <div className="mt-5 flex flex-col justify-center gap-2 sm:flex-row">
-              <Link href="/signup?redirect=/pricing" className={btnPrimary}>Create account</Link>
-              <Link href="/login?redirect=/kimi" className={btnSecondary}>Already subscribed? Sign in</Link>
+              <Link href={`/signup?redirect=${encodeURIComponent(`/kimi?tab=setup${sessionId ? `&session_id=${sessionId}` : ''}`)}`} className={btnPrimary}>Create account</Link>
+              <Link href={`/login?redirect=${encodeURIComponent(`/kimi?tab=setup${sessionId ? `&session_id=${sessionId}` : ''}`)}`} className={btnSecondary}>Already subscribed? Sign in</Link>
             </div>
             <p className="mt-4 text-xs text-gray-500">
               <Link href="/wins" className="font-semibold text-pine hover:text-ink">See her track record</Link>
@@ -783,10 +840,10 @@ export default function KimiHub() {
             {user && !subscribed && (
               <div className="mb-5 flex flex-col items-start justify-between gap-3 rounded-2xl bg-ink px-4 py-3 text-paper sm:flex-row sm:items-center">
                 <p className="text-sm text-paper/80">
-                  <span className="font-semibold text-paper">Her texts come with the trial.</span>{' '}
+                  <span className="font-semibold text-paper">Her texts come with a subscription.</span>{' '}
                   You’re signed in. After checkout, connect your phone and she writes when a read clears.
                 </p>
-                <Link href="/pricing" className={`${btnPrimary} shrink-0`}>Start free trial</Link>
+                <Link href="/pricing" className={`${btnPrimary} shrink-0`}>Subscribe</Link>
               </div>
             )}
             <nav className="mb-5 flex flex-wrap gap-2">
@@ -804,7 +861,7 @@ export default function KimiHub() {
                 );
               })}
             </nav>
-            {active === 'setup' && <SetupPanel api={api} profile={data.profile} config={data.config} onProfile={onProfile} onVerified={() => setTab('setup')} />}
+            {active === 'setup' && <SetupPanel api={api} profile={data.profile} config={data.config} onProfile={onProfile} onVerified={() => setTab('setup')} autoSend={fromCheckout} />}
             {active === 'chat' && <ChatPanel api={api} />}
             {active === 'alerts' && <AlertsPanel api={api} />}
             {active === 'backtests' && <BacktestsPanel api={api} />}

@@ -102,14 +102,14 @@ export default function Wins() {
               <div className="mb-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-ink/10 bg-ink px-5 py-4 text-paper sm:flex-row sm:items-center">
                 <p className="text-sm text-paper/80">
                   <span className="font-semibold text-paper">Subscribers get these as texts.</span>{' '}
-                  7-day free trial, then you connect your phone.
+                  Subscribe, then connect your phone.
                 </p>
                 <Link
                   href={trialHref}
                   onClick={() => track('wins_cta_clicked', { source: 'summary' })}
                   className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-signal px-4 py-2.5 text-sm font-semibold text-ink hover:bg-white"
                 >
-                  Start free trial <ArrowRight className="h-4 w-4" />
+                  Subscribe <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
 
@@ -183,14 +183,14 @@ export default function Wins() {
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Kaia by KAHF Capital</p>
                 <h2 className="mt-2 font-display text-3xl font-medium text-paper sm:text-4xl">These are the texts.</h2>
                 <p className="mx-auto mt-3 max-w-lg text-sm text-paper/65">
-                  Start a 7-day free trial. After checkout, connect your phone and she texts you when a read clears the same gates.
+                  Subscribe. After checkout, connect your phone and she texts you when a read clears the same gates.
                 </p>
                 <Link
                   href={trialHref}
                   onClick={() => track('wins_cta_clicked', { source: 'closing' })}
                   className="mt-6 inline-flex items-center gap-2 rounded-full bg-signal px-6 py-3 text-sm font-semibold text-ink hover:bg-white"
                 >
-                  Start free trial <ArrowRight className="h-4 w-4" />
+                  Subscribe <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </>

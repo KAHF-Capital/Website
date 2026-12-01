@@ -5,7 +5,7 @@ import Header from '../components/Header';
 import Footer from './Footer';
 import { siteConfig } from '../../lib/site-config';
 
-const EFFECTIVE = 'November 16, 2026';
+const EFFECTIVE = 'November 30, 2026';
 
 const TOC = [
   { href: '#company', label: 'The company' },
@@ -39,7 +39,6 @@ export default function About({ page = 'about' }) {
   const meta = PAGE_META[page] || PAGE_META.about;
   const monthly = siteConfig.pricing.proMonthly;
   const annual = siteConfig.pricing.proAnnual;
-  const trialDays = siteConfig.trial.days;
   const company = siteConfig.legal.company;
   const email = siteConfig.supportEmail;
   const canonical = `${siteConfig.url.replace(/\/+$/, '')}${page === 'about' ? '/about' : `/${page}`}`;
@@ -296,11 +295,11 @@ export default function About({ page = 'about' }) {
 
           <Section id="billing" title="Subscriptions and cancellation">
             <p>
-              Kaia Pro is a subscription. A card is required to start the {trialDays}-day free trial. During the trial you can use the paid features. If you cancel before the trial ends, the paid plan does not start and the subscription price is not charged. If you do not cancel, the trial converts to the plan you chose and that card is charged.
+              Kaia Pro is a subscription. Checkout charges the plan you choose today. You can use the paid features for the period that charge covers.
             </p>
             <Sub title="Price and renewal">
               <p>
-                The monthly plan is ${monthly.price} per month. The annual plan is ${annual.annualTotal} per year, shown on the pricing page as ${annual.price} per month. After the trial, the plan renews automatically for the same term, at the then-current price, until you cancel. Monthly renews each month. Annual renews each year.
+                The monthly plan is ${monthly.price} per month. The annual plan is ${annual.annualTotal} per year, shown on the pricing page as ${annual.price} per month. The plan renews automatically for the same term, at the then-current price, until you cancel. Monthly renews each month. Annual renews each year.
               </p>
               <p>
                 Taxes may be added where the law requires them. A promotional or referral price lasts only for the period stated at checkout. We may change the price or the plans. The new price applies at the next renewal after we post it here or email the address on your account. Cancel before that renewal if you do not want the new price.
@@ -312,7 +311,7 @@ export default function About({ page = 'about' }) {
                 <a href={siteConfig.manageBillingUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-green-700 hover:text-green-800">
                   billing portal
                 </a>
-                . Signed-in users can also open it from Account and from Manage Subscription in the header. Cancellation takes effect at the end of the current paid period. You keep access through that date. Cancelling during the trial, before it ends, means the paid plan never starts.
+                . Signed-in users can also open it from Account and from Manage Subscription in the header. Cancellation takes effect at the end of the current paid period. You keep access through that date.
               </p>
               <p>
                 Except where the law requires a refund, fees already charged are not refunded and are not prorated because you stopped using the service or cancelled partway through a paid period. If a charge is a billing error, email {email} and we will review it.
@@ -368,7 +367,7 @@ export default function About({ page = 'about' }) {
             <Sub title="Information we collect">
               <ul className="list-disc space-y-2 pl-5">
                 <li>Account data: name, email address, and authentication records. Passwords are handled by our authentication provider and are not stored by us in plain text. If you use Google sign-in, we receive the basic profile Google shares for that sign-in.</li>
-                <li>Billing data: Stripe customer and subscription identifiers, plan, status, and the email used at checkout. Stripe collects your card details. We do not store the full card number.</li>
+                <li>Billing data: Stripe customer and subscription identifiers, plan, status, the email used at checkout, and the phone number entered at checkout when Stripe collects one. Stripe collects your card details. We do not store the full card number.</li>
                 <li>Phone and consent: the mobile number you verify, stored in encrypted form, plus verification state, opt-out or pause status, and the consent text, version, time, IP address, and user agent.</li>
                 <li>Messages and preferences: texts you send and we send, web chat, watchlists, alert settings, and backtest requests and results.</li>
                 <li>Usage and device data: pages viewed, product events, referral codes, IP address, browser type, and approximate location inferred from the IP address. If product analytics are enabled, PostHog receives those usage events.</li>

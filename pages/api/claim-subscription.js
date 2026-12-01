@@ -7,7 +7,8 @@
 // Auth: Firebase ID token (Bearer).
 
 import { getCheckoutSessionCustomer } from '../../lib/stripe-service';
-import { normalizeEmail, statusFromStripe } from '../../lib/subscription-access';
+import { isProStatus, normalizeEmail, statusFromStripe } from '../../lib/subscription-access';
+import { rememberCheckoutPhone } from '../../lib/kimi/checkout-phone.js';
 
 let firebaseAdmin = null;
 try {
@@ -61,6 +62,15 @@ export default async function handler(req, res) {
       if (sessionEmail) await firebaseAdmin.claimPendingSubscriptionForEmail(uid, sessionEmail);
       if (userEmail && userEmail !== sessionEmail) {
         await firebaseAdmin.claimPendingSubscriptionForEmail(uid, userEmail);
+      }
+      if (customerInfo.customerPhone) {
+        await rememberCheckoutPhone({
+          uid,
+          phone: customerInfo.customerPhone,
+          email: userEmail || sessionEmail,
+          name: customerInfo.customerName,
+          plan: isProStatus(status) ? 'pro' : 'free'
+        });
       }
 
       return res.status(200).json({

@@ -66,8 +66,8 @@ const FAQ = [
     a: 'Yes. Her track record and top trades are on this page. The full log, including losses and open marks, is on the track record page.'
   },
   {
-    q: 'How does the free trial work?',
-    a: 'Start a 7-day free trial of Pro. Cancel anytime.'
+    q: 'How does billing work?',
+    a: `Monthly is $${siteConfig.pricing.proMonthly.price}. Annual is $${siteConfig.pricing.proAnnual.annualTotal} a year, shown as $${siteConfig.pricing.proAnnual.price} a month. Cancel anytime. You keep access through the period you already paid for.`
   },
   {
     q: 'Is this financial advice?',
@@ -287,7 +287,7 @@ export default function Home() {
                 See her track record
               </a>
             </div>
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-paper/40">7-day free trial · Cancel anytime</p>
+            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-paper/40">${siteConfig.pricing.proMonthly.price}/mo or ${siteConfig.pricing.proAnnual.price}/mo billed annually · Cancel anytime</p>
 
             {(loading || summary) && (
               <div className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-6">
@@ -431,7 +431,7 @@ export default function Home() {
               She texts when a read clears.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-paper/65">
-              Start a 7-day free trial. You get the text. The record stays public, losses included.
+              Subscribe and connect your phone. You get the text. The record stays public, losses included.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
@@ -439,7 +439,7 @@ export default function Home() {
                 onClick={() => track('home_cta_clicked', { source: 'closing', product: 'kimmy' })}
                 className="inline-flex items-center justify-center rounded-full bg-signal px-7 py-3.5 text-base font-semibold text-ink transition-colors hover:bg-white"
               >
-                Start free trial
+                Subscribe
               </Link>
               <Link
                 href="/wins"

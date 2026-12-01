@@ -1,7 +1,8 @@
 // Stripe Webhook Handler for KAHF Pro subscriptions.
 // Durable access lives in Firestore.
 import { verifyWebhookSignature, getCheckoutSessionCustomer } from '../../lib/stripe-service';
-import { statusFromStripe } from '../../lib/subscription-access';
+import { isProStatus, statusFromStripe } from '../../lib/subscription-access';
+import { rememberCheckoutPhone, sealCheckoutPhone } from '../../lib/kimi/checkout-phone.js';
 
 let firebaseAdmin = null;
 try {
@@ -42,7 +43,9 @@ async function grantFirestoreAccess({
   email,
   stripeCustomerId,
   stripeSubscriptionId,
-  status
+  status,
+  checkoutPhoneEncrypted = null,
+  checkoutPhoneMasked = null
 }) {
   if (!firebaseAdmin || !firebaseAdmin.isFirebaseAdminConfigured?.()) {
     console.warn('Firebase Admin not configured — skipping durable Pro grant');
@@ -72,7 +75,9 @@ async function grantFirestoreAccess({
       email,
       status,
       stripeCustomerId,
-      stripeSubscriptionId
+      stripeSubscriptionId,
+      checkoutPhoneEncrypted,
+      checkoutPhoneMasked
     });
     console.log(`No Firebase user for ${email} — saved pending_subscriptions`);
     return { granted: false, pending: true };
@@ -131,14 +136,27 @@ export default async function handler(req, res) {
         // Prefer real Stripe subscription status (trialing during trial, else active)
         const resolvedStatus = statusFromStripe(customerInfo.subscriptionStatus) || 'active';
         const checkoutUid = parseCheckoutUid(session.client_reference_id);
+        const sealed = sealCheckoutPhone(customerInfo.customerPhone);
+        const plan = isProStatus(resolvedStatus) ? 'pro' : 'free';
 
-        await grantFirestoreAccess({
+        const granted = await grantFirestoreAccess({
           uid: checkoutUid,
           email: customerInfo.customerEmail,
           stripeCustomerId: customerInfo.customerId,
           stripeSubscriptionId: customerInfo.subscriptionId,
-          status: resolvedStatus
+          status: resolvedStatus,
+          checkoutPhoneEncrypted: sealed?.encrypted || null,
+          checkoutPhoneMasked: sealed?.masked || null
         });
+        if (sealed) {
+          await rememberCheckoutPhone({
+            uid: granted.uid || null,
+            phone: customerInfo.customerPhone,
+            email: customerInfo.customerEmail,
+            name: customerInfo.customerName,
+            plan
+          });
+        }
         break;
       }
 

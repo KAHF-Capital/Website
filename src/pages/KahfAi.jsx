@@ -319,7 +319,7 @@ export default function KahfAi() {
               {!user && !authLoading && (
                 <Link href="/pricing" className="mt-4 block">
                   <button className="w-full bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center justify-center gap-1.5">
-                    Start free trial <ArrowRight className="h-4 w-4" />
+                    Subscribe <ArrowRight className="h-4 w-4" />
                   </button>
                 </Link>
               )}
@@ -366,7 +366,7 @@ export default function KahfAi() {
                   href="/pricing"
                   className="text-sm font-medium text-green-600 hover:text-green-700"
                 >
-                  Start free trial →
+                  Subscribe →
                 </Link>
               </div>
             </div>
@@ -404,7 +404,7 @@ export default function KahfAi() {
               <div className="mx-5 mb-4 p-3 bg-green-50 border border-green-200 rounded-lg text-sm text-green-800 flex items-center justify-between gap-3">
                 <span>You've used your free KAHF AI message. Pro is unlimited.</span>
                 <Link href="/pricing" className="font-semibold whitespace-nowrap text-green-700 hover:text-green-800 inline-flex items-center gap-1">
-                  Start free trial <ArrowRight className="h-3.5 w-3.5" />
+                  Subscribe <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
             )}
