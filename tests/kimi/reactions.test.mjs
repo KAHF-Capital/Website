@@ -160,6 +160,23 @@ test('the reactions flag skips the model entirely', async () => {
   }
 });
 
+test('a mismatched Sendblue from-number falls back to the account line', async () => {
+  let sentFrom = null;
+  const sb = new SendblueProvider({
+    apiKey: 'key',
+    apiSecret: 'secret',
+    fromNumber: '+16455550199',
+    fetch: async (url, init) => {
+      if (String(url).endsWith('/lines')) return { ok: true, json: async () => ({ numbers: ['+12255448890'] }) };
+      sentFrom = JSON.parse(init.body).from_number;
+      return { ok: true, json: async () => ({ status: 'OK', message_handle: 'm1' }) };
+    }
+  });
+  const result = await sb.send('+14249770553', 'your code is 123456', null, { preReplyOverride: true });
+  assert.equal(result.status, 'sent');
+  assert.equal(sentFrom, '+12255448890');
+});
+
 test('Sendblue posts the reaction to the documented endpoint', async () => {
   let seen;
   const sb = new SendblueProvider({

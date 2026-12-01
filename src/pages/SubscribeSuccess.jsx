@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { CheckCircle, Loader2, LogIn, Sparkles, ArrowRight } from 'lucide-react';
+import { Loader2, LogIn } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from './Footer';
 import { useAuth } from '../context/AuthContext';
@@ -93,34 +93,8 @@ export default function SubscribeSuccess() {
           {status === 'loading' && (
             <>
               <Loader2 className="mx-auto mb-4 h-10 w-10 animate-spin text-pine" />
-              <h1 className="mb-2 font-display text-3xl font-medium text-ink">Confirming your subscription…</h1>
-              <p className="text-sm text-ink/65">This only takes a moment.</p>
-            </>
-          )}
-
-          {status === 'success' && (
-            <>
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-ink text-signal">
-                <CheckCircle className="h-8 w-8" />
-              </div>
-              <h1 className="mb-2 font-display text-3xl font-medium text-ink">Welcome to Pro</h1>
-              <p className="mb-8 text-sm text-ink/65">{message}</p>
-              <div className="flex flex-col justify-center gap-3 sm:flex-row">
-                <Link
-                  href="/kimi?tab=setup&confirm=1"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 font-semibold text-signal hover:bg-pine"
-                >
-                  <Sparkles className="h-4 w-4" />
-                  Connect your phone
-                </Link>
-                <Link
-                  href="/account"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 px-5 py-3 font-medium text-ink hover:bg-white"
-                >
-                  Account settings
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
+              <h1 className="mb-2 font-display text-3xl font-medium text-ink">Payment received</h1>
+              <p className="text-sm text-ink/65">Opening Kaia so you can turn on texts.</p>
             </>
           )}
 
@@ -129,22 +103,19 @@ export default function SubscribeSuccess() {
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-ink text-signal">
                 <LogIn className="h-7 w-7" />
               </div>
-              <h1 className="mb-2 font-display text-3xl font-medium text-ink">One quick step</h1>
+              <h1 className="mb-2 font-display text-3xl font-medium text-ink">Sign in to turn on texts</h1>
               <p className="mb-8 text-sm text-ink/65">
-                Payment received. Sign in with the <strong>same email</strong> you used at checkout. Then connect your phone so Kaia can text you.
+                Use the email from checkout. You&apos;ll land on Kaia, then send one text from your phone.
               </p>
               <div className="flex flex-col gap-3">
                 <Link
                   href={loginHref}
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 font-semibold text-signal hover:bg-pine"
                 >
-                  Sign in to unlock Pro
+                  Sign in
                 </Link>
-                <Link
-                  href={signupHref}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 px-5 py-3 font-medium text-ink hover:bg-white"
-                >
-                  Create account
+                <Link href={signupHref} className="text-sm font-semibold text-pine hover:text-ink">
+                  I don&apos;t have an account yet
                 </Link>
               </div>
             </>
@@ -157,8 +128,8 @@ export default function SubscribeSuccess() {
               <p className="mb-6 text-xs text-ink/45">
                 If you were charged, email {siteConfig.supportEmail} and we&apos;ll activate you right away.
               </p>
-              <Link href="/account" className="text-sm font-semibold text-pine hover:text-ink">
-                Go to account →
+              <Link href="/kimi?tab=setup" className="text-sm font-semibold text-pine hover:text-ink">
+                Back to Kaia
               </Link>
             </>
           )}

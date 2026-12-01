@@ -72,3 +72,25 @@ test('sealCheckoutPhone rejects a number Stripe did not really collect', () => {
   assert.equal(sealed.masked, '+1 ••• •••-0199');
   assert.ok(sealed.encrypted.startsWith('v1:'));
 });
+
+test('buying Pro registers the phone, and their first text releases the code', async () => {
+  const { provider } = setup();
+  provider.createContact = async () => ({ ok: true, error: null });
+  provider.registerForVerification = async () => ({ ok: true, verified: false, required: true, line: '+12255448890' });
+  const saved = await rememberCheckoutPhone({ uid: 'ada', phone: '4249770553', email: 'ada@test.dev', plan: 'pro' });
+  assert.equal(saved.saved, true);
+  const waiting = await getProfile('ada');
+  assert.equal(waiting.sendblue_verified, false);
+  assert.equal(profileView(waiting).sendblue_verified, false);
+
+  provider.registerForVerification = async () => ({ ok: true, verified: true, required: false });
+  const { processInbound } = await import('../../lib/kimi/inbound.js');
+  const { inbound } = await import('./helpers.mjs');
+  const result = await processInbound({
+    adapter: provider,
+    inbound: inbound('Hi', { from: '+14249770553', id: 'verify-1' })
+  });
+  assert.equal(result.status, 'sendblue_verified');
+  assert.match(provider.sent.at(-1).text, /verification code/i);
+  assert.equal((await getProfile('ada')).sendblue_verified, true);
+});
