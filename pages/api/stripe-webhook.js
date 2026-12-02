@@ -2,7 +2,7 @@
 // Durable access lives in Firestore.
 import { verifyWebhookSignature, getCheckoutSessionCustomer } from '../../lib/stripe-service';
 import { isProStatus, statusFromStripe } from '../../lib/subscription-access';
-import { rememberCheckoutPhone, sealCheckoutPhone } from '../../lib/kimi/checkout-phone.js';
+import { rememberCheckoutPhone, sealCheckoutPhone } from '../../lib/kaia/checkout-phone.js';
 
 let firebaseAdmin = null;
 try {

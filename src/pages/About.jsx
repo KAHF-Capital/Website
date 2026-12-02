@@ -459,7 +459,7 @@ export default function About({ page = 'about' }) {
               {' · '}
               <Link href="/wins" className="font-semibold text-green-700 hover:text-green-800">Track record</Link>
               {' · '}
-              <Link href="/kimi" className="font-semibold text-green-700 hover:text-green-800">Kaia</Link>
+              <Link href="/kaia" className="font-semibold text-green-700 hover:text-green-800">Kaia</Link>
             </p>
             <p className="text-sm text-gray-500">Effective {EFFECTIVE}.</p>
           </Section>

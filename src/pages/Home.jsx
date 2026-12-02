@@ -275,7 +275,7 @@ export default function Home() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
                 href={trialHref}
-                onClick={() => track('home_cta_clicked', { source: 'hero', product: 'kimmy' })}
+                onClick={() => track('home_cta_clicked', { source: 'hero', product: 'kaia' })}
                 className="inline-flex items-center justify-center rounded-full bg-signal px-7 py-3.5 text-base font-semibold text-ink transition-colors hover:bg-white"
               >
                 Get Kaia’s texts
@@ -436,7 +436,7 @@ export default function Home() {
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
                 href={trialHref}
-                onClick={() => track('home_cta_clicked', { source: 'closing', product: 'kimmy' })}
+                onClick={() => track('home_cta_clicked', { source: 'closing', product: 'kaia' })}
                 className="inline-flex items-center justify-center rounded-full bg-signal px-7 py-3.5 text-base font-semibold text-ink transition-colors hover:bg-white"
               >
                 Subscribe

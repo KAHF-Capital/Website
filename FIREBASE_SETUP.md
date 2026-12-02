@@ -15,7 +15,7 @@ NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=123456789
 NEXT_PUBLIC_FIREBASE_APP_ID=1:123456789:web:abcdef
 
 # Firebase Admin SDK (server-side). Required for ID-token checks, Stripe
-# linking, and Kimi. Use one of these, not all of them:
+# linking, and Kaia. Use one of these, not all of them:
 #   FIREBASE_SERVICE_ACCOUNT_BASE64  (recommended for Vercel)
 #   FIREBASE_SERVICE_ACCOUNT_KEY     (raw JSON, one line)
 #   FIREBASE_ADMIN_PROJECT_ID + FIREBASE_ADMIN_CLIENT_EMAIL + FIREBASE_ADMIN_PRIVATE_KEY

@@ -1,6 +1,6 @@
 // Dynamic sitemap. Includes static pages + a programmatic page per ticker
 // that has appeared in our recent dark pool data.
-import { listDataFiles, getDataFile } from '../lib/blob-data';
+import { getScannerSnapshot } from '../lib/scanner-snapshot';
 
 const STATIC_PAGES = [
   { loc: '', priority: '1.0', changefreq: 'daily' },
@@ -13,21 +13,17 @@ const STATIC_PAGES = [
 
 const TICKER_RE = /^[A-Z]{1,6}$/;
 
+// The names with the most dark pool notional on the latest session. Reads the
+// shared scanner snapshot (already cached for the ticker pages) instead of
+// downloading ten daily files on every sitemap build.
 async function getRecentTickers(limit = 1000) {
   try {
-    const files = (await listDataFiles()).slice(0, 10);
-    const tickers = new Set();
-    for (const file of files) {
-      try {
-        const data = await getDataFile(file.url);
-        if (!data?.tickers) continue;
-        for (const t of data.tickers) {
-          if (t.ticker && TICKER_RE.test(t.ticker)) tickers.add(t.ticker);
-          if (tickers.size >= limit) return [...tickers];
-        }
-      } catch {}
-    }
-    return [...tickers];
+    const snapshot = await getScannerSnapshot();
+    return (snapshot?.tickers || [])
+      .filter((t) => t.ticker && TICKER_RE.test(t.ticker))
+      .sort((a, b) => (Number(b.total_value) || 0) - (Number(a.total_value) || 0))
+      .slice(0, limit)
+      .map((t) => t.ticker);
   } catch {
     return [];
   }

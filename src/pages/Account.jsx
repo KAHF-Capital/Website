@@ -122,7 +122,7 @@ export default function Account() {
 
                 <div className="flex flex-wrap gap-2">
                   <Link
-                    href="/kimi"
+                    href="/kaia"
                     className="inline-flex items-center rounded-full bg-ink px-4 py-2 font-semibold text-signal transition-colors hover:bg-pine"
                   >
                     <Zap className="h-4 w-4 mr-2" />

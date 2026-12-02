@@ -1,11 +1,11 @@
 // /k/:code — tracked short link. Records the click (link, delivery, event)
 // and redirects to the alert or backtest page.
 
-import { resolveShortLink } from '../../lib/kimi/store.js';
+import { resolveShortLink } from '../../lib/kaia/store.js';
 
 export async function getServerSideProps({ params }) {
   const code = String(params?.code || '');
-  let destination = '/kimi';
+  let destination = '/kaia';
   if (/^[A-Za-z0-9]{4,16}$/.test(code)) {
     try {
       const link = await resolveShortLink(code);

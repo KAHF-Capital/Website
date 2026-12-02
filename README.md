@@ -1,185 +1,62 @@
-# Dark Pool Scanner
+# KAHF Capital
 
-A clean, fast dark pool trading data viewer that displays pre-analyzed data from Polygon.io CSV files.
+The website for KAHF Capital and Kaia, the texting agent that sends a read when dark pool activity on a name clears her filters. Live at [www.kahfcapital.com](https://www.kahfcapital.com).
 
-## 🚀 Features
+## Stack
 
-- **Pre-analyzed Data**: Displays processed dark pool trading data
-- **Date-based Viewing**: Browse data by specific trading dates
-- **Volume-based Sorting**: Tickers sorted by dark pool volume
-- **Clean Interface**: Simple, responsive UI for viewing results
-- **Fast Loading**: Instant results from local JSON files
-- **No Processing Overhead**: Just view your pre-analyzed data
+- Next.js 14 (pages router) on Vercel
+- Firebase Auth and Firestore
+- Stripe Payment Links and webhook for billing
+- Vercel Blob for the daily dark pool files and the published reads
+- Sendblue (iMessage/SMS) for Kaia's texts, with Twilio as an alternative
+- Anthropic for Kaia's replies, Massive (Polygon) for market data
 
-## 🛠️ Tech Stack
+## Pages
 
-- **Frontend**: Next.js, React, Tailwind CSS
-- **Backend**: Node.js
-- **Data Storage**: Local JSON files
-- **Deployment**: Vercel
+| Path | What it is |
+| --- | --- |
+| `/` | Home |
+| `/kaia` | Kaia: chat, phone setup, preferences, alerts, backtests |
+| `/wins` | Track record |
+| `/pricing` | Plans and checkout |
+| `/about`, `/terms`, `/privacy` | Company and legal |
+| `/login`, `/signup`, `/forgot-password`, `/account` | Account |
+| `/subscribe/success` | Where Stripe sends people after checkout |
+| `/ticker/[symbol]` | Per-ticker dark pool summary (listed in the sitemap) |
+| `/admin/kaia` | Admin dashboard |
 
-## 📋 Prerequisites
+Retired paths (`/kahf-ai`, `/scanner`, `/calculator`, and others) and the old `/kimi` paths are redirected in `next.config.js`.
 
-- Node.js 18+ 
-- npm or yarn
-- Pre-processed dark pool data (JSON files)
-
-## 🚀 Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone <your-repo-url>
-   cd Website
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Ensure processed data exists**
-   - Processed JSON files should be in `data/processed/`
-   - Files should be named in format: `YYYY-MM-DD_filename.json`
-
-## 📁 Project Structure
+## Layout
 
 ```
-Website/
-├── data/
-│   └── processed/       # Pre-analyzed JSON results
-├── pages/
-│   ├── api/            # API routes
-│   └── scanner.jsx     # Main scanner page
-├── process-csv.js      # Standalone CSV processor (for data preparation)
-├── deploy.sh           # Linux/Mac deployment script
-├── deploy.bat          # Windows deployment script
-└── README.md
+pages/          Routes. Page files are thin wrappers around src/pages.
+pages/api/      API routes. Kaia's are under pages/api/kaia.
+src/            Page components, shared components, auth context.
+lib/            Shared server and client code.
+lib/kaia/       Kaia: agent, tools, alert engine, messaging, store.
+scripts/        Data pipeline and maintenance scripts.
+tests/kaia/     Kaia's tests.
+docs/kaia/      Kaia's design notes and setup guide.
+process-csv.js  Daily ingest: processes the day's trades and publishes reads.
 ```
 
-## 🔄 How It Works
+## Running it
 
-1. **Data Preparation**: 
-   - Process CSV files using `node process-csv.js`
-   - Creates JSON files in `data/processed/`
-   - Files are named by date: `YYYY-MM-DD_filename.json`
-
-2. **Data Display**:
-   - Web interface loads processed JSON data
-   - Displays tickers sorted by volume
-   - Shows detailed statistics per ticker
-
-3. **Date Navigation**:
-   - Select different dates from dropdown
-   - View dark pool activity for specific trading days
-
-## 📅 Daily Workflow
-
-### **Data Preparation (One-time setup)**
-1. **Download CSV files** from Polygon.io
-2. **Place files** in `data/daily/` folder
-3. **Process files**:
-   ```bash
-   cd Website
-   node process-csv.js
-   ```
-
-### **Daily Viewing**
-1. **Start web server**:
-   ```bash
-   npm run dev
-   ```
-2. **View results** at `http://localhost:3000/scanner`
-3. **Select dates** from dropdown to browse different days
-
-### **Deployment (Optional)**
 ```bash
-# Windows
-deploy.bat
-
-# Linux/Mac
-./deploy.sh
+npm install
+cp .env.example .env.local   # then fill in the values
+npm run dev                  # http://localhost:3000
 ```
 
-## 🌐 Web Interface
+Other commands:
 
-### **Scanner Page** (`/scanner`)
-- Date selector dropdown
-- Dark pool activity by date
-- Tickers sorted by volume
-- Detailed statistics per ticker
-- Refresh button for latest data
-
-## 📊 Data Output
-
-### **Date-specific JSON**
-```json
-{
-  "date": "2024-01-01",
-  "tickers": [
-    {
-      "ticker": "AAPL",
-      "total_volume": 500000,
-      "trade_count": 45,
-      "avg_price": 150.25,
-      "total_value": 75125000,
-      "min_price": 149.50,
-      "max_price": 151.00
-    }
-  ]
-}
-```
-
-## 🚀 Deployment
-
-### **Local Development**
 ```bash
-npm run dev
+npm test               # Kaia's test suite
+npm run build          # production build
+npm run process-csv    # daily ingest
+npm run kaia:seed      # fill the local dev store with sample data
+npm run kaia:replay    # replay past signals through the alert engine in dry run
 ```
-Navigate to [http://localhost:3000/scanner](http://localhost:3000/scanner)
 
-### **Vercel Deployment**
-1. **Install Vercel CLI**:
-   ```bash
-   npm i -g vercel
-   ```
-
-2. **Deploy**:
-   ```bash
-   vercel --prod
-   ```
-
-## 🔧 Troubleshooting
-
-### **No Data Available**
-- Ensure CSV files have been processed with `node process-csv.js`
-- Check that JSON files exist in `data/processed/`
-- Verify file naming format: `YYYY-MM-DD_filename.json`
-
-### **Web Server Issues**
-- Ensure you're in the `Website` directory
-- Run `npm install` if dependencies are missing
-- Check for port conflicts (default: 3000)
-
-### **Data Processing Issues**
-- Use `node process-csv.js --force` to reprocess files
-- Check CSV format matches requirements
-- Ensure files are in `data/daily/` directory
-
-## 📝 Recent Updates
-
-- **v2.1**: Simplified interface for pre-analyzed data
-- **v2.0**: Complete CSV-based system with file tracking
-- **v1.5**: Memory-efficient chunked processing
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
+Environment variables are listed in `.env.example`. Kaia's still use the `KIMI_` prefix, and her Firestore collections the `kimi_` prefix, from before she was renamed. See `docs/kaia/README.md` for her setup, and `FIREBASE_SETUP.md` for Firebase.

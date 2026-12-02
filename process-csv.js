@@ -244,7 +244,80 @@ function refreshTrackRecord(ingestedDays) {
   }
 }
 
-// Keep KAHF AI's full-history index on the same days the scanner just ingested.
+function publishedSignalDate() {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(__dirname, 'top-reads.json'), 'utf8')).signal_date || null;
+  } catch {
+    return null;
+  }
+}
+
+function describeTick(body) {
+  const s = body.signals || {};
+  const sys = body.system || {};
+  const reasons = Object.entries(s.reasons || {}).map(([k, n]) => `${k} ${n}`).join(', ');
+  const parts = [
+    `${s.new || 0} new read(s)`,
+    `${s.sent || 0} texted`,
+    s.deferred ? `${s.deferred} held for quiet hours or market hours` : null,
+    s.queued_digest ? `${s.queued_digest} queued for digests` : null,
+    s.suppressed ? `${s.suppressed} not sent${reasons ? ` (${reasons})` : ''}` : null,
+    s.failed ? `${s.failed} failed` : null,
+    body.digests?.sent ? `${body.digests.sent} sent in digests` : null
+  ].filter(Boolean);
+  console.log(`📲 Kaia saw reads through ${s.latest_date || 'n/a'}: ${parts.join(', ')}.`);
+  if (sys.alerts_enabled === false) console.log('⚠️  Alerts are OFF (KIMI_ALERTS_ENABLED on Vercel or the admin switch). Nothing was texted.');
+  if (sys.dry_run === true) console.log('⚠️  Dry run is ON (KIMI_DRY_RUN on Vercel). Texts were logged, not sent.');
+}
+
+// Ask the live site to text the reads refresh-track-record just published.
+// The tick is idempotent, so retrying never texts a read twice.
+async function triggerKaiaAlerts() {
+  if (args.includes('--no-alerts') || process.env.KAIA_TRIGGER_ALERTS === 'false') {
+    console.log('\n📵 Skipping the Kaia alert trigger (--no-alerts).');
+    return;
+  }
+  const secret = process.env.CRON_SECRET || process.env.KIMI_CRON_SECRET || process.env.ADMIN_SECRET;
+  if (!secret) {
+    console.error('\n⚠️  Kaia alerts not triggered: set CRON_SECRET or KIMI_CRON_SECRET in .env.local.');
+    return;
+  }
+  const base = (process.env.KIMI_PUBLIC_BASE_URL || process.env.NEXT_PUBLIC_BASE_URL || 'https://www.kahfcapital.com').replace(/\/+$/, '');
+  const expected = publishedSignalDate();
+  const waits = [0, 45000, 120000];
+  console.log(`\n📲 Asking ${base} to text the ${expected || 'latest'} reads...`);
+  for (let attempt = 0; attempt < waits.length; attempt += 1) {
+    if (waits[attempt]) await new Promise((resolve) => setTimeout(resolve, waits[attempt]));
+    try {
+      const res = await fetch(`${base}/api/kaia/jobs/tick?source=publisher`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${secret}` }
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        console.error(`⚠️  Kaia tick returned HTTP ${res.status}${body.error ? `: ${body.error}` : ''}`);
+        continue;
+      }
+      if (body.signals?.ok === false) {
+        console.error(`⚠️  Kaia could not read the signal feed (${body.signals.reason || body.signals.error || 'unknown'}).`);
+        continue;
+      }
+      // Blob can serve the previous copy for a moment after an overwrite.
+      const behind = expected && body.signals?.latest_date && body.signals.latest_date < expected;
+      if (behind && attempt < waits.length - 1) {
+        console.log(`   The site still shows reads through ${body.signals.latest_date}; asking again shortly.`);
+        continue;
+      }
+      describeTick(body);
+      return;
+    } catch (err) {
+      console.error(`⚠️  Kaia tick failed: ${err.message}`);
+    }
+  }
+  console.error('⚠️  Kaia did not confirm the new reads. The scheduled tick will pick them up.');
+}
+
+// Keep Kaia's full-history index on the same days the scanner just ingested.
 // Non-fatal: the latest scanner day still comes from the daily blob files.
 function refreshHistoryIndex(days) {
   const indexScript = path.join(__dirname, 'scripts', 'build-scanner-history-index.js');
@@ -412,6 +485,7 @@ async function processAllCSV(forceReprocess = false) {
       .sort();
     if (ingestedDays.length > 0) {
       refreshTrackRecord(ingestedDays);
+      await triggerKaiaAlerts();
       refreshHistoryIndex(ingestedDays);
     }
 

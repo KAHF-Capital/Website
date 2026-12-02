@@ -9,7 +9,7 @@ import BrandMark from './BrandMark';
 import { pricingEntry, signupThen } from '../../lib/auth-path';
 
 const navigationItems = [
-  { href: '/kimi', label: 'Kaia', primary: true },
+  { href: '/kaia', label: 'Kaia', primary: true },
   { href: '/wins', label: 'Track Record' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/about', label: 'About' }
@@ -24,7 +24,7 @@ export default function Header() {
   const isActiveRoute = (href) =>
     router.pathname === href || router.pathname.startsWith(`${href}/`);
   const isHome = router.pathname === '/';
-  const ctaHref = !user ? signupThen('/pricing') : hasActiveSubscription() ? '/kimi' : '/pricing';
+  const ctaHref = !user ? signupThen('/pricing') : hasActiveSubscription() ? '/kaia' : '/pricing';
   const ctaLabel = 'Get her texts';
   const hrefFor = (href) => (href === '/pricing' ? pricingEntry(user) : href);
   const closeMenu = () => setIsMobileMenuOpen(false);
@@ -143,7 +143,7 @@ export default function Header() {
         </Link>
         <Link
           href={ctaHref}
-          onClick={() => track('header_cta_clicked', { source: 'desktop', product: isHome ? 'kimmy' : 'kahf' })}
+          onClick={() => track('header_cta_clicked', { source: 'desktop', product: isHome ? 'kaia' : 'kahf' })}
           className="bg-ink hover:bg-pine text-signal px-4 py-2 rounded-full font-semibold text-sm transition-colors whitespace-nowrap"
         >
           {ctaLabel}

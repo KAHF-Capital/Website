@@ -187,8 +187,8 @@ export default function Pricing() {
             <Faq q="When does the first text arrive?">
               After you connect your phone. Kaia writes when a name clears every gate that day. If nothing clears, she stays quiet.
             </Faq>
-            <Faq q="Do I need an account before checkout?">
-              No. Pay first, then sign in with that email. Pro attaches to the account and you connect your phone from there.
+            <Faq q="Which account gets Pro?">
+              The one you're signed in to now. Checkout is tied to it, so Pro shows up as soon as the payment clears. You connect your phone right after.
             </Faq>
             <Faq q="When does the plan renew?">
               {period === 'annual'

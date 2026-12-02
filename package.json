@@ -10,9 +10,11 @@
     "process-csv": "node process-csv.js",
     "refresh-track-record": "node scripts/refresh-track-record.js",
     "build-history-index": "node --max-old-space-size=8192 scripts/build-scanner-history-index.js",
-    "test:kimi": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"tests/kimi/*.test.mjs\"",
-    "kimi:seed": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/kimi-seed.js --fresh",
-    "kimi:replay": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/kimi-replay.js"
+    "test": "npm run test:kaia",
+    "test:kaia": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"tests/kaia/*.test.mjs\"",
+    "kaia:seed": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/kaia-seed.js --fresh",
+    "kaia:replay": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/kaia-replay.js",
+    "kaia:eval": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/kaia-eval.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.91.1",
@@ -27,8 +29,6 @@
     "qrcode": "^1.5.4",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-markdown": "^10.1.0",
-    "remark-gfm": "^4.0.1",
     "stripe": "^14.25.0"
   },
   "devDependencies": {

@@ -1,4 +1,4 @@
-// Public track record. Auto-generated from KAHF AI's scored dark pool reads
+// Public track record. Auto-generated from Kaia's scored dark pool reads
 // (scripts/build-top-reads.js --out track-record-reads) and marked to the LIVE
 // options market via the shared engine in lib/reads-live.js — the same engine
 // that powers the homepage scoreboard, so the two never disagree.

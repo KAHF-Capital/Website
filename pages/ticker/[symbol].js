@@ -2,6 +2,9 @@ import TickerPage from '../../src/pages/TickerPage';
 import { getTickerHistory } from '../../lib/scanner-history';
 
 const TICKER_RE = /^[A-Z][A-Z0-9.\-]{0,14}$/;
+// The page totals use the full tape. Only the latest sessions are sent to the
+// browser; a long name otherwise ships hundreds of rows on every visit.
+const HISTORY_ROWS = 60;
 
 export async function getServerSideProps({ params, res }) {
   const symbol = String(params?.symbol || '').toUpperCase();
@@ -55,7 +58,7 @@ export async function getServerSideProps({ params, res }) {
       avg_volume_ratio: ratios.length
         ? +(ratios.reduce((sum, ratio) => sum + ratio, 0) / ratios.length).toFixed(2)
         : 0,
-      history
+      history: history.slice(-HISTORY_ROWS)
     };
 
     return { props: { symbol, summary, error: null } };

@@ -71,7 +71,7 @@ function toEntry(c) {
       `[Backtested] ${legLabel} (best as-of historical edge ${c.asof_hit_rate}% over ${c.asof_data_quality} data). ` +
       `Strike $${c.strike_price}, exp ${c.expiration_date}. Entry premium $${c.leg_premium ?? c.total_premium}, ` +
       `underlying closed $${c.expiry_close}. ${result.toUpperCase()} ${ret > 0 ? '+' : ''}${ret}%. ` +
-      `Hypothetical — passed KAHF AI's step-forward checks; not live-traded.`
+      `Hypothetical — passed Kaia's step-forward checks; not live-traded.`
   };
 }
 

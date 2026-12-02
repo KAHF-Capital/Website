@@ -99,7 +99,7 @@ export function AuthProvider({ children }) {
     return result;
   };
 
-  // Pro = paid or in free trial (matches /api/kahf-ai-chat server gate)
+  // Pro = paid or trialing (same rule the server applies, lib/subscription-access)
   const hasActiveSubscription = () => {
     return isProStatus(userData?.subscription?.status);
   };

@@ -16,7 +16,7 @@ function TikTokIcon({ className = 'h-5 w-5' }) {
 export default function Footer() {
   const isHome = useRouter().pathname === '/';
   const products = [
-    { href: '/kimi', label: 'Kaia' },
+    { href: '/kaia', label: 'Kaia' },
     { href: '/wins', label: 'Track Record' }
   ];
   const company = [
@@ -40,9 +40,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-sm leading-relaxed text-paper/55 mb-5 max-w-md">
-              {isHome
-                ? 'Kaia is an AI trading assistant from KAHF Capital. She texts you when she finds a tradeable read, and her track record stays public.'
-                : 'A platform for options traders. Dark pool prints, historical options moves, and an AI that walks through the setup.'}
+              Kaia is an AI trading assistant from KAHF Capital. She texts you when she finds a tradeable read, and her track record stays public.
             </p>
             <div className="flex items-center gap-3">
               {siteConfig.social.twitter && (

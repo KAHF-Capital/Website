@@ -1,11 +1,11 @@
 /**
  * filter-track-record.js
  *
- * Applies KAHF AI's "high-conviction" checks to the backtested straddle
+ * Applies Kaia's "high-conviction" checks to the backtested straddle
  * candidates on a STEP-FORWARD basis — i.e. using only data that would have
  * been knowable on the signal date. No lookahead.
  *
- * The four checks (from the kahf-ai-chat system prompt):
+ * The four checks (from the original read-scoring prompt):
  *   1. Unusual flow      — volume ratio >= 3.0 (today vs 7-day avg)
  *   2. Best-leg edge     — historical hit rate >= 50% with sample >= 25,
  *                          computed using ONLY price history up to the signal

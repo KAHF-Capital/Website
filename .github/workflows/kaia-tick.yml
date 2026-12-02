@@ -1,0 +1,36 @@
+# Runs Kaia's scheduled work every 5 minutes: held alerts after quiet hours,
+# digests, morning briefs, trade marks, and stuck backtests. process-csv.js
+# also calls the same endpoint right after it publishes the day's reads.
+#
+# Needs the KAIA_CRON_SECRET repository secret, set to the same value as
+# KIMI_CRON_SECRET (or CRON_SECRET) on Vercel. KAIA_SITE_URL is optional.
+name: Kaia tick
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: kaia-tick
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Run Kaia's tick
+        env:
+          TICK_SECRET: ${{ secrets.KAIA_CRON_SECRET }}
+          SITE_URL: ${{ vars.KAIA_SITE_URL || 'https://www.kahfcapital.com' }}
+        run: |
+          if [ -z "$TICK_SECRET" ]; then
+            echo "::warning::Add the KAIA_CRON_SECRET repository secret so this schedule can run Kaia's tick."
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error --max-time 90 -X POST \
+            -H "Authorization: Bearer $TICK_SECRET" \
+            "$SITE_URL/api/kaia/jobs/tick"

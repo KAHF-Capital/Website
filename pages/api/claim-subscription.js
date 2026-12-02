@@ -8,7 +8,7 @@
 
 import { getCheckoutSessionCustomer } from '../../lib/stripe-service';
 import { isProStatus, normalizeEmail, statusFromStripe } from '../../lib/subscription-access';
-import { rememberCheckoutPhone } from '../../lib/kimi/checkout-phone.js';
+import { rememberCheckoutPhone } from '../../lib/kaia/checkout-phone.js';
 
 let firebaseAdmin = null;
 try {

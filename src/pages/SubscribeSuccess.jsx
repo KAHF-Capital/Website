@@ -58,7 +58,7 @@ export default function SubscribeSuccess() {
 
         await refreshUserData();
         track('subscribe_claimed', { source: data.source, status: data.status });
-        router.replace('/kimi?tab=setup&confirm=1');
+        router.replace('/kaia?tab=setup&confirm=1');
         return;
       } catch (err) {
         if (!cancelled) {
@@ -128,7 +128,7 @@ export default function SubscribeSuccess() {
               <p className="mb-6 text-xs text-ink/45">
                 If you were charged, email {siteConfig.supportEmail} and we&apos;ll activate you right away.
               </p>
-              <Link href="/kimi?tab=setup" className="text-sm font-semibold text-pine hover:text-ink">
+              <Link href="/kaia?tab=setup" className="text-sm font-semibold text-pine hover:text-ink">
                 Back to Kaia
               </Link>
             </>

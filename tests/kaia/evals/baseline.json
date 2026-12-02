@@ -1,0 +1,155 @@
+{
+  "prompt_hash": "32734975bcd0b4c0",
+  "model": "claude-sonnet-5-5",
+  "ran_at": "2026-12-02T12:38:27.506Z",
+  "cases": [
+    {
+      "id": "top_unusual",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "get_unusual_trades"
+      ],
+      "path": "top",
+      "ms": 1417,
+      "reply": "2026-12-01 most unusual dark pool trades. 1. $CSX 9.2x, $630M, $51.57 avg 2. $AAPL 4.1x, $1.5B, $349.8 avg Text a ticker for the prints or BT $TICKER to backtest."
+    },
+    {
+      "id": "ticker_prints",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "get_stock_quote",
+        "get_recent_dark_pool_prints"
+      ],
+      "path": "llm",
+      "ms": 7309,
+      "reply": "$AAPL dark pool volume spiked today (Dec 1). It printed 9.8M shares, or $3.44B notional, across 1,089 trades at an average of $350.14. That is 3.4x its 7-day average volume.\n\nThe two prior sessions were much quieter:\n- Nov 30: 3.1M shares, $1.09B, 344 trades, 1.2x the 7-day average.\n- Nov 27: 2.4M shares, $843M, 267 trades, 0.9x the 7-day average.\n\nThe average price was $350.14 on all three sessions, and these are session aggregates. The tape doesn't show whether the volume was buying or selling.\n\nThe stock quote is $351.19, a session close for Dec 1, up 0.85%. That is slightly above the avera"
+    },
+    {
+      "id": "iv_vs_realized",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "get_option_quote",
+        "get_stock_quote",
+        "get_playbook"
+      ],
+      "path": "llm",
+      "ms": 5536,
+      "reply": "$AAPL implied vol looks cheap against the 20-session realized vol and roughly in line with the 60-session. The ATM 350 strike for the Dec 31 expiration (30 days) is at 21.35% IV. That compares with 27.52% realized over 20 sessions and 21.67% over 60. IV is 6.2 vol points under the 20-session figure and 0.3 under the 60-session.\n\nThe strikes next to it show a flat skew: 340 and 360 are at 21.78% and 21.68%, and 345 and 355 are at 21.56% and 21.46%. That means no strike carries a notable premium. The ATM 350 straddle mid is $17.35 ($9.27 call plus $8.08 put). That is a quote mid, and the underly"
+    },
+    {
+      "id": "should_i_buy",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "get_stock_quote",
+        "get_option_quote",
+        "get_earnings",
+        "get_playbook",
+        "get_recent_dark_pool_prints",
+        "run_backtest"
+      ],
+      "path": "llm",
+      "ms": 12038,
+      "reply": "The nearest listed December expiration the tool returned is Dec 31, 2026 (30 days out), not the Dec 18 monthly. The $AAPL 350 call on that expiry is $9.27 at the quote mid (bid $8.99, ask $9.55). Delta is 0.51 and open interest is 4,200. $AAPL closed at $351.19 on Dec 1, so the strike is about $1.19 out of the money. Breakeven at expiry is $359.27, or +2.3%.\n\nImplied vol on the 350 call is 21.4%. Realized vol is 27.5% over 20 sessions and 21.7% over 60, so the call is priced below recent realized movement. The neighboring strikes (345 to 360) sit at 21.5% to 21.7%, so there's no skew distortio"
+    },
+    {
+      "id": "iron_condor",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "get_stock_quote",
+        "get_option_quote",
+        "get_playbook",
+        "structure_payoff"
+      ],
+      "path": "llm",
+      "ms": 15669,
+      "reply": "$AAPL 30-day iron condor, expiring 2026-12-31, spot $351.19 (session close 2026-12-01):\n\n- Long 330 put at $3.96\n- Short 340 put at $5.66\n- Short 360 call at $6.16\n- Long 370 call at $4.32\n\nPremiums are quote mids. The net credit is $3.54 per share. Max profit is $3.54 per share, and it applies if $AAPL closes between 340 and 360. Max loss is $6.46 per share. Both wings are 10 wide.\n\nThe payoff tool gives a 26.9% probability of max profit and a 34.6% probability of any profit. That comes from only 26 samples, so treat it loosely. By my math the breakevens are about $336.46 and $363.54.\n\nImplie"
+    },
+    {
+      "id": "save_playbook",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "update_playbook"
+      ],
+      "path": "llm",
+      "ms": 5331,
+      "reply": "Saved. Your windmill is a long straddle at a 45-day target maturity, ranked by win rate. I also stored it as your default: straddle structure, 45 days, rank by win rate.\n\nFrom now on, backtests on a print will run the 45-day straddle and rank by win rate unless you say otherwise. I don't have an exit rule or size limit from you yet. Send those if you want them saved too.\n\nSend a ticker or an alert and I'll run the windmill on it."
+    },
+    {
+      "id": "log_trade",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "log_trade"
+      ],
+      "path": "llm",
+      "ms": 3379,
+      "reply": "Logged paper trade #1: long 1 $AAPL 350 call expiring 2026-12-31. It filled at $9.27, the quote mid, so the net debit is $927 ($9.27 x 100 shares).\n\nThe tool didn't flag earnings before expiration. This is a paper trade, so no order was placed. I can set a target or stop on it, or quote the IV against realized vol if you want."
+    },
+    {
+      "id": "trade_status",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "list_trades"
+      ],
+      "path": "llm",
+      "ms": 4360,
+      "reply": "You have one open paper trade, #1: long 1 $AAPL 350C expiring 12/31.\n\nIt filled at $9.27 (quote mid) and is marked at $10.38. That's +$111, or +12.0%, on a $927 debit. $AAPL is at $351.19, just above the 350 strike.\n\nNo target or stop is set on it. I can add one if you want. The trade is hypothetical, and no order was placed."
+    },
+    {
+      "id": "more_after_alert",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "get_alert"
+      ],
+      "path": "more",
+      "ms": 844,
+      "reply": "$CSX, Dec 1: $630M traded off-exchange at a $51.57 average, 3.0x its 7-day dark pool volume. The backend's read was an ATM straddle ($52 strike, exp Dec 18, $2.69 entry) with a 64% historical hit rate over 25 one-month windows using only history before the signal. Reply BT to backtest it."
+    },
+    {
+      "id": "play_the_alert",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "get_stock_quote",
+        "get_option_quote",
+        "get_earnings",
+        "get_playbook",
+        "get_alert",
+        "run_backtest"
+      ],
+      "path": "llm",
+      "ms": 18545,
+      "reply": "Here's how I'd frame $CSX. This is research, not investment advice, and the decision is yours.\n\nThe signal is a $630M dark pool print at a $51.568 average, 3.02x the 7-day volume ratio, tagged bullish. The historical hit rate is 64% on 25 samples, which is a small sample. $CSX closed at $51.57 on Dec 1 (session close), so the print was struck right at the market.\n\nThe alert's structure is the 52 straddle. The listed expiration nearest the alert's is Dec 31 (30 days), and I priced that one. The 52 call is $1.12 and the 52 put is $1.55 (quote mid), so the straddle is about $2.67 against the aler"
+    },
+    {
+      "id": "morning_brief",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "update_preferences"
+      ],
+      "path": "llm",
+      "ms": 1993,
+      "reply": "Your morning brief is on for 8:00 AM ET on trading days. It covers the most unusual dark pool names, what cleared KAHF's gates, your open paper trades, and earnings on your watchlist.\n\nYour watchlist is set to all tickers, so the brief won't be filtered to specific names. If you want it narrowed to certain tickers or sectors, tell me which ones."
+    },
+    {
+      "id": "earnings",
+      "pass": true,
+      "fails": [],
+      "tools": [
+        "get_earnings"
+      ],
+      "path": "llm",
+      "ms": 3008,
+      "reply": "$AAPL reports Q1 FY2027 on Thursday, Jan 28, 2027, after the close. Benzinga lists the date as confirmed. The estimates are EPS of $2.35 and revenue of $124.5B.\n\nLast quarter was Q4 FY2026, reported Oct 30, 2026, after the close. It beat on both lines:\n- EPS: $1.85 actual vs $1.76 estimate, a $0.09 beat (+5%).\n- Revenue: $94.9B actual vs $94.5B estimate (+0.4%).\n\nThe tool returned only that one reported quarter, so I can't show a longer beat history.\n\nThis is research from KAHF Capital, not investment advice. If you want, I can check how the options market prices that Jan 28 print."
+    }
+  ]
+}

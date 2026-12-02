@@ -1,5 +1,5 @@
 /**
- * Build the compact dark-pool history index used by KAHF AI, the scanner
+ * Build the compact dark-pool history index used by Kaia, the scanner
  * history modal, ticker pages, and the calculator.
  *
  *   node scripts/build-scanner-history-index.js
