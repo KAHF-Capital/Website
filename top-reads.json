@@ -1,25 +1,5 @@
 {
-  "generated_at": "2026-11-30T08:39:26.969Z",
-  "signal_date": "2026-11-18",
-  "reads": [
-    {
-      "date": "2026-11-18",
-      "ticker": "AU",
-      "volume_ratio": 4.23,
-      "dark_pool_value": 297325755.1593828,
-      "dark_pool_avg_price": 79.45839222518552,
-      "structure": "call",
-      "direction": "bullish",
-      "strike": 80,
-      "expiration": "2026-12-18",
-      "dte": 30,
-      "entry_premium": 3.54,
-      "asof_hit_rate": 52,
-      "asof_samples": 25,
-      "contracts": [
-        "O:AU261218C00080000"
-      ],
-      "found_at": "2026-11-18T21:00:00.000Z"
-    }
-  ]
+  "generated_at": "2026-12-03T22:31:56.755Z",
+  "signal_date": "2026-11-30",
+  "reads": []
 }
