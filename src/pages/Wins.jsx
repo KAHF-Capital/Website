@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { ArrowRight, Loader2 } from 'lucide-react';
@@ -10,6 +10,7 @@ import { useAuth } from '../context/AuthContext';
 import { pricingEntry } from '../../lib/auth-path';
 
 const STATUS_LABEL = { open: 'Open', closed: 'Exited', settled: 'Expired' };
+const RECENT_LIMIT = 25;
 
 // A read counts as "new" if the pipeline published it in the last 48h
 // (found_at), falling back to the signal date for older reads without a stamp.
@@ -17,17 +18,6 @@ function isNewRead(a) {
   const cutoff = Date.now() - 48 * 60 * 60 * 1000;
   if (a.found_at) return new Date(a.found_at).getTime() >= cutoff;
   return new Date(`${a.date}T00:00:00`).getTime() >= cutoff;
-}
-
-function winsSentence(data) {
-  const summary = data?.summary;
-  if (!summary || summary.total == null) return '';
-  const top = (data.top_wins || [])
-    .slice(0, 5)
-    .map((win) => `$${win.ticker}${win.structure ? ` ${win.structure}` : ''} ${win.return_pct > 0 ? '+' : ''}${win.return_pct}%`)
-    .join(', ');
-  const loser = summary.avg_loser > 0 ? `-${summary.avg_loser}` : summary.avg_loser;
-  return `${summary.total} reads, ${summary.hit_rate}% hit rate. Average winner +${summary.avg_winner}%, average loser ${loser}%.${top ? ` Largest wins: ${top}.` : ''}`;
 }
 
 function returnCell(a) {
@@ -65,6 +55,11 @@ export default function Wins({ initial = null }) {
     return () => { cancelled = true; };
   }, []);
 
+  const recent = useMemo(
+    () => (data?.alerts || []).slice(0, RECENT_LIMIT),
+    [data]
+  );
+
   return (
     <div className="min-h-screen bg-paper text-ink">
       <Head>
@@ -76,12 +71,9 @@ export default function Wins({ initial = null }) {
       <main className="px-4 pb-24 pt-16 sm:pt-20">
         <div className="mx-auto max-w-6xl">
           <h1 className="text-5xl font-semibold tracking-[-0.035em] text-ink sm:text-6xl">Track record</h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink/60">
-            Every read she would text, marked to the live options market. Wins, losses, and open marks stay on the page.
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink/60">
+            Marked to the live options market. Full history in the curve; recent reads below.
           </p>
-          {data?.summary && (
-            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink/80">{winsSentence(data)}</p>
-          )}
 
           {loading && (
             <div className="flex justify-center py-16">
@@ -94,21 +86,23 @@ export default function Wins({ initial = null }) {
 
           {data && (
             <>
-              <dl className="mt-12 grid grid-cols-2 gap-y-8 border-t border-ink/10 pt-6 sm:grid-cols-4">
+              <dl className="mt-10 grid grid-cols-2 gap-y-8 border-t border-ink/10 pt-6 sm:grid-cols-4">
                 <Stat label="Reads" value={data.summary.total} />
                 <Stat label="Hit rate" value={`${data.summary.hit_rate}%`} />
                 <Stat label="Avg winner" value={`+${data.summary.avg_winner}%`} tone="win" />
                 <Stat label="Avg loser" value={`${data.summary.avg_loser}%`} tone="loss" />
               </dl>
 
-              <div className="mt-14">
-                <GrowthChart alerts={data.alerts} ranges className="" />
+              <div className="mt-12">
+                <GrowthChart alerts={data.alerts} ranges kicker="Equity curve" className="" />
               </div>
 
               <section className="mt-16">
                 <div className="mb-4 flex items-end justify-between gap-4">
-                  <h2 className="text-2xl font-semibold tracking-tight text-ink">Every read</h2>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink/40">{data.alerts.length} reads</p>
+                  <div>
+                    <h2 className="text-2xl font-semibold tracking-tight text-ink">Recent reads</h2>
+                    <p className="mt-1 text-sm text-ink/50">Last {Math.min(RECENT_LIMIT, recent.length)} of {data.alerts.length}</p>
+                  </div>
                 </div>
                 <div className="overflow-x-auto border-t border-ink/10">
                   <table className="w-full text-sm">
@@ -122,7 +116,7 @@ export default function Wins({ initial = null }) {
                       </tr>
                     </thead>
                     <tbody>
-                      {data.alerts.map((a, i) => {
+                      {recent.map((a, i) => {
                         const ret = returnCell(a);
                         return (
                           <tr key={`${a.ticker}-${a.date}-${i}`} className="border-t border-ink/10 transition-colors hover:bg-white/60">

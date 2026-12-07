@@ -5332,5 +5332,817 @@
     "status": "completed",
     "trades_found": 78174111,
     "dates_processed": 1
+  },
+  "2023-07-03.csv": {
+    "hash": "4021413731_1795288904000",
+    "processed_at": "2026-12-06T20:35:17.367Z",
+    "status": "completed",
+    "trades_found": 14701203,
+    "dates_processed": 1
+  },
+  "2023-08-28.csv": {
+    "hash": "5307109671_2288912640000",
+    "processed_at": "2026-12-06T20:46:12.064Z",
+    "status": "completed",
+    "trades_found": 19425223,
+    "dates_processed": 1
+  },
+  "2023-09-25.csv": {
+    "hash": "5596142491_2288912640000",
+    "processed_at": "2026-12-06T20:56:12.749Z",
+    "status": "completed",
+    "trades_found": 20198264,
+    "dates_processed": 1
+  },
+  "2023-08-30.csv": {
+    "hash": "5750143100_2288912640000",
+    "processed_at": "2026-12-06T21:08:33.907Z",
+    "status": "completed",
+    "trades_found": 20784653,
+    "dates_processed": 1
+  },
+  "2023-10-09.csv": {
+    "hash": "5769627814_2288912640000",
+    "processed_at": "2026-12-06T21:19:01.626Z",
+    "status": "completed",
+    "trades_found": 20828425,
+    "dates_processed": 1
+  },
+  "2023-09-20.csv": {
+    "hash": "5817122770_2288912640000",
+    "processed_at": "2026-12-06T21:27:56.503Z",
+    "status": "completed",
+    "trades_found": 19966656,
+    "dates_processed": 1
+  },
+  "2023-09-19.csv": {
+    "hash": "5837190599_2288912640000",
+    "processed_at": "2026-12-06T21:37:07.222Z",
+    "status": "completed",
+    "trades_found": 20741444,
+    "dates_processed": 1
+  },
+  "2023-09-18.csv": {
+    "hash": "5886461642_2288912640000",
+    "processed_at": "2026-12-06T21:46:13.010Z",
+    "status": "completed",
+    "trades_found": 21210910,
+    "dates_processed": 1
+  },
+  "2023-11-13.csv": {
+    "hash": "5908460801_2288912640000",
+    "processed_at": "2026-12-06T21:55:17.096Z",
+    "status": "completed",
+    "trades_found": 21346813,
+    "dates_processed": 1
+  },
+  "2023-09-08.csv": {
+    "hash": "5939011194_2288912640000",
+    "processed_at": "2026-12-06T22:04:26.457Z",
+    "status": "completed",
+    "trades_found": 21085767,
+    "dates_processed": 1
+  },
+  "2023-09-22.csv": {
+    "hash": "5956145643_2288912640000",
+    "processed_at": "2026-12-06T22:13:38.432Z",
+    "status": "completed",
+    "trades_found": 21045628,
+    "dates_processed": 1
+  },
+  "2023-08-31.csv": {
+    "hash": "5962194850_2288912640000",
+    "processed_at": "2026-12-06T22:22:47.374Z",
+    "status": "completed",
+    "trades_found": 21440926,
+    "dates_processed": 1
+  },
+  "2023-08-25.csv": {
+    "hash": "5973608069_2288912640000",
+    "processed_at": "2026-12-06T22:37:17.314Z",
+    "status": "completed",
+    "trades_found": 20151602,
+    "dates_processed": 1
+  },
+  "2023-08-22.csv": {
+    "hash": "5978391792_2288912640000",
+    "processed_at": "2026-12-06T22:46:45.791Z",
+    "status": "completed",
+    "trades_found": 21213750,
+    "dates_processed": 1
+  },
+  "2023-08-23.csv": {
+    "hash": "6014751700_2288912640000",
+    "processed_at": "2026-12-06T22:56:30.602Z",
+    "status": "completed",
+    "trades_found": 21558291,
+    "dates_processed": 1
+  },
+  "2023-08-29.csv": {
+    "hash": "6028378463_2288912640000",
+    "processed_at": "2026-12-06T23:05:09.376Z",
+    "status": "completed",
+    "trades_found": 21471241,
+    "dates_processed": 1
+  },
+  "2023-10-11.csv": {
+    "hash": "6096845925_2288912640000",
+    "processed_at": "2026-12-06T23:13:49.358Z",
+    "status": "completed",
+    "trades_found": 21706517,
+    "dates_processed": 1
+  },
+  "2023-09-01.csv": {
+    "hash": "6122700289_2288912640000",
+    "processed_at": "2026-12-06T23:22:34.393Z",
+    "status": "completed",
+    "trades_found": 21970704,
+    "dates_processed": 1
+  },
+  "2023-08-24.csv": {
+    "hash": "6231700925_2288912640000",
+    "processed_at": "2026-12-06T23:31:37.455Z",
+    "status": "completed",
+    "trades_found": 21899419,
+    "dates_processed": 1
+  },
+  "2023-08-21.csv": {
+    "hash": "6237527656_2288912640000",
+    "processed_at": "2026-12-06T23:40:38.650Z",
+    "status": "completed",
+    "trades_found": 22682764,
+    "dates_processed": 1
+  },
+  "2023-08-14.csv": {
+    "hash": "6240443954_2288912640000",
+    "processed_at": "2026-12-06T23:49:34.181Z",
+    "status": "completed",
+    "trades_found": 22503879,
+    "dates_processed": 1
+  },
+  "2023-06-26.csv": {
+    "hash": "6243854130_2288912640000",
+    "processed_at": "2026-12-06T23:58:22.564Z",
+    "status": "completed",
+    "trades_found": 21926421,
+    "dates_processed": 1
+  },
+  "2023-08-11.csv": {
+    "hash": "6254352734_2288912640000",
+    "processed_at": "2026-12-07T00:07:14.924Z",
+    "status": "completed",
+    "trades_found": 21687561,
+    "dates_processed": 2
+  },
+  "2023-06-29.csv": {
+    "hash": "6256672580_2288912640000",
+    "processed_at": "2026-12-07T00:16:07.430Z",
+    "status": "completed",
+    "trades_found": 21442657,
+    "dates_processed": 1
+  },
+  "2023-06-22.csv": {
+    "hash": "6274004524_2288912640000",
+    "processed_at": "2026-12-07T00:25:01.283Z",
+    "status": "completed",
+    "trades_found": 21600718,
+    "dates_processed": 1
+  },
+  "2023-10-05.csv": {
+    "hash": "6274779034_2288912640000",
+    "processed_at": "2026-12-07T00:34:14.595Z",
+    "status": "completed",
+    "trades_found": 21690349,
+    "dates_processed": 1
+  },
+  "2023-10-16.csv": {
+    "hash": "6305762102_2288912640000",
+    "processed_at": "2026-12-07T00:43:17.077Z",
+    "status": "completed",
+    "trades_found": 22752846,
+    "dates_processed": 1
+  },
+  "2023-09-26.csv": {
+    "hash": "6306928565_2288912640000",
+    "processed_at": "2026-12-07T00:52:12.558Z",
+    "status": "completed",
+    "trades_found": 22593424,
+    "dates_processed": 1
+  },
+  "2023-10-10.csv": {
+    "hash": "6327256894_2288912640000",
+    "processed_at": "2026-12-07T01:01:10.847Z",
+    "status": "completed",
+    "trades_found": 22628729,
+    "dates_processed": 1
+  },
+  "2023-07-07.csv": {
+    "hash": "6328680596_2288912640000",
+    "processed_at": "2026-12-07T01:10:04.885Z",
+    "status": "completed",
+    "trades_found": 21789891,
+    "dates_processed": 1
+  },
+  "2023-06-30.csv": {
+    "hash": "6336592668_2288912640000",
+    "processed_at": "2026-12-07T01:19:01.833Z",
+    "status": "completed",
+    "trades_found": 21797199,
+    "dates_processed": 1
+  },
+  "2023-09-12.csv": {
+    "hash": "6350798426_2288912640000",
+    "processed_at": "2026-12-07T01:28:03.450Z",
+    "status": "completed",
+    "trades_found": 22459441,
+    "dates_processed": 1
+  },
+  "2023-07-10.csv": {
+    "hash": "6359449520_2288912640000",
+    "processed_at": "2026-12-07T01:37:10.512Z",
+    "status": "completed",
+    "trades_found": 22720137,
+    "dates_processed": 1
+  },
+  "2023-07-24.csv": {
+    "hash": "6388317679_2288912640000",
+    "processed_at": "2026-12-07T01:46:21.720Z",
+    "status": "completed",
+    "trades_found": 23398574,
+    "dates_processed": 1
+  },
+  "2023-11-10.csv": {
+    "hash": "6395920642_2288912640000",
+    "processed_at": "2026-12-07T01:55:25.053Z",
+    "status": "completed",
+    "trades_found": 22414840,
+    "dates_processed": 1
+  },
+  "2023-09-29.csv": {
+    "hash": "6413283608_2288912640000",
+    "processed_at": "2026-12-07T02:04:32.312Z",
+    "status": "completed",
+    "trades_found": 21260884,
+    "dates_processed": 1
+  },
+  "2023-09-11.csv": {
+    "hash": "6434870677_2288912640000",
+    "processed_at": "2026-12-07T02:13:56.910Z",
+    "status": "completed",
+    "trades_found": 23488692,
+    "dates_processed": 1
+  },
+  "2023-06-27.csv": {
+    "hash": "6434905233_2288912640000",
+    "processed_at": "2026-12-07T02:23:08.924Z",
+    "status": "completed",
+    "trades_found": 22550968,
+    "dates_processed": 1
+  },
+  "2023-06-28.csv": {
+    "hash": "6445351824_2288912640000",
+    "processed_at": "2026-12-07T02:32:33.558Z",
+    "status": "completed",
+    "trades_found": 22138848,
+    "dates_processed": 1
+  },
+  "2023-07-05.csv": {
+    "hash": "6453067757_2288912640000",
+    "processed_at": "2026-12-07T02:41:46.948Z",
+    "status": "completed",
+    "trades_found": 22994640,
+    "dates_processed": 1
+  },
+  "2023-07-17.csv": {
+    "hash": "6454172203_2288912640000",
+    "processed_at": "2026-12-07T02:50:30.900Z",
+    "status": "completed",
+    "trades_found": 23656324,
+    "dates_processed": 1
+  },
+  "2023-09-14.csv": {
+    "hash": "6460132261_2288912640000",
+    "processed_at": "2026-12-07T02:59:25.071Z",
+    "status": "completed",
+    "trades_found": 22222174,
+    "dates_processed": 1
+  },
+  "2023-08-15.csv": {
+    "hash": "6462722226_2288912640000",
+    "processed_at": "2026-12-07T03:08:47.348Z",
+    "status": "completed",
+    "trades_found": 23065194,
+    "dates_processed": 1
+  },
+  "2023-09-13.csv": {
+    "hash": "6469129112_2288912640000",
+    "processed_at": "2026-12-07T03:17:40.026Z",
+    "status": "completed",
+    "trades_found": 22812411,
+    "dates_processed": 1
+  },
+  "2023-07-11.csv": {
+    "hash": "6496029397_2288912640000",
+    "processed_at": "2026-12-07T03:26:30.984Z",
+    "status": "completed",
+    "trades_found": 22558389,
+    "dates_processed": 1
+  },
+  "2023-09-27.csv": {
+    "hash": "6503719344_2288912640000",
+    "processed_at": "2026-12-07T03:35:39.102Z",
+    "status": "completed",
+    "trades_found": 22593745,
+    "dates_processed": 1
+  },
+  "2023-10-17.csv": {
+    "hash": "6511997515_2288912640000",
+    "processed_at": "2026-12-07T03:45:41.120Z",
+    "status": "completed",
+    "trades_found": 22834795,
+    "dates_processed": 1
+  },
+  "2023-11-07.csv": {
+    "hash": "6513664841_2288912640000",
+    "processed_at": "2026-12-07T03:54:58.042Z",
+    "status": "completed",
+    "trades_found": 23061933,
+    "dates_processed": 1
+  },
+  "2023-08-16.csv": {
+    "hash": "6515675452_2288912640000",
+    "processed_at": "2026-12-07T04:03:59.140Z",
+    "status": "completed",
+    "trades_found": 22896316,
+    "dates_processed": 1
+  },
+  "2023-09-28.csv": {
+    "hash": "6522668554_2288912640000",
+    "processed_at": "2026-12-07T05:48:01.621Z",
+    "status": "completed",
+    "trades_found": 22564910,
+    "dates_processed": 1
+  },
+  "2023-07-25.csv": {
+    "hash": "6533149948_2288912640000",
+    "processed_at": "2026-12-07T05:57:56.787Z",
+    "status": "completed",
+    "trades_found": 23408421,
+    "dates_processed": 1
+  },
+  "2023-10-13.csv": {
+    "hash": "6543235622_2288912640000",
+    "processed_at": "2026-12-07T06:08:33.910Z",
+    "status": "completed",
+    "trades_found": 22458214,
+    "dates_processed": 1
+  },
+  "2023-11-08.csv": {
+    "hash": "6548727332_2288912640000",
+    "processed_at": "2026-12-07T06:20:41.637Z",
+    "status": "completed",
+    "trades_found": 23021004,
+    "dates_processed": 1
+  },
+  "2023-06-09.csv": {
+    "hash": "6567517699_2288912640000",
+    "processed_at": "2026-12-07T06:32:51.697Z",
+    "status": "completed",
+    "trades_found": 22012854,
+    "dates_processed": 1
+  },
+  "2023-09-06.csv": {
+    "hash": "6575039915_2288912640000",
+    "processed_at": "2026-12-07T06:45:55.442Z",
+    "status": "completed",
+    "trades_found": 23608394,
+    "dates_processed": 1
+  },
+  "2023-08-18.csv": {
+    "hash": "6586993275_2288912640000",
+    "processed_at": "2026-12-07T07:00:12.809Z",
+    "status": "completed",
+    "trades_found": 22717841,
+    "dates_processed": 1
+  },
+  "2023-07-21.csv": {
+    "hash": "6590426898_2288912640000",
+    "processed_at": "2026-12-07T07:18:52.358Z",
+    "status": "completed",
+    "trades_found": 22896963,
+    "dates_processed": 1
+  },
+  "2023-11-06.csv": {
+    "hash": "6590577181_2288912640000",
+    "processed_at": "2026-12-07T07:31:58.515Z",
+    "status": "completed",
+    "trades_found": 23887437,
+    "dates_processed": 1
+  },
+  "2023-06-08.csv": {
+    "hash": "6634556634_2288912640000",
+    "processed_at": "2026-12-07T07:43:03.049Z",
+    "status": "completed",
+    "trades_found": 22112671,
+    "dates_processed": 1
+  },
+  "2023-10-31.csv": {
+    "hash": "6637345360_2288912640000",
+    "processed_at": "2026-12-07T07:56:55.509Z",
+    "status": "completed",
+    "trades_found": 23123351,
+    "dates_processed": 1
+  },
+  "2023-10-04.csv": {
+    "hash": "6665498332_2288912640000",
+    "processed_at": "2026-12-07T08:09:00.599Z",
+    "status": "completed",
+    "trades_found": 23252463,
+    "dates_processed": 1
+  },
+  "2023-10-18.csv": {
+    "hash": "6665738491_2288912640000",
+    "processed_at": "2026-12-07T08:18:54.758Z",
+    "status": "completed",
+    "trades_found": 22806293,
+    "dates_processed": 1
+  },
+  "2023-10-24.csv": {
+    "hash": "6685153761_2288912640000",
+    "processed_at": "2026-12-07T08:30:26.966Z",
+    "status": "completed",
+    "trades_found": 22787098,
+    "dates_processed": 1
+  },
+  "2023-07-14.csv": {
+    "hash": "6702836516_2288912640000",
+    "processed_at": "2026-12-07T08:40:20.121Z",
+    "status": "completed",
+    "trades_found": 23568260,
+    "dates_processed": 1
+  },
+  "2023-08-17.csv": {
+    "hash": "6711918034_2288912640000",
+    "processed_at": "2026-12-07T08:50:09.257Z",
+    "status": "completed",
+    "trades_found": 23434995,
+    "dates_processed": 1
+  },
+  "2023-08-07.csv": {
+    "hash": "6717651907_2288912640000",
+    "processed_at": "2026-12-07T09:00:01.655Z",
+    "status": "completed",
+    "trades_found": 24205505,
+    "dates_processed": 1
+  },
+  "2023-09-07.csv": {
+    "hash": "6729376898_2288912640000",
+    "processed_at": "2026-12-07T09:09:55.313Z",
+    "status": "completed",
+    "trades_found": 23711478,
+    "dates_processed": 1
+  },
+  "2023-10-12.csv": {
+    "hash": "6742142369_2288912640000",
+    "processed_at": "2026-12-07T09:19:48.890Z",
+    "status": "completed",
+    "trades_found": 23430328,
+    "dates_processed": 1
+  },
+  "2023-10-06.csv": {
+    "hash": "6745372831_2288912640000",
+    "processed_at": "2026-12-07T09:29:44.517Z",
+    "status": "completed",
+    "trades_found": 22901809,
+    "dates_processed": 1
+  },
+  "2023-07-31.csv": {
+    "hash": "6758372872_2288912640000",
+    "processed_at": "2026-12-07T09:39:39.959Z",
+    "status": "completed",
+    "trades_found": 24842914,
+    "dates_processed": 1
+  },
+  "2023-07-06.csv": {
+    "hash": "6767160489_2288912640000",
+    "processed_at": "2026-12-07T09:49:41.802Z",
+    "status": "completed",
+    "trades_found": 23744615,
+    "dates_processed": 1
+  },
+  "2023-07-28.csv": {
+    "hash": "6771887670_2288912640000",
+    "processed_at": "2026-12-07T09:59:38.581Z",
+    "status": "completed",
+    "trades_found": 23952249,
+    "dates_processed": 1
+  },
+  "2023-09-21.csv": {
+    "hash": "6785565361_2288912640000",
+    "processed_at": "2026-12-07T10:09:37.659Z",
+    "status": "completed",
+    "trades_found": 23755777,
+    "dates_processed": 1
+  },
+  "2023-06-21.csv": {
+    "hash": "6792420754_2288912640000",
+    "processed_at": "2026-12-07T10:20:49.438Z",
+    "status": "completed",
+    "trades_found": 23011382,
+    "dates_processed": 1
+  },
+  "2023-07-13.csv": {
+    "hash": "6793060527_2288912640000",
+    "processed_at": "2026-12-07T10:30:27.245Z",
+    "status": "completed",
+    "trades_found": 23920907,
+    "dates_processed": 1
+  },
+  "2023-10-23.csv": {
+    "hash": "6805347114_2288912640000",
+    "processed_at": "2026-12-07T10:40:13.423Z",
+    "status": "completed",
+    "trades_found": 23519720,
+    "dates_processed": 1
+  },
+  "2023-10-30.csv": {
+    "hash": "6807003411_2288912640000",
+    "processed_at": "2026-12-07T10:50:03.956Z",
+    "status": "completed",
+    "trades_found": 23657209,
+    "dates_processed": 1
+  },
+  "2023-09-05.csv": {
+    "hash": "6829457754_2288912640000",
+    "processed_at": "2026-12-07T10:59:50.337Z",
+    "status": "completed",
+    "trades_found": 24482076,
+    "dates_processed": 1
+  },
+  "2023-06-12.csv": {
+    "hash": "6859448157_2288912640000",
+    "processed_at": "2026-12-07T11:09:31.643Z",
+    "status": "completed",
+    "trades_found": 23589758,
+    "dates_processed": 1
+  },
+  "2023-07-26.csv": {
+    "hash": "6869310569_2288912640000",
+    "processed_at": "2026-12-07T11:19:21.814Z",
+    "status": "completed",
+    "trades_found": 23627078,
+    "dates_processed": 1
+  },
+  "2023-10-20.csv": {
+    "hash": "6888278083_2288912640000",
+    "processed_at": "2026-12-07T11:29:09.219Z",
+    "status": "completed",
+    "trades_found": 23373516,
+    "dates_processed": 1
+  },
+  "2023-07-18.csv": {
+    "hash": "6902046323_2288912640000",
+    "processed_at": "2026-12-07T11:39:05.401Z",
+    "status": "completed",
+    "trades_found": 24326481,
+    "dates_processed": 1
+  },
+  "2023-06-06.csv": {
+    "hash": "6915519095_2288912640000",
+    "processed_at": "2026-12-07T11:48:54.766Z",
+    "status": "completed",
+    "trades_found": 22643515,
+    "dates_processed": 1
+  },
+  "2023-08-09.csv": {
+    "hash": "6934574577_2288912640000",
+    "processed_at": "2026-12-07T11:58:51.203Z",
+    "status": "completed",
+    "trades_found": 23699144,
+    "dates_processed": 1
+  },
+  "2023-08-10.csv": {
+    "hash": "6947309678_2288912640000",
+    "processed_at": "2026-12-07T12:08:48.196Z",
+    "status": "completed",
+    "trades_found": 23276722,
+    "dates_processed": 1
+  },
+  "2023-10-02.csv": {
+    "hash": "6969215986_2288912640000",
+    "processed_at": "2026-12-07T12:18:50.802Z",
+    "status": "completed",
+    "trades_found": 24467783,
+    "dates_processed": 1
+  },
+  "2023-06-05.csv": {
+    "hash": "6973484340_2288912640000",
+    "processed_at": "2026-12-07T12:28:45.034Z",
+    "status": "completed",
+    "trades_found": 22789606,
+    "dates_processed": 1
+  },
+  "2023-11-09.csv": {
+    "hash": "6980634078_2288912640000",
+    "processed_at": "2026-12-07T12:38:42.920Z",
+    "status": "completed",
+    "trades_found": 23864551,
+    "dates_processed": 1
+  },
+  "2023-06-23.csv": {
+    "hash": "6996135233_2288912640000",
+    "processed_at": "2026-12-07T12:48:48.184Z",
+    "status": "completed",
+    "trades_found": 23318797,
+    "dates_processed": 1
+  },
+  "2023-07-12.csv": {
+    "hash": "7072363169_2288912640000",
+    "processed_at": "2026-12-07T12:58:48.147Z",
+    "status": "completed",
+    "trades_found": 23767411,
+    "dates_processed": 1
+  },
+  "2023-08-01.csv": {
+    "hash": "7073045032_2288912640000",
+    "processed_at": "2026-12-07T13:08:44.299Z",
+    "status": "completed",
+    "trades_found": 25378965,
+    "dates_processed": 1
+  },
+  "2023-10-27.csv": {
+    "hash": "7105847390_2288912640000",
+    "processed_at": "2026-12-07T17:05:03.906Z",
+    "status": "completed",
+    "trades_found": 23841576,
+    "dates_processed": 1
+  },
+  "2023-10-03.csv": {
+    "hash": "7116662663_2288912640000",
+    "processed_at": "2026-12-07T17:17:37.853Z",
+    "status": "completed",
+    "trades_found": 24490788,
+    "dates_processed": 1
+  },
+  "2023-06-20.csv": {
+    "hash": "7140970346_2288912640000",
+    "processed_at": "2026-12-07T17:34:21.285Z",
+    "status": "completed",
+    "trades_found": 24553916,
+    "dates_processed": 1
+  },
+  "2023-08-08.csv": {
+    "hash": "7153304105_2288912640000",
+    "processed_at": "2026-12-07T17:48:22.093Z",
+    "status": "completed",
+    "trades_found": 25037851,
+    "dates_processed": 1
+  },
+  "2023-07-19.csv": {
+    "hash": "7212518900_2288912640000",
+    "processed_at": "2026-12-07T18:06:51.619Z",
+    "status": "completed",
+    "trades_found": 25595425,
+    "dates_processed": 1
+  },
+  "2023-10-25.csv": {
+    "hash": "7245568083_2288912640000",
+    "processed_at": "2026-12-07T18:24:57.352Z",
+    "status": "completed",
+    "trades_found": 24511305,
+    "dates_processed": 1
+  },
+  "2023-09-15.csv": {
+    "hash": "7295975676_2288912640000",
+    "processed_at": "2026-12-07T18:42:22.891Z",
+    "status": "completed",
+    "trades_found": 24791641,
+    "dates_processed": 1
+  },
+  "2023-10-19.csv": {
+    "hash": "7308960655_2288912640000",
+    "processed_at": "2026-12-07T18:53:06.766Z",
+    "status": "completed",
+    "trades_found": 22968110,
+    "dates_processed": 1
+  },
+  "2023-06-01.csv": {
+    "hash": "7313522933_2288912640000",
+    "processed_at": "2026-12-07T19:04:02.266Z",
+    "status": "completed",
+    "trades_found": 24109478,
+    "dates_processed": 1
+  },
+  "2023-06-15.csv": {
+    "hash": "7327337711_2288912640000",
+    "processed_at": "2026-12-07T19:14:45.795Z",
+    "status": "completed",
+    "trades_found": 24400487,
+    "dates_processed": 1
+  },
+  "2023-07-20.csv": {
+    "hash": "7354518683_2288912640000",
+    "processed_at": "2026-12-07T19:25:37.025Z",
+    "status": "completed",
+    "trades_found": 25643300,
+    "dates_processed": 1
+  },
+  "2023-08-03.csv": {
+    "hash": "7446687630_2288912640000",
+    "processed_at": "2026-12-07T19:36:36.089Z",
+    "status": "completed",
+    "trades_found": 25982855,
+    "dates_processed": 1
+  },
+  "2023-08-04.csv": {
+    "hash": "7450261567_2288912640000",
+    "processed_at": "2026-12-07T19:47:37.134Z",
+    "status": "completed",
+    "trades_found": 25463916,
+    "dates_processed": 1
+  },
+  "2023-11-01.csv": {
+    "hash": "7458753950_2288912640000",
+    "processed_at": "2026-12-07T19:59:36.595Z",
+    "status": "completed",
+    "trades_found": 24806975,
+    "dates_processed": 1
+  },
+  "2023-06-13.csv": {
+    "hash": "7464230331_2288912640000",
+    "processed_at": "2026-12-07T20:12:34.153Z",
+    "status": "completed",
+    "trades_found": 24962041,
+    "dates_processed": 1
+  },
+  "2023-06-16.csv": {
+    "hash": "7547049435_2288912640000",
+    "processed_at": "2026-12-07T20:24:08.136Z",
+    "status": "completed",
+    "trades_found": 24829424,
+    "dates_processed": 1
+  },
+  "2023-06-02.csv": {
+    "hash": "7562753482_2288912640000",
+    "processed_at": "2026-12-07T20:35:19.320Z",
+    "status": "completed",
+    "trades_found": 24515640,
+    "dates_processed": 1
+  },
+  "2023-10-26.csv": {
+    "hash": "7647096625_2288912640000",
+    "processed_at": "2026-12-07T20:46:55.610Z",
+    "status": "completed",
+    "trades_found": 25282187,
+    "dates_processed": 1
+  },
+  "2023-06-14.csv": {
+    "hash": "7662534663_2288912640000",
+    "processed_at": "2026-12-07T20:58:12.833Z",
+    "status": "completed",
+    "trades_found": 24575421,
+    "dates_processed": 1
+  },
+  "2023-08-02.csv": {
+    "hash": "7786553201_2288912640000",
+    "processed_at": "2026-12-07T21:09:48.929Z",
+    "status": "completed",
+    "trades_found": 27444072,
+    "dates_processed": 1
+  },
+  "2023-06-07.csv": {
+    "hash": "7788932019_2288912640000",
+    "processed_at": "2026-12-07T21:21:17.231Z",
+    "status": "completed",
+    "trades_found": 24708265,
+    "dates_processed": 1
+  },
+  "2023-07-27.csv": {
+    "hash": "7794500198_2288912640000",
+    "processed_at": "2026-12-07T21:32:53.292Z",
+    "status": "completed",
+    "trades_found": 26992734,
+    "dates_processed": 1
+  },
+  "2023-11-02.csv": {
+    "hash": "7840040890_2288912640000",
+    "processed_at": "2026-12-07T21:44:33.696Z",
+    "status": "completed",
+    "trades_found": 26427901,
+    "dates_processed": 1
+  },
+  "2023-11-03.csv": {
+    "hash": "7884650591_2288912640000",
+    "processed_at": "2026-12-07T21:56:12.136Z",
+    "status": "completed",
+    "trades_found": 27049261,
+    "dates_processed": 1
+  },
+  "2023-11-14.csv": {
+    "hash": "7906464673_2288912640000",
+    "processed_at": "2026-12-07T22:07:51.865Z",
+    "status": "completed",
+    "trades_found": 26673981,
+    "dates_processed": 1
   }
 }
