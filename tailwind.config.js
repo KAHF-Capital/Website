@@ -15,12 +15,12 @@ module.exports = {
         loss: '#A33B32'
       },
       fontFamily: {
-        display: ['var(--font-display)', 'Georgia', 'serif'],
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace']
       },
       boxShadow: {
-        phone: '0 30px 70px rgba(0, 0, 0, 0.45)'
+        phone: '0 40px 80px -24px rgba(20, 22, 19, 0.35)'
       }
     },
   },

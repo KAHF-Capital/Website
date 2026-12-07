@@ -20,8 +20,8 @@ export function useSpotPointer() {
   }, []);
 }
 
-// Writes pointer position onto the stage as unitless --nx/--ny and onto the
-// hero as --hx/--hy, so the page can react in CSS without rerendering.
+// Writes pointer position onto the stage as unitless --nx/--ny, so the page
+// can react in CSS without rerendering.
 export default function useStagePointer(ref) {
   useEffect(() => {
     const root = ref.current;
@@ -32,39 +32,24 @@ export default function useStagePointer(ref) {
     if (!fine || reduce) return undefined;
 
     let frame = 0;
-    let cx = window.innerWidth * 0.68;
-    let cy = window.innerHeight * 0.38;
-    let seen = false;
+    let cx = window.innerWidth / 2;
+    let cy = window.innerHeight / 2;
 
     const apply = () => {
       frame = 0;
       root.style.setProperty('--nx', ((cx / window.innerWidth) - 0.5).toFixed(4));
       root.style.setProperty('--ny', ((cy / window.innerHeight) - 0.5).toFixed(4));
-      const hero = root.querySelector('[data-hero]');
-      if (!hero) return;
-      const rect = hero.getBoundingClientRect();
-      hero.style.setProperty('--hx', `${cx - rect.left}px`);
-      hero.style.setProperty('--hy', `${cy - rect.top}px`);
     };
 
     const onMove = (event) => {
-      seen = true;
       cx = event.clientX;
       cy = event.clientY;
       if (!frame) frame = requestAnimationFrame(apply);
     };
 
-    const onScroll = () => {
-      if (seen && !frame) frame = requestAnimationFrame(apply);
-    };
-
     root.addEventListener('pointermove', onMove, { passive: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
-    apply();
-
     return () => {
       root.removeEventListener('pointermove', onMove);
-      window.removeEventListener('scroll', onScroll);
       cancelAnimationFrame(frame);
     };
   }, [ref]);

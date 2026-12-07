@@ -30,7 +30,7 @@ export default function QrCode({ value, size = 168, className = '' }) {
       aria-label={`QR code for ${value}`}
     >
       <rect width="100%" height="100%" fill="#fff" />
-      <g fill="#111827">{rects}</g>
+      <g fill="#141613">{rects}</g>
     </svg>
   );
 }

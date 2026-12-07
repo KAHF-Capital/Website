@@ -70,6 +70,11 @@ export const CASES = [
     expect: { tools: ['update_preferences'], answers: true }
   },
   {
+    id: 'market_open',
+    say: 'is the market open right now?',
+    expect: { mentions: [/is open|it's open|it is open|market's open/i], answers: true, grounded: true }
+  },
+  {
     id: 'earnings',
     say: 'when does $AAPL report earnings, and did the last quarter beat the estimate?',
     expect: { tools: ['get_earnings'], mentions: [/Jan|January|after close|confirmed/i, /beat|ahead|above|higher/i], answers: true, grounded: true }

@@ -5,7 +5,7 @@ import Header from '../components/Header';
 import Footer from './Footer';
 import { siteConfig } from '../../lib/site-config';
 
-const EFFECTIVE = 'November 30, 2026';
+const EFFECTIVE = 'December 6, 2026';
 
 const TOC = [
   { href: '#company', label: 'The company' },
@@ -53,7 +53,7 @@ export default function About({ page = 'about' }) {
   }, [page]);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-paper text-ink">
       <Head>
         <title>{meta.title}</title>
         <meta name="description" content={meta.description} />
@@ -61,50 +61,50 @@ export default function About({ page = 'about' }) {
       </Head>
       <Header />
 
-      <article className="px-4 py-12 sm:py-16">
+      <article className="px-4 pb-24 pt-16 sm:pt-20">
         <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-wider text-green-700">{company}</p>
-          <h1 className="mt-2 text-4xl font-black tracking-tight text-gray-900 sm:text-5xl">About</h1>
-          <p className="mt-4 text-lg leading-relaxed text-gray-600">
-            Kaia is an AI trading assistant from KAHF Capital. She watches unusual dark pool flow, scores a tradeable read, and texts you when one clears. You decide whether to trade. The record stays public.
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/45">{company}</p>
+          <h1 className="mt-3 text-5xl font-semibold tracking-[-0.035em] text-ink sm:text-6xl">About</h1>
+          <p className="mt-5 text-lg leading-relaxed text-ink/65">
+            Kaia is an AI trading agent from KAHF Capital. She watches unusual dark pool flow, scores a tradeable read, and texts you when one clears. You decide whether to trade. The record stays public.
           </p>
-          <p className="mt-4 text-[15px] leading-relaxed text-gray-700">
+          <p className="mt-4 text-[15px] leading-relaxed text-ink/70">
             The public name of the text program is Kaia by KAHF Capital. This page describes the company and sets out the terms that cover the website, the subscription, and the texts.
           </p>
-          <p className="mt-3 text-sm text-gray-500">
+          <p className="mt-3 text-sm text-ink/45">
             Effective {EFFECTIVE}. Questions:{' '}
-            <a href={`mailto:${email}`} className="font-semibold text-green-700 hover:text-green-800">{email}</a>
+            <a href={`mailto:${email}`} className="font-semibold text-ink underline decoration-ink/25 underline-offset-2 hover:decoration-ink">{email}</a>
           </p>
 
           {page === 'terms' && (
-            <p className="mt-6 rounded-xl bg-green-50 px-4 py-3 text-sm leading-relaxed text-green-900">
+            <p className="mt-6 rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm leading-relaxed text-ink/75">
               These are the Terms of Service. The company description, risk disclosures, subscription terms, text-message terms, and Privacy Policy on this page are part of the agreement.
             </p>
           )}
           {page === 'privacy' && (
-            <p className="mt-6 rounded-xl bg-green-50 px-4 py-3 text-sm leading-relaxed text-green-900">
+            <p className="mt-6 rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm leading-relaxed text-ink/75">
               This is the Privacy Policy. It also sits with the rest of the disclosures for the site, the subscription, and the text program.
             </p>
           )}
 
-          <div className="mt-8 space-y-3 rounded-2xl border border-gray-200 bg-gray-50 p-5 text-sm leading-relaxed text-gray-700">
+          <div className="mt-10 space-y-3 border-y border-ink/10 py-6 text-sm leading-relaxed text-ink/70">
             <p>
-              <span className="font-semibold text-gray-900">Educational research.</span> {company} is not a registered investment adviser, broker-dealer, or commodity trading advisor. Nothing on the site or in a text is investment advice, a recommendation, or an offer to buy or sell any security.
+              <span className="font-semibold text-ink">Educational research.</span> {company} is not a registered investment adviser, broker-dealer, or commodity trading advisor. Nothing on the site or in a text is investment advice, a recommendation, or an offer to buy or sell any security.
             </p>
             <p>
-              <span className="font-semibold text-gray-900">You can lose money.</span> Options can expire worthless. You can lose the entire premium, and some strategies can lose more than you put in.
+              <span className="font-semibold text-ink">You can lose money.</span> Options can expire worthless. You can lose the entire premium, and some strategies can lose more than you put in.
             </p>
             <p>
-              <span className="font-semibold text-gray-900">Published results are hypothetical.</span> The track record is scored from market data. It is not a live brokerage account, and it does not predict what happens next.
+              <span className="font-semibold text-ink">Published results are hypothetical.</span> The track record is scored from market data. It is not a live brokerage account, and it does not predict what happens next.
             </p>
           </div>
 
-          <nav className="mt-8 rounded-2xl border border-gray-200 p-5" aria-label="On this page">
-            <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">On this page</p>
-            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          <nav className="mt-10" aria-label="On this page">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/45">On this page</p>
+            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
               {TOC.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="text-sm font-semibold text-green-700 hover:text-green-800">{item.label}</a>
+                  <a href={item.href} className="text-sm text-ink/60 transition-colors hover:text-ink">{item.label}</a>
                 </li>
               ))}
             </ul>
@@ -124,7 +124,7 @@ export default function About({ page = 'about' }) {
 
           <Section id="service" title="The service">
             <p>
-              Kaia looks at off-exchange prints and scores a read from rules we publish, including size, unusual volume, direction, and a walk-forward hit rate that uses only history available on the signal day. When a name clears the gates in effect that day, subscribers who have opted in can receive a text. Quiet days stay quiet. A watchlist or other delivery setting changes which texts you receive. It is not a statement that a security is suitable for you.
+              Kaia looks at off-exchange prints and scores each read against proprietary rules covering size, unusual volume, direction, and a hit rate that uses only history available on the signal day. We do not publish the thresholds. When a name clears the rules in effect that day, subscribers who have opted in can receive a text. Quiet days stay quiet. A watchlist or other delivery setting changes which texts you receive. It is not a statement that a security is suitable for you.
             </p>
             <p>
               You can also text the assistant about a ticker or ask for a backtest. Replies are generated with software, market-data tools, and a language model. They can be incomplete, delayed, or wrong. Check any figure that matters before you trade.
@@ -146,7 +146,7 @@ export default function About({ page = 'about' }) {
             </p>
             <p>
               You are solely responsible for your decisions, including whether to trade, the contract, the size, the expiration, and the exit. Consider your own circumstances and, if you want advice, consult a registered adviser and a tax professional. Before trading options, read the{' '}
-              <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document" target="_blank" rel="noopener noreferrer" className="font-semibold text-green-700 hover:text-green-800">
+              <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document" target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline decoration-ink/25 underline-offset-2 hover:decoration-ink">
                 Characteristics and Risks of Standardized Options
               </a>{' '}
               from the Options Clearing Corporation.
@@ -161,7 +161,7 @@ export default function About({ page = 'about' }) {
               Dark pool prints are not a forecast. Unusual size can have many causes, including a print that is not directional. Historical hit rates, implied volatility, and model output can point the wrong way. Past movement around a similar print does not mean the next print will behave the same way.
             </p>
             <p>
-              You can lose money even when a read matches the published gates and even when a historical statistic looks favorable. Only trade with money you can afford to lose, and only with a broker you have chosen yourself.
+              You can lose money even when a read clears every gate and even when a historical statistic looks favorable. Only trade with money you can afford to lose, and only with a broker you have chosen yourself.
             </p>
           </Section>
 
@@ -172,7 +172,7 @@ export default function About({ page = 'about' }) {
             <Sub title="The public track record">
               <p>
                 The track record lists reads Kaia texts, scored from dark pool signals and marked to the options market. Open positions are marked to market. Settled calls and puts show realized intrinsic value at expiration and assume the position was held to expiry. At-the-money straddles follow a mechanical exit: the first daily close beyond a gain of 40 percent or a loss of 30 percent. The live log, including losses and open marks, is on the{' '}
-                <Link href="/wins" className="font-semibold text-green-700 hover:text-green-800">track record</Link>.
+                <Link href="/wins" className="font-semibold text-ink underline decoration-ink/25 underline-offset-2 hover:decoration-ink">track record</Link>.
               </p>
               <p>
                 Highlights labeled as top reads are selected examples. They are not the full set of signals, and they are not representative of every read.
@@ -250,7 +250,7 @@ export default function About({ page = 'about' }) {
               </p>
             </Sub>
             <Sub title="Disclaimers">
-              <p className="rounded-xl border border-gray-300 bg-gray-50 p-4 text-sm font-semibold uppercase leading-relaxed text-gray-800">
+              <p className="rounded-xl border border-ink/15 bg-white p-4 text-sm font-semibold uppercase leading-relaxed text-ink/80">
                 The service is provided “as is” and “as available.” To the maximum extent the law allows, {company} disclaims all warranties, express or implied, including merchantability, fitness for a particular purpose, accuracy, quiet enjoyment, and non-infringement. We do not warrant that the service will be uninterrupted, timely, or error-free, that data or model output will be correct, or that any read will be profitable.
               </p>
               <p>
@@ -258,7 +258,7 @@ export default function About({ page = 'about' }) {
               </p>
             </Sub>
             <Sub title="Limitation of liability">
-              <p className="rounded-xl border border-gray-300 bg-gray-50 p-4 text-sm font-semibold uppercase leading-relaxed text-gray-800">
+              <p className="rounded-xl border border-ink/15 bg-white p-4 text-sm font-semibold uppercase leading-relaxed text-ink/80">
                 To the maximum extent the law allows, {company} and its members, employees, and suppliers will not be liable for any indirect, incidental, special, consequential, exemplary, or punitive damages, or for lost profits, lost data, or trading losses, whether or not we knew the loss was possible. Our total liability for any claim relating to the service is limited to the greater of the fees you paid us for the service in the 12 months before the claim or one hundred U.S. dollars.
               </p>
               <p>
@@ -308,7 +308,7 @@ export default function About({ page = 'about' }) {
             <Sub title="How to cancel">
               <p>
                 Cancel in the{' '}
-                <a href={siteConfig.manageBillingUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-green-700 hover:text-green-800">
+                <a href={siteConfig.manageBillingUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline decoration-ink/25 underline-offset-2 hover:decoration-ink">
                   billing portal
                 </a>
                 . Signed-in users can also open it from Account and from Manage Subscription in the header. Cancellation takes effect at the end of the current paid period. You keep access through that date.
@@ -449,19 +449,19 @@ export default function About({ page = 'about' }) {
             <p>
               {company}
               <br />
-              <a href={`mailto:${email}`} className="font-semibold text-green-700 hover:text-green-800">{email}</a>
+              <a href={`mailto:${email}`} className="font-semibold text-ink underline decoration-ink/25 underline-offset-2 hover:decoration-ink">{email}</a>
             </p>
             <p>
               Use that address for support, privacy requests, billing questions, and legal notices. For texts, reply HELP, or reply STOP to opt out.
             </p>
             <p>
-              <Link href="/pricing" className="font-semibold text-green-700 hover:text-green-800">Pricing</Link>
+              <Link href="/pricing" className="font-semibold text-ink underline decoration-ink/25 underline-offset-2 hover:decoration-ink">Pricing</Link>
               {' · '}
-              <Link href="/wins" className="font-semibold text-green-700 hover:text-green-800">Track record</Link>
+              <Link href="/wins" className="font-semibold text-ink underline decoration-ink/25 underline-offset-2 hover:decoration-ink">Track record</Link>
               {' · '}
-              <Link href="/kaia" className="font-semibold text-green-700 hover:text-green-800">Kaia</Link>
+              <Link href="/kaia" className="font-semibold text-ink underline decoration-ink/25 underline-offset-2 hover:decoration-ink">Kaia</Link>
             </p>
-            <p className="text-sm text-gray-500">Effective {EFFECTIVE}.</p>
+            <p className="text-sm text-ink/45">Effective {EFFECTIVE}.</p>
           </Section>
         </div>
       </article>
@@ -473,9 +473,9 @@ export default function About({ page = 'about' }) {
 
 function Section({ id, title, children }) {
   return (
-    <section id={id} className="mt-10 scroll-mt-24 border-t border-gray-200 pt-10">
-      <h2 className="text-2xl font-bold tracking-tight text-gray-900">{title}</h2>
-      <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-gray-700">{children}</div>
+    <section id={id} className="mt-12 scroll-mt-24 border-t border-ink/10 pt-10">
+      <h2 className="text-2xl font-semibold tracking-tight text-ink">{title}</h2>
+      <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-ink/75">{children}</div>
     </section>
   );
 }
@@ -483,7 +483,7 @@ function Section({ id, title, children }) {
 function Sub({ title, children }) {
   return (
     <div className="pt-2">
-      <h3 className="text-base font-semibold text-gray-900">{title}</h3>
+      <h3 className="text-base font-semibold text-ink">{title}</h3>
       <div className="mt-2 space-y-3">{children}</div>
     </div>
   );

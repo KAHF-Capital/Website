@@ -19,6 +19,12 @@ body {
   box-sizing: border-box;
 }
 
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
 /* Mobile-specific optimizations */
 @media (max-width: 768px) {
   /* Prevent zoom on input focus */
@@ -32,18 +38,13 @@ body {
   select {
     font-size: 16px !important;
   }
-  
+
   /* Improve touch targets */
   button,
   a,
   [role="button"] {
     min-height: 44px;
     min-width: 44px;
-  }
-  
-  /* Smooth scrolling */
-  html {
-    scroll-behavior: smooth;
   }
 }
 
@@ -52,11 +53,13 @@ html {
 }
 
 /* Focus styles for accessibility */
-button:focus,
-input:focus,
-textarea:focus,
-select:focus {
-  outline: 2px solid #1C4A34;
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #141613;
   outline-offset: 2px;
 }
 
@@ -70,13 +73,14 @@ select:focus {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
+  border-radius: inherit;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.35s ease;
   background: radial-gradient(
-    460px circle at var(--lx, -240px) var(--ly, -240px),
-    rgba(214, 242, 92, 0.2),
+    420px circle at var(--lx, -240px) var(--ly, -240px),
+    rgba(214, 242, 92, 0.14),
     transparent 62%
   );
 }
@@ -87,96 +91,32 @@ select:focus {
 
 .spot-dark::before {
   background: radial-gradient(
-    520px circle at var(--lx, -240px) var(--ly, -240px),
-    rgba(214, 242, 92, 0.16),
-    transparent 58%
+    480px circle at var(--lx, -240px) var(--ly, -240px),
+    rgba(214, 242, 92, 0.12),
+    transparent 60%
   );
-}
-
-.hero-grid,
-.hero-grid-live {
-  position: absolute;
-  inset: -48px;
-  background-image: radial-gradient(rgba(243, 241, 234, 0.45) 1px, transparent 1px);
-  background-size: 22px 22px;
-  transform: translate3d(calc(var(--nx, 0) * -18px), calc(var(--ny, 0) * -14px + var(--hero, 0) * 56px), 0);
-}
-
-.hero-grid {
-  opacity: 0.18;
-  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 92%);
-  mask-image: linear-gradient(to bottom, #000 30%, transparent 92%);
-}
-
-.hero-grid-live {
-  opacity: 0.9;
-  -webkit-mask-image: radial-gradient(340px circle at var(--hx, 72%) var(--hy, 42%), #000 0%, transparent 72%);
-  mask-image: radial-gradient(340px circle at var(--hx, 72%) var(--hy, 42%), #000 0%, transparent 72%);
-}
-
-.hero-glow {
-  position: absolute;
-  width: 560px;
-  height: 560px;
-  left: var(--hx, 68%);
-  top: var(--hy, 38%);
-  transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(214, 242, 92, 0.2), transparent 68%);
-  pointer-events: none;
-}
-
-.hero-mark {
-  position: absolute;
-  right: -6vw;
-  top: 6%;
-  font-family: var(--font-display), Georgia, serif;
-  font-weight: 500;
-  font-size: clamp(8rem, 24vw, 22rem);
-  line-height: 0.75;
-  letter-spacing: -0.05em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(214, 242, 92, 0.34);
-  transform: translate3d(calc(var(--nx, 0) * -42px), calc(var(--ny, 0) * -28px + var(--hero, 0) * 110px), 0);
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-  user-select: none;
-  white-space: nowrap;
 }
 
 .phone-stage {
   perspective: 1400px;
 }
 
+.phone-tilt {
+  transform: rotateX(calc(var(--ny, 0) * -4deg)) rotateY(calc(var(--nx, 0) * 6deg));
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 40px 80px -24px rgba(20, 22, 19, 0.35);
+}
+
 .hero-copy {
-  transform: translate3d(0, calc(var(--hero, 0) * -28px), 0);
-  opacity: calc(1 - max(0, var(--hero, 0) - 0.58) * 2.4);
+  transform: translate3d(0, calc(var(--hero, 0) * -24px), 0);
+  opacity: calc(1 - max(0, var(--hero, 0) - 0.6) * 2.5);
 }
 
 @media (min-width: 1024px) {
   .phone-stage {
-    transform: translate3d(0, calc(var(--hero, 0) * 64px), 0);
+    transform: translate3d(0, calc(var(--hero, 0) * 48px), 0);
   }
-}
-
-.phone-tilt {
-  transform: rotateX(calc(var(--ny, 0) * -6deg)) rotateY(calc(var(--nx, 0) * 8deg));
-  transform-style: preserve-3d;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
-  box-shadow:
-    0 30px 70px rgba(0, 0, 0, 0.45),
-    calc(var(--nx, 0) * 28px) calc(var(--ny, 0) * 20px) 48px rgba(214, 242, 92, 0.16);
-}
-
-.phone-glow {
-  position: absolute;
-  inset: -2.5rem;
-  background: radial-gradient(
-    circle at calc(50% + var(--nx, 0) * 70px) calc(42% + var(--ny, 0) * 50px),
-    rgba(214, 242, 92, 0.38),
-    transparent 66%
-  );
-  filter: blur(6px);
-  pointer-events: none;
 }
 
 .msg-rise {
@@ -192,37 +132,16 @@ select:focus {
   content: '';
   position: absolute;
   left: 0;
-  top: 8px;
-  bottom: 8px;
+  top: 12px;
+  bottom: 12px;
   width: 2px;
-  background: #D6F25C;
+  background: #141613;
   transform: scaleY(0);
-  transform-origin: center;
   transition: transform 0.25s ease;
-  z-index: 2;
 }
 
-.ledger-row:hover::after,
-.ledger-row.is-reading::after {
+.ledger-row:hover::after {
   transform: scaleY(1);
-}
-
-.ledger-row.is-reading,
-.gate-row.is-reading {
-  background: rgba(214, 242, 92, 0.14);
-}
-
-.step-card {
-  transition: border-color 0.35s ease, transform 0.35s ease;
-}
-
-.step-card.is-reading {
-  border-color: #1c4a34;
-  transform: translateY(-6px);
-}
-
-details.is-reading > summary {
-  color: #1c4a34;
 }
 
 .scroll-rail {
@@ -233,31 +152,12 @@ details.is-reading > summary {
   right: 0;
   height: 2px;
   pointer-events: none;
-  background: rgba(20, 22, 19, 0.08);
 }
 
 .scroll-rail-fill {
   height: 100%;
   width: calc(var(--p, 0) * 100%);
-  background: #d6f25c;
-  box-shadow: 0 0 12px rgba(214, 242, 92, 0.85);
-}
-
-.scroll-readout {
-  position: fixed;
-  z-index: 60;
-  left: 1rem;
-  bottom: 1rem;
-  margin: 0;
-  pointer-events: none;
-  border-radius: 999px;
-  background: rgba(20, 22, 19, 0.92);
-  color: #d6f25c;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  padding: 0.45rem 0.75rem;
+  background: #141613;
 }
 
 .chart-line {
@@ -281,12 +181,6 @@ details.is-reading > summary {
   transition: opacity 0.8s ease 0.35s;
 }
 
-@media (max-width: 640px) {
-  .scroll-readout {
-    display: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -295,11 +189,7 @@ details.is-reading > summary {
   .phone-tilt,
   .phone-stage,
   .hero-copy,
-  .hero-mark,
-  .hero-grid,
-  .hero-grid-live,
   .msg-rise,
-  .step-card,
   .chart-line {
     animation: none !important;
     transition: none !important;

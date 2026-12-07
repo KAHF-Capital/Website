@@ -83,7 +83,7 @@ export default function SubscribeSuccess() {
   return (
     <div className="flex min-h-screen flex-col bg-paper text-ink">
       <Head>
-        <title>Welcome to Pro — {siteConfig.brand}</title>
+        <title>{`Welcome to Pro — ${siteConfig.brand}`}</title>
         <meta name="robots" content="noindex" />
       </Head>
       <Header />
@@ -92,8 +92,8 @@ export default function SubscribeSuccess() {
         <div className="max-w-md w-full text-center">
           {status === 'loading' && (
             <>
-              <Loader2 className="mx-auto mb-4 h-10 w-10 animate-spin text-pine" />
-              <h1 className="mb-2 font-display text-3xl font-medium text-ink">Payment received</h1>
+              <Loader2 className="mx-auto mb-4 h-10 w-10 animate-spin text-ink/40" />
+              <h1 className="mb-2 text-3xl font-semibold tracking-tight text-ink">Payment received</h1>
               <p className="text-sm text-ink/65">Opening Kaia so you can turn on texts.</p>
             </>
           )}
@@ -103,18 +103,18 @@ export default function SubscribeSuccess() {
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-ink text-signal">
                 <LogIn className="h-7 w-7" />
               </div>
-              <h1 className="mb-2 font-display text-3xl font-medium text-ink">Sign in to turn on texts</h1>
+              <h1 className="mb-2 text-3xl font-semibold tracking-tight text-ink">Sign in to turn on texts</h1>
               <p className="mb-8 text-sm text-ink/65">
                 Use the email from checkout. You&apos;ll land on Kaia, then send one text from your phone.
               </p>
               <div className="flex flex-col gap-3">
                 <Link
                   href={loginHref}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 font-semibold text-signal hover:bg-pine"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 font-semibold text-signal transition-colors hover:bg-ink/85"
                 >
                   Sign in
                 </Link>
-                <Link href={signupHref} className="text-sm font-semibold text-pine hover:text-ink">
+                <Link href={signupHref} className="text-sm font-semibold text-ink underline decoration-ink/25 underline-offset-2 hover:decoration-ink">
                   I don&apos;t have an account yet
                 </Link>
               </div>
@@ -123,12 +123,12 @@ export default function SubscribeSuccess() {
 
           {status === 'error' && (
             <>
-              <h1 className="mb-2 font-display text-3xl font-medium text-ink">We hit a snag</h1>
+              <h1 className="mb-2 text-3xl font-semibold tracking-tight text-ink">We hit a snag</h1>
               <p className="mb-6 text-sm text-ink/65">{message}</p>
               <p className="mb-6 text-xs text-ink/45">
                 If you were charged, email {siteConfig.supportEmail} and we&apos;ll activate you right away.
               </p>
-              <Link href="/kaia?tab=setup" className="text-sm font-semibold text-pine hover:text-ink">
+              <Link href="/kaia?tab=setup" className="text-sm font-semibold text-ink underline decoration-ink/25 underline-offset-2 hover:decoration-ink">
                 Back to Kaia
               </Link>
             </>

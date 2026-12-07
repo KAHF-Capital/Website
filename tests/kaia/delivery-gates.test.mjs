@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import './helpers.mjs';
-import { evaluateDelivery, isMarketHours, isQuietHours, playbookStructureMatch, watchlistMatch } from '../../lib/kaia/alert-engine.js';
+import { evaluateDelivery, isMarketHours, isQuietHours, marketSession, playbookStructureMatch, watchlistMatch } from '../../lib/kaia/alert-engine.js';
 import { withDefaultPreferences } from '../../lib/kaia/store.js';
 
 const night = { enabled: true, start: '22:00', end: '07:00' };
@@ -38,6 +38,16 @@ test('market hours: weekdays 9:30-16:00 ET, closed weekends and NYSE holidays', 
   assert.equal(isMarketHours(new Date('2026-11-05T21:00:00Z')), false); // 16:00 ET
   assert.equal(isMarketHours(new Date('2026-11-07T15:00:00Z')), false); // Saturday
   assert.equal(isMarketHours(new Date('2026-11-26T15:00:00Z')), false); // Thanksgiving
+  assert.equal(marketSession(new Date('2026-11-05T15:00:00Z')).phase, 'open');
+  assert.equal(marketSession(new Date('2026-11-05T14:29:00Z')).phase, 'before the open');
+  assert.equal(marketSession(new Date('2026-11-05T21:00:00Z')).phase, 'after the close');
+  const saturday = marketSession(new Date('2026-11-07T15:00:00Z'));
+  assert.equal(saturday.phase, 'closed');
+  assert.equal(saturday.weekend, true);
+  const thanksgiving = marketSession(new Date('2026-11-26T15:00:00Z'));
+  assert.equal(thanksgiving.phase, 'closed');
+  assert.equal(thanksgiving.holiday, true);
+  assert.equal(thanksgiving.next_holiday, '2026-11-26');
 });
 
 function profile(overrides = {}) {

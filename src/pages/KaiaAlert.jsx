@@ -35,6 +35,11 @@ function formatField(key, value) {
   return String(value);
 }
 
+function returnTone(value) {
+  if (typeof value !== 'number') return 'text-ink/40';
+  return value >= 0 ? 'text-win' : 'text-loss';
+}
+
 export default function KaiaAlert() {
   const router = useRouter();
   const { id } = router.query;
@@ -67,6 +72,23 @@ export default function KaiaAlert() {
 
   const a = data?.alert;
   const fr = a?.forward_returns;
+  const stats = a
+    ? [
+        { label: 'Notional', value: fmt.usd(a.notional) },
+        { label: 'Volume', value: a.volume_ratio ? `${a.volume_ratio.toFixed(1)}x 7d` : '—' },
+        {
+          label: 'T+1d',
+          value: typeof fr?.t1d?.return_pct === 'number' ? fmt.pct(fr.t1d.return_pct, 2, true) : 'pending',
+          tone: returnTone(fr?.t1d?.return_pct)
+        },
+        {
+          label: 'T+5d',
+          value: typeof fr?.t5d?.return_pct === 'number' ? fmt.pct(fr.t5d.return_pct, 2, true) : 'pending',
+          tone: returnTone(fr?.t5d?.return_pct)
+        }
+      ]
+    : [];
+
   return (
     <div className="flex min-h-screen flex-col bg-paper text-ink">
       <Head>
@@ -74,67 +96,68 @@ export default function KaiaAlert() {
         <meta name="robots" content="noindex" />
       </Head>
       <Header />
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
-        <Link href="/kaia?tab=alerts" className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-gray-600 hover:text-gray-900">
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 pb-20 pt-12">
+        <Link href="/kaia?tab=alerts" className="mb-8 inline-flex items-center gap-1.5 text-sm text-ink/55 transition-colors hover:text-ink">
           <ArrowLeft className="h-4 w-4" /> Alert history
         </Link>
-        {error && <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</div>}
+        {error && <div className="rounded-xl border border-loss/20 bg-loss/[0.06] p-4 text-sm text-loss">{error}</div>}
         {!a && !error && (
-          <div className="flex justify-center py-20"><Loader2 className="h-6 w-6 animate-spin text-gray-400" /></div>
+          <div className="flex justify-center py-20"><Loader2 className="h-6 w-6 animate-spin text-ink/35" /></div>
         )}
         {a && (
-          <div className="space-y-5">
-            <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-              <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="space-y-8">
+            <section>
+              <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-green-700">Dark pool alert</p>
-                  <h1 className="mt-1 font-display text-4xl font-medium text-ink">${a.ticker}</h1>
-                  <p className="mt-1 text-sm text-gray-600">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/45">Dark pool alert</p>
+                  <h1 className="mt-2 text-5xl font-semibold tracking-[-0.035em] text-ink">${a.ticker}</h1>
+                  <p className="mt-2 text-sm text-ink/55">
                     Signal {fmt.date(a.signal_date)} · sent {fmt.dateTime(a.sent_at)}
                   </p>
-                  {a.status === 'retracted' && <p className="mt-2 text-sm font-semibold text-red-600">The backend later retracted this signal.</p>}
+                  {a.status === 'retracted' && <p className="mt-2 text-sm font-semibold text-loss">The backend later retracted this signal.</p>}
                 </div>
-                <button type="button" onClick={backtest} disabled={busy} className="inline-flex items-center gap-2 rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-50">
+                <button
+                  type="button"
+                  onClick={backtest}
+                  disabled={busy}
+                  className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-signal transition-colors hover:bg-ink/85 disabled:opacity-50"
+                >
                   {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <FlaskConical className="h-4 w-4" />} Backtest this setup
                 </button>
               </div>
-              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {[
-                  ['Notional', fmt.usd(a.notional)],
-                  ['Volume', a.volume_ratio ? `${a.volume_ratio.toFixed(1)}x 7d` : '—'],
-                  ['T+1d', typeof fr?.t1d?.return_pct === 'number' ? fmt.pct(fr.t1d.return_pct, 2, true) : 'pending'],
-                  ['T+5d', typeof fr?.t5d?.return_pct === 'number' ? fmt.pct(fr.t5d.return_pct, 2, true) : 'pending']
-                ].map(([label, value]) => (
-                  <div key={label} className="rounded-xl bg-gray-50 px-3 py-2.5">
-                    <div className="text-[11px] uppercase tracking-wider text-gray-500">{label}</div>
-                    <div className="mt-0.5 font-mono text-base font-bold text-gray-900">{value}</div>
+              <dl className="mt-8 grid grid-cols-2 gap-y-6 border-t border-ink/10 pt-6 sm:grid-cols-4">
+                {stats.map((s) => (
+                  <div key={s.label} className="flex flex-col-reverse">
+                    <dt className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink/45">{s.label}</dt>
+                    <dd className={`font-mono text-xl tracking-tight ${s.tone || 'text-ink'}`}>{s.value}</dd>
                   </div>
                 ))}
-              </div>
+              </dl>
             </section>
-            <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-              <h2 className="text-base font-bold text-gray-900">Backend signal</h2>
-              <p className="mt-0.5 text-xs text-gray-500">
+
+            <section className="rounded-2xl border border-ink/10 bg-white p-6">
+              <h2 className="text-lg font-semibold tracking-tight text-ink">Backend signal</h2>
+              <p className="mt-1 text-xs leading-relaxed text-ink/50">
                 Exactly as KAHF&apos;s backend published it (id {a.alert_id}
                 {a.backend_param_version ? `, method: ${a.backend_param_version}` : ''}).
               </p>
-              <dl className="mt-4 divide-y divide-gray-100 text-sm">
+              <dl className="mt-4 divide-y divide-ink/10 text-sm">
                 {Object.entries(a.signal_payload || {})
                   .filter(([k]) => k !== 'contracts')
                   .map(([k, v]) => (
-                    <div key={k} className="flex justify-between gap-4 py-2">
-                      <dt className="text-gray-500">{FIELD_LABELS[k] || k}</dt>
-                      <dd className="text-right font-mono text-gray-900">{formatField(k, v)}</dd>
+                    <div key={k} className="flex justify-between gap-4 py-2.5">
+                      <dt className="text-ink/50">{FIELD_LABELS[k] || k}</dt>
+                      <dd className="text-right font-mono text-ink">{formatField(k, v)}</dd>
                     </div>
                   ))}
               </dl>
               {fr?.base_close && (
-                <p className="mt-4 text-xs text-gray-500">
+                <p className="mt-4 text-xs leading-relaxed text-ink/50">
                   Forward returns use daily closes from {fr.base_date} (${fr.base_close}). They describe what the stock did after the signal and are not a trade result.
                 </p>
               )}
             </section>
-            <p className="text-xs leading-relaxed text-gray-500">{data.disclaimer}</p>
+            <p className="text-xs leading-relaxed text-ink/45">{data.disclaimer}</p>
           </div>
         )}
       </main>

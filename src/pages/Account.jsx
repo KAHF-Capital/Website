@@ -54,44 +54,44 @@ export default function Account() {
       
       <div className="max-w-4xl mx-auto px-4 py-8">
         {/* Back Link */}
-        <Link href="/" className="inline-flex items-center text-gray-600 hover:text-green-600 mb-6">
-          <ArrowLeft className="h-4 w-4 mr-1" />
-          Back to Home
+        <Link href="/" className="mb-6 inline-flex items-center text-sm text-ink/55 transition-colors hover:text-ink">
+          <ArrowLeft className="mr-1 h-4 w-4" />
+          Home
         </Link>
 
-        <h1 className="mb-8 font-display text-4xl font-medium text-ink">Account</h1>
+        <h1 className="mb-10 text-5xl font-semibold tracking-[-0.035em] text-ink">Account</h1>
 
         <div className="space-y-6">
           {/* Profile Section */}
           <div className="rounded-2xl border border-ink/10 bg-white p-6">
             <div className="flex items-center mb-4">
-              <User className="h-5 w-5 text-green-600 mr-2" />
-              <h2 className="text-xl font-semibold text-gray-900">Profile</h2>
+              <User className="mr-2 h-5 w-5 text-ink/40" />
+              <h2 className="text-lg font-semibold text-ink">Profile</h2>
             </div>
             
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="mb-1 block text-sm font-medium text-ink/60">
                   Display Name
                 </label>
                 <input
                   type="text"
                   value={user.displayName || ''}
                   disabled
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 text-gray-500"
+                  className="w-full rounded-lg border border-ink/10 bg-paper px-4 py-2 text-ink/50"
                 />
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="mt-1 text-xs text-ink/45">
                   Update your display name through your Google account or Firebase settings
                 </p>
               </div>
               
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="mb-1 block text-sm font-medium text-ink/60">
                   Email
                 </label>
                 <div className="flex items-center">
-                  <Mail className="h-4 w-4 text-gray-400 mr-2" />
-                  <span className="text-gray-900">{user.email}</span>
+                  <Mail className="mr-2 h-4 w-4 text-ink/35" />
+                  <span className="text-ink">{user.email}</span>
                 </div>
               </div>
             </div>
@@ -100,8 +100,8 @@ export default function Account() {
           {/* Subscription Section */}
           <div className="rounded-2xl border border-ink/10 bg-white p-6">
             <div className="flex items-center mb-4">
-              <CreditCard className="h-5 w-5 text-green-600 mr-2" />
-              <h2 className="text-xl font-semibold text-gray-900">Subscription</h2>
+              <CreditCard className="mr-2 h-5 w-5 text-ink/40" />
+              <h2 className="text-lg font-semibold text-ink">Subscription</h2>
             </div>
             
             {hasActiveSubscription() ? (
@@ -123,7 +123,7 @@ export default function Account() {
                 <div className="flex flex-wrap gap-2">
                   <Link
                     href="/kaia"
-                    className="inline-flex items-center rounded-full bg-ink px-4 py-2 font-semibold text-signal transition-colors hover:bg-pine"
+                    className="inline-flex items-center rounded-full bg-ink px-4 py-2 font-semibold text-signal transition-colors hover:bg-ink/85"
                   >
                     <Zap className="h-4 w-4 mr-2" />
                     Open Kaia
@@ -132,7 +132,7 @@ export default function Account() {
                   href={siteConfig.manageBillingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg font-medium transition-colors"
+                  className="inline-flex items-center rounded-full border border-ink/15 px-4 py-2 font-semibold text-ink transition-colors hover:bg-paper"
                 >
                   Manage Billing
                 </a>
@@ -140,12 +140,12 @@ export default function Account() {
               </div>
             ) : (
               <div className="space-y-4">
-                <p className="text-gray-600">
+                <p className="text-ink/60">
                   Subscribe, then connect your phone and she can text you.
                 </p>
                 <Link
                   href="/pricing"
-                  className="inline-flex items-center rounded-full bg-ink px-6 py-3 font-semibold text-signal transition-colors hover:bg-pine"
+                  className="inline-flex items-center rounded-full bg-ink px-6 py-3 font-semibold text-signal transition-colors hover:bg-ink/85"
                 >
                   <Zap className="h-5 w-5 mr-2" />
                   Subscribe
@@ -155,12 +155,12 @@ export default function Account() {
           </div>
 
           {/* Referral Section */}
-          <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-lg border border-amber-200 p-6">
-            <div className="flex items-center mb-3">
-              <Gift className="h-5 w-5 text-amber-700 mr-2" />
-              <h2 className="text-xl font-semibold text-gray-900">Refer & earn</h2>
+          <div className="rounded-2xl border border-ink/10 bg-white p-6">
+            <div className="mb-3 flex items-center">
+              <Gift className="mr-2 h-5 w-5 text-ink/40" />
+              <h2 className="text-lg font-semibold text-ink">Refer & earn</h2>
             </div>
-            <p className="text-gray-700 text-sm mb-4">
+            <p className="mb-4 text-sm text-ink/65">
               Share your link. Every paid signup gives <strong>you 1 free month</strong> and gives <strong>them 1 free month</strong>. Stack up to 12 months on us.
             </p>
             <div className="flex flex-col sm:flex-row gap-2">
@@ -168,12 +168,12 @@ export default function Account() {
                 type="text"
                 readOnly
                 value={refLink}
-                className="flex-1 px-3 py-2 border border-amber-200 bg-white rounded-lg text-sm text-gray-700 font-mono"
+                className="flex-1 rounded-lg border border-ink/15 bg-paper px-3 py-2 font-mono text-sm text-ink/70"
                 onFocus={(e) => e.target.select()}
               />
               <button
                 onClick={copyRefLink}
-                className="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+                className="flex items-center justify-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-signal transition-colors hover:bg-ink/85"
               >
                 {refCopied ? <><Check className="h-4 w-4" /> Copied</> : <><Copy className="h-4 w-4" /> Copy</>}
               </button>
@@ -184,7 +184,7 @@ export default function Account() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => track('referral_share_clicked', { channel: 'twitter' })}
-                className="text-amber-800 hover:underline font-semibold"
+                className="font-semibold text-ink underline decoration-ink/25 underline-offset-2 hover:decoration-ink"
               >
                 Share on X →
               </a>

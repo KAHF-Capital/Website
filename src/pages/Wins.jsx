@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import { TrendingUp, TrendingDown, Minus, ShieldCheck, Loader2, Calendar, ArrowRight } from 'lucide-react';
+import { ArrowRight, Loader2 } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from './Footer';
 import GrowthChart from '../components/GrowthChart';
 import { track } from '../../lib/analytics';
 import { useAuth } from '../context/AuthContext';
 import { pricingEntry } from '../../lib/auth-path';
+
+const STATUS_LABEL = { open: 'Open', closed: 'Exited', settled: 'Expired' };
 
 // A read counts as "new" if the pipeline published it in the last 48h
 // (found_at), falling back to the signal date for older reads without a stamp.
@@ -17,11 +19,31 @@ function isNewRead(a) {
   return new Date(`${a.date}T00:00:00`).getTime() >= cutoff;
 }
 
-export default function Wins() {
+function winsSentence(data) {
+  const summary = data?.summary;
+  if (!summary || summary.total == null) return '';
+  const top = (data.top_wins || [])
+    .slice(0, 5)
+    .map((win) => `$${win.ticker}${win.structure ? ` ${win.structure}` : ''} ${win.return_pct > 0 ? '+' : ''}${win.return_pct}%`)
+    .join(', ');
+  const loser = summary.avg_loser > 0 ? `-${summary.avg_loser}` : summary.avg_loser;
+  return `${summary.total} reads, ${summary.hit_rate}% hit rate. Average winner +${summary.avg_winner}%, average loser ${loser}%.${top ? ` Largest wins: ${top}.` : ''}`;
+}
+
+function returnCell(a) {
+  if (a.result === 'flat') return { text: '—', tone: 'text-ink/40' };
+  const pct = a.estimated_return_pct;
+  return {
+    text: `${pct > 0 ? '+' : ''}${pct}%`,
+    tone: pct > 0 ? 'text-win' : pct < 0 ? 'text-loss' : 'text-ink/50'
+  };
+}
+
+export default function Wins({ initial = null }) {
   const { user } = useAuth();
   const trialHref = pricingEntry(user);
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState(initial);
+  const [loading, setLoading] = useState(!initial);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -35,7 +57,7 @@ export default function Wins() {
         if (!res.ok) throw new Error(json.error || 'Failed to load');
         setData(json);
       } catch (err) {
-        if (!cancelled) setError(err.message);
+        if (!cancelled && !initial) setError(err.message);
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -51,185 +73,111 @@ export default function Wins() {
       </Head>
       <Header />
 
-      <section className="px-4 py-12">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-10">
-            <div className="mb-4 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-pine">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Public · Marked to the live market
-            </div>
-            <h1 className="mb-4 font-display text-5xl font-medium tracking-tight text-ink sm:text-6xl">
-              Kaia’s track record
-            </h1>
-            <p className="mx-auto max-w-2xl text-lg text-ink/65">
-              Every read she would text, marked to the live options market. Wins, losses, and open marks stay on the page.
-            </p>
-          </div>
+      <main className="px-4 pb-24 pt-16 sm:pt-20">
+        <div className="mx-auto max-w-6xl">
+          <h1 className="text-5xl font-semibold tracking-[-0.035em] text-ink sm:text-6xl">Track record</h1>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink/60">
+            Every read she would text, marked to the live options market. Wins, losses, and open marks stay on the page.
+          </p>
+          {data?.summary && (
+            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink/80">{winsSentence(data)}</p>
+          )}
 
           {loading && (
-            <div className="flex justify-center py-12">
-              <Loader2 className="h-7 w-7 text-pine animate-spin" />
+            <div className="flex justify-center py-16">
+              <Loader2 className="h-6 w-6 animate-spin text-ink/40" />
             </div>
           )}
           {error && (
-            <div className="max-w-md mx-auto bg-red-50 border border-red-200 rounded-lg p-4 text-red-700">
-              {error}
-            </div>
+            <div className="mt-10 max-w-md rounded-xl border border-loss/20 bg-white p-4 text-sm text-loss">{error}</div>
           )}
 
           {data && (
             <>
-              {/* Summary cards */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
-                <SummaryCard label="Reads" value={data.summary.total} />
-                <SummaryCard
-                  label="Hit rate"
-                  value={`${data.summary.hit_rate}%`}
-                  color="text-win"
-                />
-                <SummaryCard
-                  label="Avg winner"
-                  value={`+${data.summary.avg_winner}%`}
-                  color="text-win"
-                />
-                <SummaryCard
-                  label="Avg loser"
-                  value={`${data.summary.avg_loser}%`}
-                  color="text-loss"
-                />
+              <dl className="mt-12 grid grid-cols-2 gap-y-8 border-t border-ink/10 pt-6 sm:grid-cols-4">
+                <Stat label="Reads" value={data.summary.total} />
+                <Stat label="Hit rate" value={`${data.summary.hit_rate}%`} />
+                <Stat label="Avg winner" value={`+${data.summary.avg_winner}%`} tone="win" />
+                <Stat label="Avg loser" value={`${data.summary.avg_loser}%`} tone="loss" />
+              </dl>
+
+              <div className="mt-14">
+                <GrowthChart alerts={data.alerts} ranges className="" />
               </div>
 
-              <div className="mb-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-ink/10 bg-ink px-5 py-4 text-paper sm:flex-row sm:items-center">
-                <p className="text-sm text-paper/80">
-                  <span className="font-semibold text-paper">Subscribers get these as texts.</span>{' '}
-                  Subscribe, then connect your phone.
-                </p>
-                <Link
-                  href={trialHref}
-                  onClick={() => track('wins_cta_clicked', { source: 'summary' })}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-signal px-4 py-2.5 text-sm font-semibold text-ink hover:bg-white"
-                >
-                  Subscribe <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-
-              {/* Growth of $100k equity curve */}
-              <GrowthChart alerts={data.alerts} showPeriods />
-
-              {/* Alerts list */}
-              <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden">
-                <div className="px-6 py-4 border-b border-gray-200 bg-gray-50">
-                  <h2 className="font-bold text-gray-900">Alert log</h2>
+              <section className="mt-16">
+                <div className="mb-4 flex items-end justify-between gap-4">
+                  <h2 className="text-2xl font-semibold tracking-tight text-ink">Every read</h2>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink/40">{data.alerts.length} reads</p>
                 </div>
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto border-t border-ink/10">
                   <table className="w-full text-sm">
-                    <thead className="bg-gray-50 border-b border-gray-200 text-gray-600 text-xs uppercase tracking-wider">
-                      <tr>
-                        <th className="text-left px-4 py-3">Date</th>
-                        <th className="text-left px-4 py-3">Ticker</th>
-                        <th className="text-right px-4 py-3">Vol Ratio</th>
-                        <th className="text-right px-4 py-3 hidden sm:table-cell">Notional</th>
-                        <th className="text-center px-4 py-3">Result</th>
-                        <th className="text-right px-4 py-3">Est. Return</th>
-                        <th className="text-right px-4 py-3 hidden md:table-cell">Note</th>
+                    <thead>
+                      <tr className="text-left font-mono text-[10px] uppercase tracking-[0.14em] text-ink/40">
+                        <th className="py-3 pr-4 font-normal">Date</th>
+                        <th className="py-3 pr-4 font-normal">Ticker</th>
+                        <th className="hidden py-3 pr-4 font-normal sm:table-cell">Structure</th>
+                        <th className="hidden py-3 pr-4 font-normal md:table-cell">Status</th>
+                        <th className="py-3 text-right font-normal">Return</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-100">
-                      {data.alerts.map((a, i) => (
-                        <tr key={`${a.ticker}-${a.date}-${i}`} className="hover:bg-gray-50">
-                          <td className="px-4 py-3 text-gray-600 whitespace-nowrap">
-                            <div className="inline-flex items-center gap-1.5">
-                              <Calendar className="h-3.5 w-3.5 text-gray-400" />
-                              {a.date}
-                            </div>
-                          </td>
-                          <td className="px-4 py-3">
-                            <div className="inline-flex items-center gap-2">
-                              <span className="font-bold text-gray-900">${a.ticker}</span>
-                              {isNewRead(a) && (
-                                <span className="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-green-100 text-green-700">
-                                  New
-                                </span>
-                              )}
-                            </div>
-                          </td>
-                          <td className="px-4 py-3 text-right font-mono font-semibold text-gray-900">
-                            {a.volume_ratio.toFixed(1)}×
-                          </td>
-                          <td className="px-4 py-3 text-right text-gray-600 hidden sm:table-cell">
-                            {Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1 }).format(a.total_value)}
-                          </td>
-                          <td className="px-4 py-3 text-center">
-                            <ResultBadge result={a.result} />
-                          </td>
-                          <td className={`px-4 py-3 text-right font-mono font-semibold ${a.estimated_return_pct > 0 ? 'text-green-600' : a.estimated_return_pct < 0 ? 'text-red-500' : 'text-gray-500'}`}>
-                            {a.estimated_return_pct > 0 ? '+' : ''}{a.estimated_return_pct}%
-                          </td>
-                          <td className="px-4 py-3 text-right text-xs text-gray-500 hidden md:table-cell">
-                            {a.note}
-                          </td>
-                        </tr>
-                      ))}
+                    <tbody>
+                      {data.alerts.map((a, i) => {
+                        const ret = returnCell(a);
+                        return (
+                          <tr key={`${a.ticker}-${a.date}-${i}`} className="border-t border-ink/10 transition-colors hover:bg-white/60">
+                            <td className="whitespace-nowrap py-3 pr-4 font-mono text-xs text-ink/55">{a.date}</td>
+                            <td className="py-3 pr-4">
+                              <span className="inline-flex items-center gap-2">
+                                <span className="font-semibold text-ink">${a.ticker}</span>
+                                {isNewRead(a) && (
+                                  <span className="rounded bg-signal px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-ink">New</span>
+                                )}
+                              </span>
+                            </td>
+                            <td className="hidden py-3 pr-4 text-ink/60 sm:table-cell">{a.structure_label || '—'}</td>
+                            <td className="hidden py-3 pr-4 text-ink/50 md:table-cell">{STATUS_LABEL[a.status] || '—'}</td>
+                            <td className={`py-3 text-right font-mono ${ret.tone}`}>{ret.text}</td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
-              </div>
+                {data.disclaimer && (
+                  <p className="mt-6 max-w-3xl text-[11px] leading-relaxed text-ink/45">{data.disclaimer}</p>
+                )}
+              </section>
 
-              {data.disclaimer && (
-                <p className="text-[11px] text-gray-400 mt-5 max-w-3xl mx-auto leading-relaxed">{data.disclaimer}</p>
-              )}
-
-              <div className="mt-10 rounded-3xl bg-ink px-6 py-10 text-center">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Kaia by KAHF Capital</p>
-                <h2 className="mt-2 font-display text-3xl font-medium text-paper sm:text-4xl">These are the texts.</h2>
-                <p className="mx-auto mt-3 max-w-lg text-sm text-paper/65">
-                  Subscribe. After checkout, connect your phone and she texts you when a read clears the same gates.
-                </p>
+              <div className="mt-20 flex flex-col items-start justify-between gap-6 border-t border-ink/10 pt-10 sm:flex-row sm:items-center">
+                <div>
+                  <h2 className="text-3xl font-semibold tracking-tight text-ink">These are the texts.</h2>
+                  <p className="mt-2 text-ink/60">Subscribe, connect your phone, and she texts you when a read clears.</p>
+                </div>
                 <Link
                   href={trialHref}
                   onClick={() => track('wins_cta_clicked', { source: 'closing' })}
-                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-signal px-6 py-3 text-sm font-semibold text-ink hover:bg-white"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-signal transition-colors hover:bg-ink/85"
                 >
-                  Subscribe <ArrowRight className="h-4 w-4" />
+                  Get her texts <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </>
           )}
         </div>
-      </section>
+      </main>
 
       <Footer />
     </div>
   );
 }
 
-function SummaryCard({ label, value, color = 'text-gray-900' }) {
+function Stat({ label, value, tone }) {
+  const color = tone === 'win' ? 'text-win' : tone === 'loss' ? 'text-loss' : 'text-ink';
   return (
-    <div className="rounded-2xl border border-ink/10 bg-white p-5 text-center">
-      <div className={`font-mono text-3xl font-medium ${color}`}>{value}</div>
-      <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink/45">{label}</div>
+    <div className="flex flex-col-reverse">
+      <dt className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ink/45">{label}</dt>
+      <dd className={`font-mono text-2xl tracking-tight sm:text-3xl ${color}`}>{value}</dd>
     </div>
-  );
-}
-
-function ResultBadge({ result }) {
-  if (result === 'win') {
-    return (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-xs font-bold">
-        <TrendingUp className="h-3 w-3" /> Win
-      </span>
-    );
-  }
-  if (result === 'loss') {
-    return (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-xs font-bold">
-        <TrendingDown className="h-3 w-3" /> Loss
-      </span>
-    );
-  }
-  return (
-    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 text-xs font-bold">
-      <Minus className="h-3 w-3" /> Flat
-    </span>
   );
 }

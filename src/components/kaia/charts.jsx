@@ -25,10 +25,10 @@ const shortDay = (day) => new Date(`${day}T12:00:00Z`).toLocaleDateString('en-US
 
 function Legend({ series }) {
   return (
-    <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-600">
+    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink/60">
       {series.map((s) => (
         <span key={s.key} className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-sm" style={{ background: s.color }} />
+          <span className="h-2 w-2 rounded-full" style={{ background: s.color }} />
           {s.label}
         </span>
       ))}
@@ -38,7 +38,7 @@ function Legend({ series }) {
 
 export function EmptyChart({ label = 'No data for this range', height = 160 }) {
   return (
-    <div className="flex items-center justify-center rounded-xl border border-dashed border-gray-200 text-sm text-gray-400" style={{ height }}>
+    <div className="flex items-center justify-center rounded-xl border border-dashed border-ink/15 text-sm text-ink/40" style={{ height }}>
       {label}
     </div>
   );
@@ -256,8 +256,8 @@ export function EquityChart({ series = [], baseline = 100000, height = 260 }) {
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img">
         {[lo + pad, baseline, hi - pad].map((v) => (
           <g key={v}>
-            <line x1={P.l} x2={W - P.r} y1={y(v)} y2={y(v)} stroke="#e5e7eb" strokeDasharray={v === baseline ? undefined : '3 3'} />
-            <text x={P.l - 6} y={y(v) + 4} textAnchor="end" fontSize="11" fill="#9ca3af">
+            <line x1={P.l} x2={W - P.r} y1={y(v)} y2={y(v)} stroke="#141613" strokeOpacity={v === baseline ? 0.25 : 0.08} strokeDasharray={v === baseline ? '3 4' : undefined} />
+            <text x={P.l - 6} y={y(v) + 4} textAnchor="end" fontSize="11" fill="#141613" fillOpacity="0.45" className="font-mono">
               {money(v)}
             </text>
           </g>
@@ -273,10 +273,10 @@ export function EquityChart({ series = [], baseline = 100000, height = 260 }) {
             strokeLinejoin="round"
           />
         ))}
-        <text x={P.l} y={H - 6} fontSize="11" fill="#9ca3af">
+        <text x={P.l} y={H - 6} fontSize="11" fill="#141613" fillOpacity="0.45" className="font-mono">
           {shortDay(firstDate)} {firstDate.slice(0, 4)}
         </text>
-        <text x={W - P.r} y={H - 6} textAnchor="end" fontSize="11" fill="#9ca3af">
+        <text x={W - P.r} y={H - 6} textAnchor="end" fontSize="11" fill="#141613" fillOpacity="0.45" className="font-mono">
           {shortDay(lastDate)} {lastDate.slice(0, 4)}
         </text>
       </svg>

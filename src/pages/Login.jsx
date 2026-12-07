@@ -71,15 +71,15 @@ export default function Login() {
         <div className="rounded-3xl border border-ink/10 bg-white p-8">
           {/* Header */}
           <div className="text-center mb-8">
-            <h1 className="mb-2 font-display text-3xl font-medium text-ink">Welcome back</h1>
+            <h1 className="mb-2 text-3xl font-semibold tracking-tight text-ink">Welcome back</h1>
             <p className="text-ink/65">Sign in to open Kaia and connect your phone.</p>
           </div>
 
           {/* Error Message */}
           {error && (
-            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg flex items-start">
-              <AlertCircle className="h-5 w-5 text-red-500 mr-2 flex-shrink-0 mt-0.5" />
-              <p className="text-red-700 text-sm">{error}</p>
+            <div className="mb-6 flex items-start rounded-xl border border-loss/20 bg-loss/[0.06] p-4">
+              <AlertCircle className="mr-2 mt-0.5 h-5 w-5 flex-shrink-0 text-loss" />
+              <p className="text-sm text-loss">{error}</p>
             </div>
           )}
 
@@ -87,7 +87,7 @@ export default function Login() {
           <button
             onClick={handleGoogleSignIn}
             disabled={loading}
-            className="w-full flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-colors mb-6 disabled:opacity-50"
+            className="mb-6 flex w-full items-center justify-center rounded-full border border-ink/15 bg-white px-4 py-3 text-ink transition-colors hover:bg-paper disabled:opacity-50"
           >
             <svg className="h-5 w-5 mr-3" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -100,21 +100,21 @@ export default function Login() {
 
           <div className="relative mb-6">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-300"></div>
+              <div className="w-full border-t border-ink/10"></div>
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="px-2 bg-white text-gray-500">Or continue with email</span>
+              <span className="bg-white px-2 text-ink/45">Or continue with email</span>
             </div>
           </div>
 
           {/* Email Form */}
           <form onSubmit={handleEmailSignIn} className="space-y-4">
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="email" className="mb-1 block text-sm font-medium text-ink/70">
                 Email Address
               </label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-ink/35" />
                 <input
                   id="email"
                   type="email"
@@ -122,17 +122,17 @@ export default function Login() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   required
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                  className="w-full pl-10 pr-4 py-3 rounded-lg border border-ink/15 bg-white focus:border-ink/40 focus:outline-none focus:ring-2 focus:ring-ink/10"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="password" className="mb-1 block text-sm font-medium text-ink/70">
                 Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-ink/35" />
                 <input
                   id="password"
                   type={showPassword ? 'text' : 'password'}
@@ -140,12 +140,12 @@ export default function Login() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   required
-                  className="w-full pl-10 pr-12 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                  className="w-full pl-10 pr-12 py-3 rounded-lg border border-ink/15 bg-white focus:border-ink/40 focus:outline-none focus:ring-2 focus:ring-ink/10"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-ink/35 hover:text-ink/60"
                 >
                   {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
@@ -153,7 +153,7 @@ export default function Login() {
             </div>
 
             <div className="flex items-center justify-between">
-              <Link href="/forgot-password" className="text-sm text-green-600 hover:text-green-700">
+              <Link href="/forgot-password" className="text-sm text-ink/60 underline decoration-ink/20 underline-offset-2 hover:text-ink">
                 Forgot password?
               </Link>
             </div>
@@ -161,16 +161,16 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-full bg-ink py-3 font-semibold text-signal transition-colors hover:bg-pine disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-full bg-ink py-3 font-semibold text-signal transition-colors hover:bg-ink/85 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
 
           {/* Sign Up Link */}
-          <p className="mt-6 text-center text-gray-600">
+          <p className="mt-6 text-center text-ink/60">
             New here?{' '}
-            <Link href={signupThen(nextPath === '/' ? '/pricing' : nextPath)} className="font-medium text-pine hover:text-ink">
+            <Link href={signupThen(nextPath === '/' ? '/pricing' : nextPath)} className="font-semibold text-ink underline decoration-ink/25 underline-offset-2 hover:decoration-ink">
               Create an account
             </Link>
           </p>

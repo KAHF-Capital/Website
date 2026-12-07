@@ -94,7 +94,7 @@ export default function Signup() {
         <div className="rounded-3xl border border-ink/10 bg-white p-8">
           {/* Header */}
           <div className="text-center mb-8">
-            <h1 className="mb-2 font-display text-3xl font-medium text-ink">Create your account</h1>
+            <h1 className="mb-2 text-3xl font-semibold tracking-tight text-ink">Create your account</h1>
             <p className="text-ink/65">
               You’ll stay signed in through checkout, and come back that way after you subscribe.
             </p>
@@ -102,9 +102,9 @@ export default function Signup() {
 
           {/* Error Message */}
           {error && (
-            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg flex items-start">
-              <AlertCircle className="h-5 w-5 text-red-500 mr-2 flex-shrink-0 mt-0.5" />
-              <p className="text-red-700 text-sm">{error}</p>
+            <div className="mb-6 flex items-start rounded-xl border border-loss/20 bg-loss/[0.06] p-4">
+              <AlertCircle className="mr-2 mt-0.5 h-5 w-5 flex-shrink-0 text-loss" />
+              <p className="text-sm text-loss">{error}</p>
             </div>
           )}
 
@@ -112,7 +112,7 @@ export default function Signup() {
           <button
             onClick={handleGoogleSignUp}
             disabled={loading}
-            className="w-full flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-colors mb-6 disabled:opacity-50"
+            className="mb-6 flex w-full items-center justify-center rounded-full border border-ink/15 bg-white px-4 py-3 text-ink transition-colors hover:bg-paper disabled:opacity-50"
           >
             <svg className="h-5 w-5 mr-3" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -125,21 +125,21 @@ export default function Signup() {
 
           <div className="relative mb-6">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-300"></div>
+              <div className="w-full border-t border-ink/10"></div>
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="px-2 bg-white text-gray-500">Or sign up with email</span>
+              <span className="bg-white px-2 text-ink/45">Or sign up with email</span>
             </div>
           </div>
 
           {/* Email Form */}
           <form onSubmit={handleEmailSignUp} className="space-y-4">
             <div>
-              <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="name" className="mb-1 block text-sm font-medium text-ink/70">
                 Full Name
               </label>
               <div className="relative">
-                <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-ink/35" />
                 <input
                   id="name"
                   type="text"
@@ -147,17 +147,17 @@ export default function Signup() {
                   onChange={(e) => setName(e.target.value)}
                   placeholder="John Doe"
                   required
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                  className="w-full pl-10 pr-4 py-3 rounded-lg border border-ink/15 bg-white focus:border-ink/40 focus:outline-none focus:ring-2 focus:ring-ink/10"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="email" className="mb-1 block text-sm font-medium text-ink/70">
                 Email Address
               </label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-ink/35" />
                 <input
                   id="email"
                   type="email"
@@ -165,17 +165,17 @@ export default function Signup() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   required
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                  className="w-full pl-10 pr-4 py-3 rounded-lg border border-ink/15 bg-white focus:border-ink/40 focus:outline-none focus:ring-2 focus:ring-ink/10"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="password" className="mb-1 block text-sm font-medium text-ink/70">
                 Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-ink/35" />
                 <input
                   id="password"
                   type={showPassword ? 'text' : 'password'}
@@ -183,12 +183,12 @@ export default function Signup() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   required
-                  className="w-full pl-10 pr-12 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                  className="w-full pl-10 pr-12 py-3 rounded-lg border border-ink/15 bg-white focus:border-ink/40 focus:outline-none focus:ring-2 focus:ring-ink/10"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-ink/35 hover:text-ink/60"
                 >
                   {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
@@ -199,31 +199,31 @@ export default function Signup() {
                 <div className="mt-2 space-y-1">
                   <div className="flex items-center text-xs">
                     {passwordChecks.length ? (
-                      <CheckCircle className="h-3 w-3 text-green-500 mr-1" />
+                      <CheckCircle className="mr-1 h-3 w-3 text-win" />
                     ) : (
-                      <AlertCircle className="h-3 w-3 text-gray-400 mr-1" />
+                      <AlertCircle className="mr-1 h-3 w-3 text-ink/30" />
                     )}
-                    <span className={passwordChecks.length ? 'text-green-600' : 'text-gray-500'}>
+                    <span className={passwordChecks.length ? 'text-win' : 'text-ink/45'}>
                       At least 8 characters
                     </span>
                   </div>
                   <div className="flex items-center text-xs">
                     {passwordChecks.uppercase && passwordChecks.lowercase ? (
-                      <CheckCircle className="h-3 w-3 text-green-500 mr-1" />
+                      <CheckCircle className="mr-1 h-3 w-3 text-win" />
                     ) : (
-                      <AlertCircle className="h-3 w-3 text-gray-400 mr-1" />
+                      <AlertCircle className="mr-1 h-3 w-3 text-ink/30" />
                     )}
-                    <span className={passwordChecks.uppercase && passwordChecks.lowercase ? 'text-green-600' : 'text-gray-500'}>
+                    <span className={passwordChecks.uppercase && passwordChecks.lowercase ? 'text-win' : 'text-ink/45'}>
                       Upper & lowercase letters
                     </span>
                   </div>
                   <div className="flex items-center text-xs">
                     {passwordChecks.number ? (
-                      <CheckCircle className="h-3 w-3 text-green-500 mr-1" />
+                      <CheckCircle className="mr-1 h-3 w-3 text-win" />
                     ) : (
-                      <AlertCircle className="h-3 w-3 text-gray-400 mr-1" />
+                      <AlertCircle className="mr-1 h-3 w-3 text-ink/30" />
                     )}
-                    <span className={passwordChecks.number ? 'text-green-600' : 'text-gray-500'}>
+                    <span className={passwordChecks.number ? 'text-win' : 'text-ink/45'}>
                       At least one number
                     </span>
                   </div>
@@ -232,11 +232,11 @@ export default function Signup() {
             </div>
 
             <div>
-              <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="confirmPassword" className="mb-1 block text-sm font-medium text-ink/70">
                 Confirm Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-ink/35" />
                 <input
                   id="confirmPassword"
                   type={showPassword ? 'text' : 'password'}
@@ -244,39 +244,39 @@ export default function Signup() {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="••••••••"
                   required
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                  className="w-full pl-10 pr-4 py-3 rounded-lg border border-ink/15 bg-white focus:border-ink/40 focus:outline-none focus:ring-2 focus:ring-ink/10"
                 />
               </div>
               {confirmPassword && password !== confirmPassword && (
-                <p className="mt-1 text-xs text-red-500">Passwords do not match</p>
+                <p className="mt-1 text-xs text-loss">Passwords do not match</p>
               )}
             </div>
 
             <button
               type="submit"
               disabled={loading || !isPasswordStrong || password !== confirmPassword}
-              className="w-full rounded-full bg-ink py-3 font-semibold text-signal transition-colors hover:bg-pine disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-full bg-ink py-3 font-semibold text-signal transition-colors hover:bg-ink/85 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading ? 'Creating account...' : 'Create Account'}
             </button>
           </form>
 
           {/* Terms */}
-          <p className="mt-4 text-center text-xs text-gray-500">
+          <p className="mt-4 text-center text-xs text-ink/45">
             By signing up, you agree to our{' '}
-            <Link href="/terms" className="text-green-600 hover:text-green-700">
+            <Link href="/terms" className="text-ink underline decoration-ink/25 underline-offset-2 hover:decoration-ink">
               Terms of Service
             </Link>{' '}
             and{' '}
-            <Link href="/privacy" className="text-green-600 hover:text-green-700">
+            <Link href="/privacy" className="text-ink underline decoration-ink/25 underline-offset-2 hover:decoration-ink">
               Privacy Policy
             </Link>
           </p>
 
           {/* Sign In Link */}
-          <p className="mt-6 text-center text-gray-600">
+          <p className="mt-6 text-center text-ink/60">
             Already have an account?{' '}
-            <Link href={nextPath === '/pricing' ? '/login?redirect=/pricing' : `/login?redirect=${encodeURIComponent(nextPath)}`} className="font-medium text-pine hover:text-ink">
+            <Link href={nextPath === '/pricing' ? '/login?redirect=/pricing' : `/login?redirect=${encodeURIComponent(nextPath)}`} className="font-semibold text-ink underline decoration-ink/25 underline-offset-2 hover:decoration-ink">
               Sign in
             </Link>
           </p>

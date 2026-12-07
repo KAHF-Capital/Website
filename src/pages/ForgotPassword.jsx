@@ -17,76 +17,75 @@ export default function ForgotPassword() {
     setLoading(true);
 
     const result = await resetPassword(email);
-    
+
     if (result.success) {
       setSuccess(true);
     } else {
       setError(result.error);
     }
-    
+
     setLoading(false);
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper text-ink">
       <Header />
-      
-      <div className="max-w-md mx-auto px-4 py-12">
-        <div className="bg-white rounded-lg shadow-lg p-8">
-          {/* Back Link */}
-          <Link href="/login" className="inline-flex items-center text-gray-600 hover:text-green-600 mb-6">
-            <ArrowLeft className="h-4 w-4 mr-1" />
-            Back to login
+
+      <div className="mx-auto max-w-md px-4 py-12">
+        <div className="rounded-3xl border border-ink/10 bg-white p-8">
+          <Link href="/login" className="mb-6 inline-flex items-center text-sm text-ink/55 transition-colors hover:text-ink">
+            <ArrowLeft className="mr-1 h-4 w-4" />
+            Back to sign in
           </Link>
 
           {success ? (
-            /* Success State */
             <div className="text-center">
-              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <CheckCircle className="h-8 w-8 text-green-600" />
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-ink text-signal">
+                <CheckCircle className="h-7 w-7" />
               </div>
-              <h1 className="text-2xl font-bold text-gray-900 mb-2">Check Your Email</h1>
-              <p className="text-gray-600 mb-6">
-                We've sent a password reset link to <strong>{email}</strong>
+              <h1 className="mb-2 text-3xl font-semibold tracking-tight text-ink">Check your email</h1>
+              <p className="mb-6 text-ink/65">
+                We sent a password reset link to <strong className="text-ink">{email}</strong>.
               </p>
-              <p className="text-sm text-gray-500 mb-6">
-                Didn't receive the email? Check your spam folder or{' '}
-                <button 
-                  onClick={() => setSuccess(false)} 
-                  className="text-green-600 hover:text-green-700"
+              <p className="mb-6 text-sm text-ink/50">
+                Didn&apos;t get it? Check your spam folder or{' '}
+                <button
+                  type="button"
+                  onClick={() => setSuccess(false)}
+                  className="text-ink underline decoration-ink/25 underline-offset-2 hover:decoration-ink"
                 >
                   try again
                 </button>
+                .
               </p>
-              <Link href="/login">
-                <button className="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-medium transition-colors">
-                  Return to Login
-                </button>
+              <Link
+                href="/login"
+                className="block w-full rounded-full bg-ink py-3 text-center font-semibold text-signal transition-colors hover:bg-ink/85"
+              >
+                Return to sign in
               </Link>
             </div>
           ) : (
-            /* Form State */
             <>
-              <div className="text-center mb-8">
-                <h1 className="text-2xl font-bold text-gray-900 mb-2">Reset Your Password</h1>
-                <p className="text-gray-600">Enter your email and we'll send you a reset link</p>
+              <div className="mb-8 text-center">
+                <h1 className="mb-2 text-3xl font-semibold tracking-tight text-ink">Reset your password</h1>
+                <p className="text-ink/65">Enter your email and we&apos;ll send you a reset link.</p>
               </div>
 
-              {/* Error Message */}
               {error && (
-                <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg flex items-start">
-                  <AlertCircle className="h-5 w-5 text-red-500 mr-2 flex-shrink-0 mt-0.5" />
-                  <p className="text-red-700 text-sm">{error}</p>
+                <div className="mb-6 flex items-start rounded-xl border border-loss/20 bg-loss/[0.06] p-4">
+                  <AlertCircle className="mr-2 mt-0.5 h-5 w-5 flex-shrink-0 text-loss" />
+                  <p className="text-sm text-loss">{error}</p>
                 </div>
               )}
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-                    Email Address
+                  <label htmlFor="email" className="mb-1 block text-sm font-medium text-ink/70">
+                    Email address
                   </label>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                    <Mail className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 transform text-ink/35" />
                     <input
                       id="email"
                       type="email"
@@ -94,7 +93,7 @@ export default function ForgotPassword() {
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
                       required
-                      className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                      className="w-full rounded-lg border border-ink/15 bg-white py-3 pl-10 pr-4 focus:border-ink/40 focus:outline-none focus:ring-2 focus:ring-ink/10"
                     />
                   </div>
                 </div>
@@ -102,19 +101,17 @@ export default function ForgotPassword() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full rounded-full bg-ink py-3 font-semibold text-signal transition-colors hover:bg-ink/85 disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  {loading ? 'Sending...' : 'Send Reset Link'}
+                  {loading ? 'Sending...' : 'Send reset link'}
                 </button>
               </form>
             </>
           )}
         </div>
       </div>
-      
+
       <Footer />
     </div>
   );
 }
-
-
