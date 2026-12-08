@@ -94,7 +94,7 @@ All variables are listed with comments in [`.env.example`](../../.env.example). 
 | `KIMI_PHONE_ENCRYPTION_KEY` | yes (production) | 32 random bytes, base64 or hex. Kaia refuses to start phone operations in production without it. Don't change it after launch: existing phone numbers can't be decrypted with a new key. |
 | `KIMI_DRY_RUN` | — | `true` logs every outbound message instead of sending. Start here. |
 | `KIMI_ALERTS_ENABLED` | — | Master switch for proactive alerts. The admin kill switch overrides it to off instantly. |
-| `KIMI_MAX_SIGNAL_AGE_MINUTES` | — | Default 1080 (18 hours). Reads older than this when Kaia first sees them are stored as `stale`, not sent. |
+| `KIMI_MAX_SIGNAL_AGE_MINUTES` | — | Default 4320 (72 hours). Reads older than this when Kaia first sees them are stored as `stale`, not sent. A signal id that was already sent is never sent again. |
 | `KIMI_GROUNDING_CHECK` | — | Default `true`. A reply stating a figure no tool returned goes back to the model once; if it is still unsupported, the conversation is flagged `ungrounded_numbers`. |
 | `KAIA_CHART_SECRET` | — | Signs chart image URLs. Falls back to `KIMI_PHONE_ENCRYPTION_KEY`. |
 | `KIMI_PUBLIC_BASE_URL` | yes | Base for links in texts and the webhook signature URL (e.g. `https://www.kahfcapital.com`) |

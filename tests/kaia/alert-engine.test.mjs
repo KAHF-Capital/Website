@@ -58,6 +58,30 @@ test('Kaia applies no signal thresholds of its own', async () => {
   assert.equal(provider.sent.length, 1);
 });
 
+test('a read from the past 72 hours is sent once', async () => {
+  const clock = new TestClock(T0);
+  const { provider } = setup({ clock });
+  await createUser();
+  const read = makeSignal({ found_at: new Date(Date.parse(T0) - 48 * 3600000).toISOString() });
+  const first = await consumeSignal(read, { maxSignalAgeMinutes: 72 * 60 });
+  assert.equal(first.status, 'active');
+  assert.equal(first.alreadyProcessed, false);
+  assert.equal(provider.sent.length, 1);
+
+  const second = await consumeSignal(read, { maxSignalAgeMinutes: 72 * 60 });
+  assert.equal(second.alreadyProcessed, true);
+  assert.equal(provider.sent.length, 1);
+
+  const older = makeSignal({
+    ticker: 'OLD',
+    date: '2026-11-01',
+    found_at: new Date(Date.parse(T0) - 80 * 3600000).toISOString()
+  });
+  const stale = await consumeSignal(older, { maxSignalAgeMinutes: 72 * 60 });
+  assert.equal(stale.status, 'stale');
+  assert.equal(provider.sent.length, 1);
+});
+
 test('stale signals are skipped and suppressed with reason "stale"', async () => {
   const clock = new TestClock(T0);
   const { provider } = setup({ clock });

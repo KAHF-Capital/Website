@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T23:34:53.315Z",
+  "generated_at": "2026-12-08T00:14:36.920Z",
   "since": "2026-01-01",
   "reads": [
     {
@@ -20038,6 +20038,638 @@
         "O:AMAT231215P00150000"
       ],
       "found_at": "2023-11-17T21:00:00.000Z"
+    },
+    {
+      "date": "2023-11-13",
+      "ticker": "DFS",
+      "volume_ratio": 3.72,
+      "dark_pool_value": 294068387.88180006,
+      "dark_pool_avg_price": 83.75752193546533,
+      "structure": "straddle",
+      "direction": "bullish",
+      "strike": 85,
+      "expiration": "2023-12-15",
+      "dte": 32,
+      "entry_premium": 5.57,
+      "asof_hit_rate": 56,
+      "asof_samples": 25,
+      "contracts": [
+        "O:DFS231215C00085000",
+        "O:DFS231215P00085000"
+      ],
+      "found_at": "2023-11-13T21:00:00.000Z"
+    },
+    {
+      "date": "2023-11-13",
+      "ticker": "BA",
+      "volume_ratio": 4.17,
+      "dark_pool_value": 1399226385.1841018,
+      "dark_pool_avg_price": 205.18856625933307,
+      "structure": "straddle",
+      "direction": "bearish",
+      "strike": 205,
+      "expiration": "2023-12-15",
+      "dte": 32,
+      "entry_premium": 13.43,
+      "asof_hit_rate": 56,
+      "asof_samples": 25,
+      "contracts": [
+        "O:BA231215C00205000",
+        "O:BA231215P00205000"
+      ],
+      "found_at": "2023-11-13T21:00:00.000Z"
+    },
+    {
+      "date": "2023-11-10",
+      "ticker": "TTD",
+      "volume_ratio": 10.42,
+      "dark_pool_value": 1325094700.0911453,
+      "dark_pool_avg_price": 63.05595076158747,
+      "structure": "straddle",
+      "direction": "bullish",
+      "strike": 64,
+      "expiration": "2023-12-08",
+      "dte": 28,
+      "entry_premium": 6.33,
+      "asof_hit_rate": 66.7,
+      "asof_samples": 24,
+      "contracts": [
+        "O:TTD231208C00064000",
+        "O:TTD231208P00064000"
+      ],
+      "found_at": "2023-11-10T21:00:00.000Z"
+    },
+    {
+      "date": "2023-11-09",
+      "ticker": "DIS",
+      "volume_ratio": 4.23,
+      "dark_pool_value": 2543408596.1064324,
+      "dark_pool_avg_price": 90.1713265760645,
+      "structure": "straddle",
+      "direction": "bullish",
+      "strike": 90,
+      "expiration": "2023-12-08",
+      "dte": 29,
+      "entry_premium": 4.37,
+      "asof_hit_rate": 60,
+      "asof_samples": 25,
+      "contracts": [
+        "O:DIS231208C00090000",
+        "O:DIS231208P00090000"
+      ],
+      "found_at": "2023-11-09T21:00:00.000Z"
+    },
+    {
+      "date": "2023-11-09",
+      "ticker": "ABBV",
+      "volume_ratio": 4.44,
+      "dark_pool_value": 1242470513.9453127,
+      "dark_pool_avg_price": 136.77108379817113,
+      "structure": "straddle",
+      "direction": "bullish",
+      "strike": 138,
+      "expiration": "2023-12-08",
+      "dte": 29,
+      "entry_premium": 5.98,
+      "asof_hit_rate": 68,
+      "asof_samples": 25,
+      "contracts": [
+        "O:ABBV231208C00138000",
+        "O:ABBV231208P00138000"
+      ],
+      "found_at": "2023-11-09T21:00:00.000Z"
+    },
+    {
+      "date": "2023-11-08",
+      "ticker": "WELL",
+      "volume_ratio": 3.85,
+      "dark_pool_value": 500792685.2470989,
+      "dark_pool_avg_price": 86.28645371573866,
+      "structure": "call",
+      "direction": "bullish",
+      "strike": 87.5,
+      "expiration": "2023-12-15",
+      "dte": 37,
+      "entry_premium": 1.68,
+      "asof_hit_rate": 52,
+      "asof_samples": 25,
+      "contracts": [
+        "O:WELL231215C00087500"
+      ],
+      "found_at": "2023-11-08T21:00:00.000Z"
+    },
+    {
+      "date": "2023-11-08",
+      "ticker": "TTWO",
+      "volume_ratio": 4.95,
+      "dark_pool_value": 469626584.41255015,
+      "dark_pool_avg_price": 145.4534988359269,
+      "structure": "straddle",
+      "direction": "bearish",
+      "strike": 143,
+      "expiration": "2023-12-08",
+      "dte": 30,
+      "entry_premium": 9.13,
+      "asof_hit_rate": 52,
+      "asof_samples": 25,
+      "contracts": [
+        "O:TTWO231208C00143000",
+        "O:TTWO231208P00143000"
+      ],
+      "found_at": "2023-11-08T21:00:00.000Z"
+    },
+    {
+      "date": "2023-11-07",
+      "ticker": "DDOG",
+      "volume_ratio": 5.86,
+      "dark_pool_value": 1477440883.287493,
+      "dark_pool_avg_price": 101.90426749298939,
+      "structure": "straddle",
+      "direction": "bullish",
+      "strike": 100,
+      "expiration": "2023-12-08",
+      "dte": 31,
+      "entry_premium": 9.2,
+      "asof_hit_rate": 56,
+      "asof_samples": 25,
+      "contracts": [
+        "O:DDOG231208C00100000",
+        "O:DDOG231208P00100000"
+      ],
+      "found_at": "2023-11-07T21:00:00.000Z"
+    },
+    {
+      "date": "2023-11-03",
+      "ticker": "NET",
+      "volume_ratio": 3.41,
+      "dark_pool_value": 346814800.98050255,
+      "dark_pool_avg_price": 62.58460895410794,
+      "structure": "straddle",
+      "direction": "bullish",
+      "strike": 64,
+      "expiration": "2023-12-01",
+      "dte": 28,
+      "entry_premium": 6.81,
+      "asof_hit_rate": 52.2,
+      "asof_samples": 23,
+      "contracts": [
+        "O:NET231201C00064000",
+        "O:NET231201P00064000"
+      ],
+      "found_at": "2023-11-03T21:00:00.000Z"
+    },
+    {
+      "date": "2023-11-03",
+      "ticker": "BILL",
+      "volume_ratio": 9.03,
+      "dark_pool_value": 637116290.9667989,
+      "dark_pool_avg_price": 63.57890178132121,
+      "structure": "straddle",
+      "direction": "bullish",
+      "strike": 65,
+      "expiration": "2023-12-01",
+      "dte": 28,
+      "entry_premium": 6.99,
+      "asof_hit_rate": 64,
+      "asof_samples": 25,
+      "contracts": [
+        "O:BILL231201C00065000",
+        "O:BILL231201P00065000"
+      ],
+      "found_at": "2023-11-03T21:00:00.000Z"
+    },
+    {
+      "date": "2023-11-02",
+      "ticker": "ETSY",
+      "volume_ratio": 3.12,
+      "dark_pool_value": 306578761.7599999,
+      "dark_pool_avg_price": 61.22263272762126,
+      "structure": "straddle",
+      "direction": "bullish",
+      "strike": 62,
+      "expiration": "2023-12-01",
+      "dte": 29,
+      "entry_premium": 7.04,
+      "asof_hit_rate": 54.2,
+      "asof_samples": 24,
+      "contracts": [
+        "O:ETSY231201C00062000",
+        "O:ETSY231201P00062000"
+      ],
+      "found_at": "2023-11-02T21:00:00.000Z"
+    },
+    {
+      "date": "2023-11-02",
+      "ticker": "SHOP",
+      "volume_ratio": 3.21,
+      "dark_pool_value": 1174644078.653487,
+      "dark_pool_avg_price": 58.83716944296059,
+      "structure": "straddle",
+      "direction": "bullish",
+      "strike": 60,
+      "expiration": "2023-12-01",
+      "dte": 29,
+      "entry_premium": 5.89,
+      "asof_hit_rate": 70.8,
+      "asof_samples": 24,
+      "contracts": [
+        "O:SHOP231201C00060000",
+        "O:SHOP231201P00060000"
+      ],
+      "found_at": "2023-11-02T21:00:00.000Z"
+    },
+    {
+      "date": "2023-11-02",
+      "ticker": "MRNA",
+      "volume_ratio": 3.43,
+      "dark_pool_value": 401892259.3892028,
+      "dark_pool_avg_price": 69.74729082164252,
+      "structure": "straddle",
+      "direction": "neutral",
+      "strike": 71,
+      "expiration": "2023-12-01",
+      "dte": 29,
+      "entry_premium": 8.33,
+      "asof_hit_rate": 52,
+      "asof_samples": 25,
+      "contracts": [
+        "O:MRNA231201C00071000",
+        "O:MRNA231201P00071000"
+      ],
+      "found_at": "2023-11-02T21:00:00.000Z"
+    },
+    {
+      "date": "2023-11-02",
+      "ticker": "DASH",
+      "volume_ratio": 3.47,
+      "dark_pool_value": 445974671.7485009,
+      "dark_pool_avg_price": 88.1976308194462,
+      "structure": "straddle",
+      "direction": "neutral",
+      "strike": 88,
+      "expiration": "2023-12-01",
+      "dte": 29,
+      "entry_premium": 8.03,
+      "asof_hit_rate": 64,
+      "asof_samples": 25,
+      "contracts": [
+        "O:DASH231201C00088000",
+        "O:DASH231201P00088000"
+      ],
+      "found_at": "2023-11-02T21:00:00.000Z"
+    },
+    {
+      "date": "2023-11-02",
+      "ticker": "ROKU",
+      "volume_ratio": 7.44,
+      "dark_pool_value": 1815801186.2292883,
+      "dark_pool_avg_price": 76.38714155234355,
+      "structure": "straddle",
+      "direction": "bullish",
+      "strike": 78,
+      "expiration": "2023-12-01",
+      "dte": 29,
+      "entry_premium": 8.72,
+      "asof_hit_rate": 54.2,
+      "asof_samples": 24,
+      "contracts": [
+        "O:ROKU231201C00078000",
+        "O:ROKU231201P00078000"
+      ],
+      "found_at": "2023-11-02T21:00:00.000Z"
+    },
+    {
+      "date": "2023-11-01",
+      "ticker": "TT",
+      "volume_ratio": 3.01,
+      "dark_pool_value": 327949444.429201,
+      "dark_pool_avg_price": 209.78157886841277,
+      "structure": "straddle",
+      "direction": "bullish",
+      "strike": 210,
+      "expiration": "2023-11-17",
+      "dte": 16,
+      "entry_premium": 9.27,
+      "asof_hit_rate": 68,
+      "asof_samples": 25,
+      "contracts": [
+        "O:TT231117C00210000",
+        "O:TT231117P00210000"
+      ],
+      "found_at": "2023-11-01T21:00:00.000Z"
+    },
+    {
+      "date": "2023-11-01",
+      "ticker": "PWR",
+      "volume_ratio": 3.93,
+      "dark_pool_value": 252861488.9779999,
+      "dark_pool_avg_price": 156.98652279196702,
+      "structure": "call",
+      "direction": "bullish",
+      "strike": 160,
+      "expiration": "2023-11-17",
+      "dte": 16,
+      "entry_premium": 5.79,
+      "asof_hit_rate": 52,
+      "asof_samples": 25,
+      "contracts": [
+        "O:PWR231117C00160000"
+      ],
+      "found_at": "2023-11-01T21:00:00.000Z"
+    },
+    {
+      "date": "2023-11-01",
+      "ticker": "EL",
+      "volume_ratio": 5.72,
+      "dark_pool_value": 728886241.7808983,
+      "dark_pool_avg_price": 106.61698063333033,
+      "structure": "put",
+      "direction": "bearish",
+      "strike": 105,
+      "expiration": "2023-11-17",
+      "dte": 16,
+      "entry_premium": 3.57,
+      "asof_hit_rate": 60,
+      "asof_samples": 25,
+      "contracts": [
+        "O:EL231117P00105000"
+      ],
+      "found_at": "2023-11-01T21:00:00.000Z"
+    },
+    {
+      "date": "2023-10-31",
+      "ticker": "CAT",
+      "volume_ratio": 4.51,
+      "dark_pool_value": 1269515442.352638,
+      "dark_pool_avg_price": 227.1101744393583,
+      "structure": "put",
+      "direction": "bearish",
+      "strike": 225,
+      "expiration": "2023-12-01",
+      "dte": 31,
+      "entry_premium": 5.98,
+      "asof_hit_rate": 48,
+      "asof_samples": 25,
+      "contracts": [
+        "O:CAT231201P00225000"
+      ],
+      "found_at": "2023-10-31T21:00:00.000Z"
+    },
+    {
+      "date": "2023-10-31",
+      "ticker": "LSCC",
+      "volume_ratio": 7.53,
+      "dark_pool_value": 427358016.0304974,
+      "dark_pool_avg_price": 55.68357469342,
+      "structure": "straddle",
+      "direction": "bearish",
+      "strike": 55,
+      "expiration": "2023-11-17",
+      "dte": 17,
+      "entry_premium": 4.8,
+      "asof_hit_rate": 56,
+      "asof_samples": 25,
+      "contracts": [
+        "O:LSCC231117C00055000",
+        "O:LSCC231117P00055000"
+      ],
+      "found_at": "2023-10-31T21:00:00.000Z"
+    },
+    {
+      "date": "2023-10-30",
+      "ticker": "ON",
+      "volume_ratio": 6.49,
+      "dark_pool_value": 1283216024.878704,
+      "dark_pool_avg_price": 68.02552880964467,
+      "structure": "straddle",
+      "direction": "bearish",
+      "strike": 65,
+      "expiration": "2023-12-01",
+      "dte": 32,
+      "entry_premium": 7.81,
+      "asof_hit_rate": 52,
+      "asof_samples": 25,
+      "contracts": [
+        "O:ON231201C00065000",
+        "O:ON231201P00065000"
+      ],
+      "found_at": "2023-10-30T21:00:00.000Z"
+    },
+    {
+      "date": "2023-10-27",
+      "ticker": "AON",
+      "volume_ratio": 3.76,
+      "dark_pool_value": 299380192.2902003,
+      "dark_pool_avg_price": 309.0682455140848,
+      "structure": "straddle",
+      "direction": "bearish",
+      "strike": 310,
+      "expiration": "2023-11-17",
+      "dte": 21,
+      "entry_premium": 13.76,
+      "asof_hit_rate": 64,
+      "asof_samples": 25,
+      "contracts": [
+        "O:AON231117C00310000",
+        "O:AON231117P00310000"
+      ],
+      "found_at": "2023-10-27T21:00:00.000Z"
+    },
+    {
+      "date": "2023-10-26",
+      "ticker": "ALGN",
+      "volume_ratio": 5.77,
+      "dark_pool_value": 395176750.2202034,
+      "dark_pool_avg_price": 192.84703783782103,
+      "structure": "put",
+      "direction": "bearish",
+      "strike": 190,
+      "expiration": "2023-11-24",
+      "dte": 29,
+      "entry_premium": 8.51,
+      "asof_hit_rate": 48,
+      "asof_samples": 25,
+      "contracts": [
+        "O:ALGN231124P00190000"
+      ],
+      "found_at": "2023-10-26T21:00:00.000Z"
+    },
+    {
+      "date": "2023-10-25",
+      "ticker": "GOOGL",
+      "volume_ratio": 3.05,
+      "dark_pool_value": 3880810495.439295,
+      "dark_pool_avg_price": 126.3568023258632,
+      "structure": "straddle",
+      "direction": "bearish",
+      "strike": 126,
+      "expiration": "2023-11-24",
+      "dte": 30,
+      "entry_premium": 8.03,
+      "asof_hit_rate": 56,
+      "asof_samples": 25,
+      "contracts": [
+        "O:GOOGL231124C00126000",
+        "O:GOOGL231124P00126000"
+      ],
+      "found_at": "2023-10-25T21:00:00.000Z"
+    },
+    {
+      "date": "2023-10-25",
+      "ticker": "GOOG",
+      "volume_ratio": 3.41,
+      "dark_pool_value": 2918214824.5830274,
+      "dark_pool_avg_price": 127.47196596718601,
+      "structure": "straddle",
+      "direction": "bearish",
+      "strike": 127,
+      "expiration": "2023-11-24",
+      "dte": 30,
+      "entry_premium": 8.23,
+      "asof_hit_rate": 56,
+      "asof_samples": 25,
+      "contracts": [
+        "O:GOOG231124C00127000",
+        "O:GOOG231124P00127000"
+      ],
+      "found_at": "2023-10-25T21:00:00.000Z"
+    },
+    {
+      "date": "2023-10-23",
+      "ticker": "HES",
+      "volume_ratio": 6.03,
+      "dark_pool_value": 692427825.231094,
+      "dark_pool_avg_price": 162.5818923431547,
+      "structure": "straddle",
+      "direction": "bearish",
+      "strike": 160,
+      "expiration": "2023-11-24",
+      "dte": 32,
+      "entry_premium": 11.1,
+      "asof_hit_rate": 68,
+      "asof_samples": 25,
+      "contracts": [
+        "O:HES231124C00160000",
+        "O:HES231124P00160000"
+      ],
+      "found_at": "2023-10-23T21:00:00.000Z"
+    },
+    {
+      "date": "2023-10-23",
+      "ticker": "RY",
+      "volume_ratio": 12.01,
+      "dark_pool_value": 287293129.72159934,
+      "dark_pool_avg_price": 81.26003003315797,
+      "structure": "straddle",
+      "direction": "bullish",
+      "strike": 80,
+      "expiration": "2023-11-17",
+      "dte": 25,
+      "entry_premium": 4.02,
+      "asof_hit_rate": 52,
+      "asof_samples": 25,
+      "contracts": [
+        "O:RY231117C00080000",
+        "O:RY231117P00080000"
+      ],
+      "found_at": "2023-10-23T21:00:00.000Z"
+    },
+    {
+      "date": "2023-10-20",
+      "ticker": "OKTA",
+      "volume_ratio": 8.09,
+      "dark_pool_value": 392102134.3059001,
+      "dark_pool_avg_price": 77.20559679560124,
+      "structure": "put",
+      "direction": "bearish",
+      "strike": 75,
+      "expiration": "2023-11-17",
+      "dte": 28,
+      "entry_premium": 3.51,
+      "asof_hit_rate": 48,
+      "asof_samples": 25,
+      "contracts": [
+        "O:OKTA231117P00075000"
+      ],
+      "found_at": "2023-10-20T21:00:00.000Z"
+    },
+    {
+      "date": "2023-10-19",
+      "ticker": "BX",
+      "volume_ratio": 3.01,
+      "dark_pool_value": 390178716.5051987,
+      "dark_pool_avg_price": 95.83931436646284,
+      "structure": "put",
+      "direction": "bearish",
+      "strike": 95,
+      "expiration": "2023-11-17",
+      "dte": 29,
+      "entry_premium": 3.82,
+      "asof_hit_rate": 52,
+      "asof_samples": 25,
+      "contracts": [
+        "O:BX231117P00095000"
+      ],
+      "found_at": "2023-10-19T21:00:00.000Z"
+    },
+    {
+      "date": "2023-10-19",
+      "ticker": "UNP",
+      "volume_ratio": 3.08,
+      "dark_pool_value": 572714091.0721982,
+      "dark_pool_avg_price": 212.79838826824874,
+      "structure": "straddle",
+      "direction": "neutral",
+      "strike": 210,
+      "expiration": "2023-11-17",
+      "dte": 29,
+      "entry_premium": 11,
+      "asof_hit_rate": 52,
+      "asof_samples": 25,
+      "contracts": [
+        "O:UNP231117C00210000",
+        "O:UNP231117P00210000"
+      ],
+      "found_at": "2023-10-19T21:00:00.000Z"
+    },
+    {
+      "date": "2023-10-18",
+      "ticker": "MS",
+      "volume_ratio": 4.46,
+      "dark_pool_value": 1087841305.6727037,
+      "dark_pool_avg_price": 74.71066551246828,
+      "structure": "straddle",
+      "direction": "bullish",
+      "strike": 75,
+      "expiration": "2023-11-17",
+      "dte": 30,
+      "entry_premium": 4.16,
+      "asof_hit_rate": 56,
+      "asof_samples": 25,
+      "contracts": [
+        "O:MS231117C00075000",
+        "O:MS231117P00075000"
+      ],
+      "found_at": "2023-10-18T21:00:00.000Z"
+    },
+    {
+      "date": "2023-10-18",
+      "ticker": "FND",
+      "volume_ratio": 6.35,
+      "dark_pool_value": 290431610.7423018,
+      "dark_pool_avg_price": 86.95770696834528,
+      "structure": "put",
+      "direction": "bearish",
+      "strike": 85,
+      "expiration": "2023-11-17",
+      "dte": 30,
+      "entry_premium": 3.81,
+      "asof_hit_rate": 52,
+      "asof_samples": 25,
+      "contracts": [
+        "O:FND231117P00085000"
+      ],
+      "found_at": "2023-10-18T21:00:00.000Z"
     },
     {
       "date": "2023-10-17",
