@@ -87,8 +87,17 @@ function viewForRange(points, startBalance, range) {
   const endDate = points[points.length - 1].date;
   const bounds = windowBounds(range, endDate);
   if (!bounds) return { points, base: startBalance };
-  const base = equityBefore(points, bounds.start, startBalance);
-  const inside = points.filter((point) => point.date >= bounds.start && point.date <= bounds.end);
+
+  // Calendar years (and YTD) restart at $100k on Jan 1 so the curve shows
+  // that year's own performance, not the running book from prior years.
+  const calendarYear = /^\d{4}$/.test(range) || range === 'YTD';
+  const prior = equityBefore(points, bounds.start, startBalance);
+  const base = calendarYear ? startBalance : prior;
+  const shift = calendarYear ? startBalance - prior : 0;
+
+  const inside = points
+    .filter((point) => point.date > bounds.start && point.date <= bounds.end)
+    .map((point) => (shift ? { ...point, value: point.value + shift } : point));
   const view = [{ date: bounds.start, value: base, open: false }, ...inside];
   const last = view[view.length - 1];
   if (last.date < bounds.end) view.push({ date: bounds.end, value: last.value, open: false });
