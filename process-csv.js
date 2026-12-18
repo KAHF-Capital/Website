@@ -387,6 +387,9 @@ async function processAllCSV(forceReprocess = false) {
     
     if (filesToProcess.length === 0) {
       console.log('\n🎉 All files are already processed! Use --force to reprocess.');
+      // The CSVs did not change, but a read from the last run can still be
+      // inside the 72-hour texting window. The tick sends each read once.
+      await triggerKaiaAlerts();
       return;
     }
     

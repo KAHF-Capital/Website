@@ -157,6 +157,23 @@ test('signals rejected by the backend\'s own publish filters are retracted', asy
   assert.equal((await getAlert(signalIdOf(read))).retraction_reason, 'excluded_ticker');
 });
 
+test('the next poll records a revised payload without texting again', async () => {
+  const clock = new TestClock(T0);
+  const read = makeSignal();
+  const state = { signals: [read] };
+  const { provider } = setup({ clock, backend: state });
+  await createUser();
+  await pollSignals();
+  clock.advance(60000);
+  state.signals = [{ ...read, entry_premium: 2.75 }];
+  const again = await pollSignals();
+  assert.equal(again.new, 0);
+  assert.equal(provider.sent.length, 1);
+  const alert = await getAlert(signalIdOf(read));
+  assert.equal(alert.signal_payload.entry_premium, 2.75);
+  assert.equal(alert.revisions.length, 1);
+});
+
 test('a revised payload for the same id is recorded but not re-sent', async () => {
   const clock = new TestClock(T0);
   const { provider } = setup({ clock });
