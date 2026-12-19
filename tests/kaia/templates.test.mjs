@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import './helpers.mjs';
 import { renderAlertText, renderDigestText } from '../../lib/kaia/alert-engine.js';
+import { applyHeadline, cashDealPrice } from '../../lib/kaia/headlines.js';
 
 test('renders every clause the backend payload supports', () => {
   const text = renderAlertText(
@@ -49,6 +50,44 @@ test('ignores values of the wrong type rather than guessing', () => {
 
 test('returns null without a ticker', () => {
   assert.equal(renderAlertText({ dark_pool_value: 100000000 }), null);
+});
+
+const RHYTHM = {
+  title: 'AstraZeneca Agrees to Acquire Rhythm Pharma in $10.1B Deal',
+  description: 'AstraZeneca has agreed to acquire Rhythm Pharmaceuticals for $10.1 billion in upfront cash, or $128 per share, plus a contingent value right worth up to $14 per share.',
+  keywords: ['acquisition'],
+  published: '2026-12-15T16:06:00Z',
+  publisher: 'Zacks Investment Research'
+};
+
+test('a cash deal uses the per-share price, not the billions or the contingent amount', () => {
+  assert.equal(cashDealPrice(`${RHYTHM.title}. ${RHYTHM.description}`), 128);
+});
+
+test('a call struck above the cash deal is left off the alert and the headline is quoted', () => {
+  const signal = applyHeadline(
+    { ticker: 'RYTM', date: '2026-12-16', structure: 'call', strike: 130, dark_pool_value: 50e6 },
+    [RHYTHM]
+  );
+  assert.equal(signal.structure, null);
+  assert.equal(signal.structure_withheld, 'call');
+  assert.equal(signal.deal_price, 128);
+  const text = renderAlertText(signal);
+  assert.match(text, /Zacks Investment Research: AstraZeneca Agrees to Acquire Rhythm Pharma/);
+  assert.match(text, /Cash deal is \$128 a share, so the \$130 call is above the deal and is not the read/);
+  assert.doesNotMatch(text, /KAHF read/);
+});
+
+test('a call struck below the cash deal keeps the read and still quotes the deal', () => {
+  const signal = applyHeadline(
+    { ticker: 'RYTM', date: '2026-12-16', structure: 'call', strike: 100 },
+    [RHYTHM]
+  );
+  assert.equal(signal.structure, 'call');
+  const text = renderAlertText(signal);
+  assert.match(text, /KAHF read: long call \$100/);
+  assert.match(text, /Cash deal is \$128 a share/);
+  assert.doesNotMatch(text, /not the read/);
 });
 
 test('digest lists each signal from its own fields', () => {
