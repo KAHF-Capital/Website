@@ -139,22 +139,6 @@ function evalBackend(fake) {
         putDelta: -0.49
       };
     },
-    quoteOptions: async (ticker, { strike = null, right = 'both' } = {}) => {
-      const spot = spotOf(ticker);
-      const step = stepOf(spot);
-      const center = Math.round((strike > 0 ? strike : spot) / step) * step;
-      const strikes = [-2, -1, 0, 1, 2].map((k) => round2(center + k * step));
-      const rights = right === 'call' || right === 'put' ? [right] : ['call', 'put'];
-      return {
-        ticker,
-        underlying: { price: spot, basis: 'session close', session_date: '2026-12-01' },
-        expiration: '2026-12-31',
-        days_to_expiration: 30,
-        source: 'massive',
-        ...CONTEXT,
-        contracts: rights.flatMap((r) => strikes.map((k) => contract(spot, r, k, k === center)))
-      };
-    },
     quoteOptionLegs: async ({ ticker, legs }) => ({
       expiration: '2026-12-31',
       legs: legs.map((leg) => (leg.right === 'stock' ? leg : { ...leg, premium: optionMid(spotOf(ticker), leg.right, leg.strike), contract: `O:${ticker}:${leg.right}${leg.strike}` }))

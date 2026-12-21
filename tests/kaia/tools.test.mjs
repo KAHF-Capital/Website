@@ -190,9 +190,13 @@ test('stock and option quotes come from the Massive adapters', async () => {
       expiration: '2026-12-18',
       strikePrice: 125,
       callPrice: 4.2,
+      callBid: 4.1,
+      callAsk: 4.3,
       premium: 4.2,
       basis: 'quote mid',
       quote_ok: true,
+      underlying_basis: 'last trade',
+      session_date: '2026-11-05',
       callImpliedVolatility: 0.31,
       callDelta: 0.48
     })
@@ -201,7 +205,9 @@ test('stock and option quotes come from the Massive adapters', async () => {
   assert.equal(stock.price, 123.45);
   assert.equal(stock.basis, 'last trade');
   const option = await executeTool('get_options_quote', { ticker: 'NVDA', right: 'call', days_to_expiration: 45 }, ctxFor('alice'));
-  assert.equal(option.callPrice, 4.2);
+  assert.equal(option.source, 'massive');
+  assert.equal(option.call.mid, 4.2);
+  assert.equal(option.put, null);
   assert.equal(option.quote_ok, true);
 });
 
