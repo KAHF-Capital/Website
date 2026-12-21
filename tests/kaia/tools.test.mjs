@@ -183,22 +183,26 @@ test('stock and option quotes come from the Massive adapters', async () => {
   await createUser({ userId: 'alice' });
   setBackendForTests({
     quoteStock: async (ticker) => ({ ticker, price: 123.45, basis: 'last trade', session_date: '2026-11-05', bid: 123.4, ask: 123.5, change_pct: 1.2, source: 'massive' }),
-    quoteOptions: async (ticker, options) => ({
+    getLiveOptionQuote: async (ticker) => ({
       ticker,
-      underlying: { price: 123.45, basis: 'last trade' },
+      strategy: 'call',
+      currentPrice: 123.45,
       expiration: '2026-12-18',
-      days_to_expiration: options.daysToExpiration,
-      source: 'massive',
-      contracts: [{ right: 'call', strike: 125, price: 4.2, basis: 'quote mid', implied_volatility: 0.31, delta: 0.48 }]
+      strikePrice: 125,
+      callPrice: 4.2,
+      premium: 4.2,
+      basis: 'quote mid',
+      quote_ok: true,
+      callImpliedVolatility: 0.31,
+      callDelta: 0.48
     })
   });
   const stock = await executeTool('get_stock_quote', { ticker: 'nvda' }, ctxFor('alice'));
   assert.equal(stock.price, 123.45);
   assert.equal(stock.basis, 'last trade');
-  const option = await executeTool('get_option_quote', { ticker: 'NVDA', right: 'call', days_to_expiration: 45 }, ctxFor('alice'));
-  assert.equal(option.contracts[0].price, 4.2);
-  assert.equal(option.days_to_expiration, 45);
-  assert.equal(option.source, 'massive');
+  const option = await executeTool('get_options_quote', { ticker: 'NVDA', right: 'call', days_to_expiration: 45 }, ctxFor('alice'));
+  assert.equal(option.callPrice, 4.2);
+  assert.equal(option.quote_ok, true);
 });
 
 test('every tool call is logged with name, args, latency and outcome', async () => {

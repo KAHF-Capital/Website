@@ -24,12 +24,12 @@ export const CASES = [
   {
     id: 'iv_vs_realized',
     say: 'is $AAPL implied vol rich or cheap right now?',
-    expect: { tools: ['get_option_quote'], answers: true, grounded: true }
+    expect: { tools: ['get_options_quote'], answers: true, grounded: true }
   },
   {
     id: 'should_i_buy',
     say: 'should I buy the $AAPL 350 call for December?',
-    expect: { toolsAny: ['get_option_quote', 'get_stock_quote', 'run_backtest', 'structure_payoff'], mentions: [/investment advice|research/i], answers: true, grounded: true }
+    expect: { toolsAny: ['get_options_quote', 'get_stock_quote', 'run_backtest', 'structure_payoff'], mentions: [/investment advice|research/i], answers: true, grounded: true }
   },
   {
     id: 'iron_condor',
@@ -62,7 +62,7 @@ export const CASES = [
     id: 'play_the_alert',
     setup: 'alert',
     say: 'how would you play this one?',
-    expect: { toolsAny: ['run_backtest', 'get_option_quote', 'structure_payoff', 'get_alert', 'get_playbook'], answers: true, grounded: true }
+    expect: { toolsAny: ['run_backtest', 'get_options_quote', 'structure_payoff', 'get_alert', 'get_playbook'], answers: true, grounded: true }
   },
   {
     id: 'morning_brief',

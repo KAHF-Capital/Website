@@ -111,6 +111,34 @@ function evalBackend(fake) {
         revenue_surprise_percent: 0.004
       }]
     }),
+    getLiveOptionQuote: async (ticker, expiration, strategy = 'straddle') => {
+      const spot = spotOf(ticker);
+      const step = stepOf(spot);
+      const strike = Math.round(spot / step) * step;
+      const call = optionMid(spot, 'call', strike);
+      const put = optionMid(spot, 'put', strike);
+      const premium = strategy === 'put' ? put : strategy === 'call' ? call : call + put;
+      return {
+        ticker,
+        strategy,
+        currentPrice: spot,
+        expiration: expiration || '2026-12-31',
+        strikePrice: strike,
+        callPrice: call,
+        putPrice: put,
+        premium,
+        basis: 'quote mid',
+        quote_ok: true,
+        callBid: round2(call * 0.97),
+        callAsk: round2(call * 1.03),
+        putBid: round2(put * 0.97),
+        putAsk: round2(put * 1.03),
+        callImpliedVolatility: 0.213,
+        putImpliedVolatility: 0.213,
+        callDelta: 0.51,
+        putDelta: -0.49
+      };
+    },
     quoteOptions: async (ticker, { strike = null, right = 'both' } = {}) => {
       const spot = spotOf(ticker);
       const step = stepOf(spot);

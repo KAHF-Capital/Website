@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { realizedVolatility, strikeLadder, earningsTiming, mapEarningsRow, selectEarnings } from '../../lib/polygon-data-service.js';
+import { realizedVolatility, strikeLadder, earningsTiming, mapEarningsRow, selectEarnings, sanitizeOptionQuote } from '../../lib/polygon-data-service.js';
 import { historicalEntryPremiums, pickContracts } from '../../lib/kaia/historical-premiums.js';
 import { deriveMetrics } from '../../lib/kaia/backtests.js';
 
@@ -43,6 +43,54 @@ test('a window priced with its own entry premium ignores today\'s premium', () =
   const derived = deriveMetrics({ structure: 'call', windows, premium: 10, strike: 100, dte: 30, premiumByEntry: premiums });
   assert.equal(derived.avg_return, 400);
   assert.equal(derived.historical_premiums, 1);
+});
+
+test('a tight option market is quoted at the mid, not a last trade outside the spread', () => {
+  const quote = sanitizeOptionQuote({
+    right: 'call',
+    strike: 335,
+    bid: 12.15,
+    ask: 13,
+    price: 13.34,
+    basis: 'last trade',
+    implied_volatility: 0.2252,
+    delta: 0.62,
+    gamma: 0.02,
+    theta: -0.15,
+    vega: 0.39
+  }, { underlyingPrice: 340.15, regularSession: true });
+  assert.equal(quote.quote_ok, true);
+  assert.equal(quote.price, 12.57);
+  assert.equal(quote.basis, 'quote mid');
+});
+
+test('a one-sided or very wide option market is not quoted', () => {
+  const wide = sanitizeOptionQuote({
+    right: 'put',
+    strike: 130,
+    bid: 0.1,
+    ask: 4.5,
+    price: 2.44,
+    basis: 'last trade',
+    implied_volatility: 0.08,
+    delta: -0.78
+  }, { underlyingPrice: 127.87, regularSession: true });
+  assert.equal(wide.quote_ok, false);
+  assert.equal(wide.price, null);
+  assert.match(wide.quote_problem, /too far apart/);
+
+  const oneSided = sanitizeOptionQuote({
+    right: 'call',
+    strike: 130,
+    bid: null,
+    ask: 0.1,
+    price: 0.1,
+    basis: 'last trade',
+    implied_volatility: 0.042,
+    delta: 0.11
+  }, { underlyingPrice: 127.87, regularSession: true });
+  assert.equal(oneSided.quote_ok, false);
+  assert.equal(oneSided.price, null);
 });
 
 test('an unknown earnings time is not treated as before the open', () => {
