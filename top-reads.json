@@ -1,5 +1,25 @@
 {
-  "generated_at": "2026-12-17T18:29:41.861Z",
-  "signal_date": "2026-12-16",
-  "reads": []
+  "generated_at": "2026-12-21T19:07:56.558Z",
+  "signal_date": "2026-12-17",
+  "reads": [
+    {
+      "date": "2026-12-17",
+      "ticker": "LEN",
+      "volume_ratio": 3.39,
+      "dark_pool_value": 574319610.328578,
+      "dark_pool_avg_price": 66.8439735143236,
+      "structure": "put",
+      "direction": "bearish",
+      "strike": 65,
+      "expiration": "2027-01-15",
+      "dte": 29,
+      "entry_premium": 2.31,
+      "asof_hit_rate": 48,
+      "asof_samples": 25,
+      "contracts": [
+        "O:LEN270115P00065000"
+      ],
+      "found_at": "2026-12-17T21:00:00.000Z"
+    }
+  ]
 }
